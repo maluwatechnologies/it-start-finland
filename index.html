@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="IT Start Finland — a free step-by-step roadmap from new in Finland to your first IT support job, by Dennis Maluwa of Maluwa Technologies." />
+<meta name="description" content="IT Start Finland — a free roadmap from new in Finland to your first IT support job, plus Finnish for IT: a daily helpdesk word, flashcards and phrases. By Dennis Maluwa of Maluwa Technologies." />
 <meta name="theme-color" content="#0b7a33" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -25,6 +25,7 @@
     --shadow:0 10px 30px rgba(7,61,28,.08);
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{scroll-behavior:smooth}
   body{
     margin:0; background:var(--white); color:var(--ink);
@@ -55,8 +56,10 @@
     .brand img{width:34px;height:34px}
     .brand .bname{font-size:.94rem;white-space:nowrap}
     .brand .bsub{display:none}
-    nav.main{gap:0}
-    nav.main a{padding:11px 7px;font-size:.87rem;white-space:nowrap}
+    .site-in{flex-wrap:wrap;padding:6px 0}
+    nav.main{gap:0;order:3;width:100%;margin-left:0}
+    nav.main a{padding:10px 9px;font-size:.9rem;white-space:nowrap}
+    nav.main a:first-child{padding-left:0;color:var(--green-ink)}
   }
 
   /* Hero */
@@ -154,6 +157,91 @@
     .stage-badge{top:22px;right:16px;padding:5px 10px;font-size:.78rem}
   }
 
+  /* Finnish for IT */
+  .fi-top{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+  .today-card{background:var(--green-deep);color:#eaf6ec;border-radius:22px;padding:28px;position:relative;overflow:hidden}
+  .today-card::after{content:"";position:absolute;right:-46px;bottom:-70px;width:190px;height:190px;border-radius:50%;
+    border:34px solid rgba(18,184,74,.16)}
+  .today-label{font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9fd8ae}
+  .today-date{color:#c4e3cb;font-size:.95rem;margin-top:2px}
+  .today-word{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(2rem,6vw,3.1rem);line-height:1.12;
+    margin:18px 0 6px;overflow-wrap:anywhere;position:relative;z-index:1}
+  .today-cat{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;padding:4px 13px;font-size:.86rem;font-weight:600;position:relative;z-index:1}
+  .today-meaning{font-size:1.22rem;font-weight:600;margin:18px 0 0;min-height:1.6em;position:relative;z-index:1}
+  .today-meaning .hint{color:#a9cbb2;font-weight:400;font-size:1rem}
+  .today-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:1}
+  .btn.light{background:#fff;color:var(--green-deep);border-color:#fff}
+  .btn.light:hover{background:var(--mint-2)}
+  .btn.on-dark{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+  .btn.on-dark:hover{background:rgba(255,255,255,.12)}
+  .btn.small{min-height:48px;padding:10px 20px;font-size:.96rem}
+
+  .stats-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+  .stats-card h3{font-size:1.15rem;font-weight:700;margin-bottom:16px}
+  .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .stat{background:var(--mint);border-radius:14px;padding:14px 16px}
+  .stat .num{font-family:"Sora",sans-serif;font-size:1.75rem;font-weight:800;color:var(--green-ink);line-height:1.1}
+  .stat .lab{color:var(--muted);font-size:.88rem;line-height:1.35;margin-top:2px}
+  .stats-note{color:var(--muted);font-size:.93rem;margin:16px 0 0}
+  .stats-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .share-msg{color:var(--green-ink);font-weight:600;font-size:.93rem;margin:12px 0 0;min-height:1.4em}
+
+  .practice{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px}
+  .practice-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
+  .practice-head h3{font-size:1.3rem;font-weight:800}
+  .practice-head .due-note{color:var(--muted);font-size:.95rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  .chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+    padding:9px 16px;min-height:44px;font-weight:600;font-size:.92rem}
+  .chip:hover{border-color:#a9d3b5;background:var(--mint)}
+  .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .session-bar{height:10px;background:var(--mint-2);border-radius:999px;margin:18px 0 8px;overflow:hidden}
+  .session-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--green-bright));border-radius:999px;transition:width .35s ease}
+  .session-count{color:var(--muted);font-size:.92rem;font-weight:600}
+  .flashcard{max-width:680px;margin:14px auto 0;text-align:center;border:2px solid var(--mint-2);
+    border-radius:20px;padding:34px 26px 28px;background:linear-gradient(180deg,#fbfefb,#fff 60%)}
+  .fc-cat{display:inline-block;background:var(--mint-2);color:var(--green-ink);border-radius:999px;
+    padding:4px 14px;font-size:.86rem;font-weight:700}
+  .fc-word{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(1.9rem,7vw,3rem);line-height:1.15;
+    margin:20px 0 4px;overflow-wrap:anywhere}
+  .fc-ask{color:var(--muted);margin:6px 0 0}
+  .listen-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--mint);
+    border:1.5px solid var(--line);color:var(--green-ink);border-radius:999px;padding:10px 20px;min-height:48px;font-weight:700}
+  .listen-btn:hover{background:var(--mint-2)}
+  .fc-answer{margin:22px auto 0;max-width:520px;border-top:2px dashed var(--line);padding-top:20px}
+  .fc-answer .en{font-size:1.45rem;font-weight:700;color:var(--green-deep)}
+  .fc-answer .box-note{color:var(--muted);font-size:.92rem;margin:8px 0 0}
+  .fc-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+  .fc-actions .btn{flex:1;min-width:170px;justify-content:center}
+  .btn.again{background:#fff;color:#8a5a00;border-color:#d9a441}
+  .btn.again:hover{background:#fdf6e3}
+  .fc-done{max-width:680px;margin:14px auto 0;text-align:center;padding:20px 10px 6px}
+  .fc-done .big{font-family:"Sora",sans-serif;font-size:1.6rem;font-weight:800;color:var(--green-deep)}
+  .fc-done p{color:var(--muted);margin:10px auto 0;max-width:34em}
+  .fc-done .fc-actions{max-width:560px;margin-left:auto;margin-right:auto}
+  .tts-note{color:var(--muted);font-size:.9rem;text-align:center;margin:16px 0 0}
+  .deck-browse{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:8px 28px}
+  .deck-browse summary{cursor:pointer;font-family:"Sora",sans-serif;font-weight:700;font-size:1.05rem;
+    padding:16px 0;min-height:48px}
+  .deck-group h4{font-family:"Sora",sans-serif;color:var(--green-ink);margin:20px 0 8px;font-size:1rem}
+  .deck-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:0}
+  @media (min-width:760px){ .deck-list{grid-template-columns:1fr 1fr;gap:0 36px} }
+  .deck-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+  .deck-list .fi{font-weight:700}
+  .deck-list .en{color:var(--muted);font-size:.94rem}
+  .deck-list .mini-listen{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);
+    background:var(--mint);display:grid;place-items:center;color:var(--green-ink)}
+  .deck-list .mini-listen:hover{background:var(--mint-2)}
+  .fi-source{color:var(--muted);font-size:.93rem;margin:20px 0 0;max-width:52em}
+  @media (max-width:840px){ .fi-top{grid-template-columns:1fr} }
+  @media (max-width:560px){
+    .today-card,.stats-card,.practice{padding:22px 18px}
+    .deck-browse{padding:4px 18px}
+    .flashcard{padding:28px 16px 24px}
+    .fc-actions .btn{min-width:140px}
+  }
+
   /* Story */
   .story-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
   .portrait{margin:0}
@@ -236,6 +324,7 @@
       </span>
     </a>
     <nav class="main" aria-label="Page sections">
+      <a href="#finnish">IT-Suomi</a>
       <a href="#roadmap">Roadmap</a>
       <a href="#story">Story</a>
       <a href="#resources">Resources</a>
@@ -256,6 +345,7 @@
           <a class="btn primary" href="#roadmap">Start the roadmap
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
+          <a class="btn ghost" href="#finnish">Finnish for IT — today's word</a>
           <a class="btn ghost" href="#story">Read my story</a>
           <button type="button" class="btn ghost" id="installBtn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4.5-4.5M12 14 7.5 9.5M4.5 17.5v1A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5v-1" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -267,6 +357,7 @@
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#0b7a33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No account, no sign-up</li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#0b7a33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tick steps off as you go</li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#0b7a33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Installable on your phone</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#0b7a33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A new Finnish IT word every day</li>
         </ul>
       </div>
       <div class="path-card" aria-label="The six stages at a glance">
@@ -282,6 +373,101 @@
       </div>
     </div>
   </div>
+
+  <!-- Finnish for IT -->
+  <section class="block tinted" id="finnish" aria-labelledby="finnish-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="finnish-h">Finnish for IT <span lang="fi">· IT-Suomi</span></h2>
+        <p>The Finnish words that get you hired in IT — the ones you actually hear at a helpdesk. One shared word every day, 100 words and phrases by situation, and two minutes of flashcards. Guess first, then reveal: that is how it sticks.</p>
+      </div>
+
+      <div class="fi-top">
+        <article class="today-card" aria-labelledby="today-word">
+          <div class="today-label">Today's word · <span lang="fi">Päivän sana</span></div>
+          <div class="today-date" id="todayDate"></div>
+          <div class="today-word" id="todayWord" lang="fi">…</div>
+          <span class="today-cat" id="todayCat"></span>
+          <p class="today-meaning" id="todayMeaning" aria-live="polite"><span class="hint">Say what it means out loud, then reveal.</span></p>
+          <div class="today-actions">
+            <button type="button" class="btn light small" id="todayReveal">Reveal meaning</button>
+            <button type="button" class="btn on-dark small" id="todayListen">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Listen
+            </button>
+            <a class="btn on-dark small" href="#practice" id="todayPractice">Practise it</a>
+          </div>
+        </article>
+
+        <div class="stats-card">
+          <h3>Your practice</h3>
+          <div class="stats-grid">
+            <div class="stat"><div class="num" id="statStreak">0</div><div class="lab">day streak</div></div>
+            <div class="stat"><div class="num" id="statKnown">0</div><div class="lab">words you know (of 100)</div></div>
+            <div class="stat"><div class="num" id="statDue">0</div><div class="lab">cards due today</div></div>
+            <div class="stat"><div class="num" id="statDays">0</div><div class="lab">practice days in total</div></div>
+          </div>
+          <p class="stats-note" id="streakNote">Practise one card to start your streak. Miss a day? You have 2 streak freezes — life happens, no guilt.</p>
+          <div class="stats-actions">
+            <a class="btn primary small" href="#practice">Start today's practice</a>
+            <button type="button" class="btn ghost small" id="shareBtn">Share my progress</button>
+          </div>
+          <p class="share-msg" id="shareMsg" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="practice" id="practice">
+        <div class="practice-head">
+          <h3>Flashcards</h3>
+          <span class="due-note" id="dueNote"></span>
+        </div>
+        <div class="chips" id="catChips" role="group" aria-label="Choose a situation"></div>
+        <div class="session-bar" role="progressbar" aria-label="Practice session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sessionBar">
+          <div class="session-fill" id="sessionFill"></div>
+        </div>
+        <div class="session-count" id="sessionCount" aria-live="polite"></div>
+
+        <div class="flashcard" id="flashcard">
+          <span class="fc-cat" id="fcCat"></span>
+          <div class="fc-word" id="fcWord" lang="fi">…</div>
+          <p class="fc-ask">What does it mean? Say it out loud — in Finnish first, then English.</p>
+          <button type="button" class="listen-btn" id="fcListen">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Listen &amp; repeat
+          </button>
+          <div class="fc-answer" id="fcAnswer" hidden>
+            <div class="en" id="fcEn"></div>
+            <p class="box-note" id="fcBoxNote"></p>
+          </div>
+          <div class="fc-actions">
+            <button type="button" class="btn primary" id="fcReveal">Reveal meaning</button>
+            <button type="button" class="btn again" id="fcAgain" hidden>Still learning</button>
+            <button type="button" class="btn primary" id="fcKnow" hidden>I know this</button>
+          </div>
+        </div>
+
+        <div class="fc-done" id="fcDone" hidden>
+          <div class="big" id="doneTitle">Session done — hyvin tehty!</div>
+          <p id="doneText"></p>
+          <div class="fc-actions">
+            <button type="button" class="btn primary" id="doneShare">Share my result</button>
+            <button type="button" class="btn ghost" id="doneMore">Practise 10 more</button>
+          </div>
+          <p class="share-msg" id="doneShareMsg" aria-live="polite"></p>
+        </div>
+
+        <p class="tts-note" id="ttsNote">Pronunciation uses your device's Finnish voice when it has one. Words you know come back later; words you are still learning come back tomorrow.</p>
+      </div>
+
+      <details class="deck-browse" id="deckBrowse">
+        <summary>Browse all 100 words &amp; phrases</summary>
+        <div id="deckList"></div>
+      </details>
+
+      <p class="fi-source">Terms follow the official Finnish IT terminology recommended by Sanastokeskus — check any word in the <a href="https://sanastokeskus.fi/tsk/fi/tepa_termipankki-55.html" target="_blank" rel="noopener">TEPA-termipankki</a> term bank. Phrases are the everyday helpdesk Finnish I hear at work; spoken Finnish at your workplace may sound a little different, and that is fine.</p>
+      <noscript><p>Enable JavaScript for the daily word and flashcards. A few to start: <span lang="fi">tietokone</span> (computer), <span lang="fi">salasana</span> (password), <span lang="fi">käynnistä tietokone uudelleen</span> (restart the computer).</p></noscript>
+    </div>
+  </section>
 
   <!-- Roadmap -->
   <section class="block" id="roadmap" aria-labelledby="roadmap-h">
@@ -401,6 +587,16 @@
             </span>
           </a>
         </li>
+        <li>
+          <a href="https://sanastokeskus.fi/tsk/fi/tepa_termipankki-55.html" target="_blank" rel="noopener">
+            <span class="res-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" stroke="#0a5c28" stroke-width="2" stroke-linejoin="round"/><path d="M4 18V5.5M8.5 8h7M8.5 11.5h5" stroke="#0a5c28" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span>
+              <h3>TEPA-termipankki (Sanastokeskus)</h3>
+              <p>Finland's official term bank: look up the recommended Finnish word for any IT term. The source behind the Finnish for IT deck above.</p>
+              <span class="domain">sanastokeskus.fi ↗</span>
+            </span>
+          </a>
+        </li>
       </ul>
       <p class="res-note">Application periods, fees and requirements change — always confirm the current details on the official page for the programme or service you are interested in.</p>
     </div>
@@ -431,6 +627,7 @@
         </span>
       </div>
       <nav class="foot-links" aria-label="Footer">
+        <a href="#finnish">Finnish for IT</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#story">My story</a>
         <a href="#resources">Resources</a>
@@ -466,7 +663,7 @@
         "Learn everyday IT words in Finnish (laite, verkko, salasana…)",
         "Work towards level B1, then continue towards B2"
       ],
-      link: null
+      link: { href: "#finnish", text: "Practise here: Finnish for IT — daily word & flashcards" }
     },
     {
       title: "Study IT",
@@ -641,6 +838,477 @@
   });
 
   render();
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+
+  /* Finnish for IT deck — 100 scenario items. Terms follow TEPA-termipankki
+     (Sanastokeskus) recommendations; phrases are everyday helpdesk Finnish. */
+  var CATS = [
+    { id: "devices", label: "Devices", fi: "Laitteet", items: [
+      ["tietokone", "computer"], ["kannettava tietokone", "laptop"],
+      ["näyttö", "screen / monitor"], ["näppäimistö", "keyboard"],
+      ["hiiri", "mouse"], ["tulostin", "printer"],
+      ["kuulokkeet", "headphones"], ["laturi", "charger"],
+      ["kaapeli", "cable"], ["muistitikku", "USB stick"],
+      ["akku", "battery"], ["kiintolevy", "hard drive"],
+      ["muisti", "memory"], ["kaiuttimet", "speakers"],
+      ["laite", "device"]
+    ]},
+    { id: "login", label: "Startup & login", fi: "Käynnistys ja kirjautuminen", items: [
+      ["käynnistää uudelleen", "to restart"], ["sammuttaa", "to shut down"],
+      ["kirjautua sisään", "to log in"], ["kirjautua ulos", "to log out"],
+      ["käyttäjätunnus", "username"], ["salasana", "password"],
+      ["unohtunut salasana", "forgotten password"], ["vaihtaa salasana", "to change a password"],
+      ["käyttöjärjestelmä", "operating system"], ["päivitys", "update"],
+      ["käyttäjätili", "user account"], ["monivaiheinen tunnistautuminen", "multi-factor authentication (MFA)"],
+      ["lukittu tili", "locked account"], ["lukita näyttö", "to lock the screen"],
+      ["käynnistys", "startup / boot"]
+    ]},
+    { id: "network", label: "Network", fi: "Verkko", items: [
+      ["verkko", "network"], ["lähiverkko", "local network (LAN)"],
+      ["langaton verkko", "wireless network (Wi-Fi)"], ["verkkoyhteys", "network connection"],
+      ["IP-osoite", "IP address"], ["reititin", "router"],
+      ["kytkin", "switch"], ["palvelin", "server"],
+      ["pilvipalvelu", "cloud service"], ["yhteys katkeaa", "the connection drops"],
+      ["virtuaalinen erillisverkko", "virtual private network (VPN)"], ["tukiasema", "access point"],
+      ["verkkokaapeli", "network cable"], ["hidas yhteys", "slow connection"],
+      ["ei yhteyttä", "no connection"]
+    ]},
+    { id: "software", label: "Software & files", fi: "Ohjelmistot ja tiedostot", items: [
+      ["sovellus", "application / app"], ["asentaa", "to install"],
+      ["poistaa asennus", "to uninstall"], ["tiedosto", "file"],
+      ["kansio", "folder"], ["tallentaa", "to save"],
+      ["varmuuskopio", "backup"], ["ajuri", "driver"],
+      ["selain", "browser"], ["asetukset", "settings"],
+      ["ladata tiedosto", "to download a file"], ["jakaa tiedosto", "to share a file"],
+      ["käyttöliittymä", "user interface"], ["virheilmoitus", "error message"],
+      ["ohjelma kaatuu", "the program crashes"]
+    ]},
+    { id: "security", label: "Security", fi: "Tietoturva", items: [
+      ["tietoturva", "information security"], ["haittaohjelma", "malware"],
+      ["virustorjunta", "antivirus"], ["tietojenkalastelu", "phishing"],
+      ["palomuuri", "firewall"], ["salaus", "encryption"],
+      ["käyttöoikeus", "access right / permission"], ["epäilyttävä viesti", "suspicious message"],
+      ["tietomurto", "data breach"], ["vahva salasana", "strong password"],
+      ["älä klikkaa linkkiä", "don't click the link"],
+      ["ilmoita epäilyttävästä viestistä", "report the suspicious message"]
+    ]},
+    { id: "phrases", label: "Helpdesk phrases", fi: "Helpdesk-lauseet", items: [
+      ["Käynnistä tietokone uudelleen.", "Restart the computer."],
+      ["Mikä on käyttäjätunnuksesi?", "What is your username?"],
+      ["Toimiiko verkkoyhteys nyt?", "Is the network connection working now?"],
+      ["Lähetä tukipyyntö ServiceNow'hun.", "Send a support ticket to ServiceNow."],
+      ["Tarkistan asian ja palaan pian.", "I'll check and get back to you soon."],
+      ["Näytätkö virheilmoituksen?", "Can you show me the error message?"],
+      ["Onko laite ladattu?", "Is the device charged?"],
+      ["Kokeile toista kaapelia.", "Try another cable."],
+      ["Miten voin auttaa?", "How can I help?"],
+      ["Kuvaile ongelma tarkemmin.", "Describe the problem in more detail."],
+      ["Milloin ongelma alkoi?", "When did the problem start?"],
+      ["Toimiiko se nyt?", "Does it work now?"],
+      ["Odota hetki, kiitos.", "Wait a moment, please."],
+      ["Asennan päivityksen.", "I'll install the update."],
+      ["Salasanasi on vaihdettu.", "Your password has been changed."],
+      ["Käynnistä sovellus uudelleen.", "Restart the app."],
+      ["Tallenna tiedosto ensin.", "Save the file first."],
+      ["Tulostimessa on paperitukos.", "The printer has a paper jam."],
+      ["Vaihdetaan laite.", "Let's replace the device."],
+      ["Tarvitsetko apua vielä?", "Do you still need help?"],
+      ["Ongelma on ratkaistu.", "The problem is solved."],
+      ["Suljen tukipyynnön.", "I'll close the ticket."],
+      ["Päivitän tukipyynnön tiedot.", "I'll update the ticket details."],
+      ["Voitko ottaa kuvakaappauksen?", "Can you take a screenshot?"],
+      ["Älä jaa salasanaasi kenellekään.", "Don't share your password with anyone."],
+      ["Kokeillaan yhdessä.", "Let's try together."],
+      ["Tulen luokkaan katsomaan.", "I'll come to the classroom to take a look."],
+      ["Abitti ei käynnisty.", "Abitti won't start."]
+    ]}
+  ];
+
+  var DECK = [];
+  CATS.forEach(function (cat) {
+    cat.items.forEach(function (pair) {
+      DECK.push({ id: DECK.length, fi: pair[0], en: pair[1], cat: cat.id, catLabel: cat.label + " · " + cat.fi });
+    });
+  });
+
+  var KEY = "it-start-finland-finnish-v1";
+  var INTERVALS = [0, 1, 3, 7, 14, 30]; /* days, by Leitner box */
+  var SESSION_SIZE = 10;
+  var SHARE_URL = "https://maluwatechnologies.github.io/it-start-finland/";
+
+  function dayNumber(d) {
+    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  }
+  var today = dayNumber(new Date());
+
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      var p = raw ? JSON.parse(raw) : null;
+      if (p && typeof p === "object") return p;
+    } catch (e) { /* private mode */ }
+    return {};
+  }
+  var state = load();
+  if (!state.cards) state.cards = {};
+  if (!state.streak) state.streak = { count: 0, totalDays: 0, freezes: 2, lastDay: null };
+  function save() {
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+  function cardState(id) {
+    return state.cards[id] || { box: 0, due: 0, seen: 0 };
+  }
+
+  /* ---------- Pronunciation (device Finnish voice) ---------- */
+  var ttsNote = document.getElementById("ttsNote");
+  var fiVoice = null;
+  function pickVoice() {
+    if (!("speechSynthesis" in window)) return;
+    var voices = window.speechSynthesis.getVoices() || [];
+    fiVoice = null;
+    for (var i = 0; i < voices.length; i++) {
+      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("fi") === 0) { fiVoice = voices[i]; break; }
+    }
+    if (voices.length && !fiVoice) {
+      ttsNote.textContent = "No Finnish voice found on this device, so pronunciation may sound off — the words still work. Words you know come back later; words you are still learning come back tomorrow.";
+    }
+  }
+  if ("speechSynthesis" in window) {
+    pickVoice();
+    window.speechSynthesis.onvoiceschanged = pickVoice;
+  } else {
+    ttsNote.textContent = "This browser has no speech voice, so listen buttons are silent here — read the Finnish out loud yourself. Words you know come back later; words you are still learning come back tomorrow.";
+  }
+  function speak(text) {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "fi-FI";
+      if (fiVoice) u.voice = fiVoice;
+      u.rate = text.length > 24 ? 0.82 : 0.88;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- Today's shared word (same for everyone, by date) ---------- */
+  var todayCard = DECK[((today % DECK.length) + DECK.length) % DECK.length];
+  document.getElementById("todayDate").textContent =
+    new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
+    " · same word for every learner today";
+  document.getElementById("todayWord").textContent = todayCard.fi;
+  document.getElementById("todayCat").textContent = todayCard.catLabel;
+  var todayMeaning = document.getElementById("todayMeaning");
+  var todayReveal = document.getElementById("todayReveal");
+  todayReveal.addEventListener("click", function () {
+    todayMeaning.textContent = todayCard.en;
+    todayReveal.hidden = true;
+  });
+  document.getElementById("todayListen").addEventListener("click", function () { speak(todayCard.fi); });
+
+  /* ---------- Stats & gentle streak ---------- */
+  var els = {
+    streak: document.getElementById("statStreak"), known: document.getElementById("statKnown"),
+    due: document.getElementById("statDue"), days: document.getElementById("statDays"),
+    note: document.getElementById("streakNote"), dueNote: document.getElementById("dueNote")
+  };
+  function counts() {
+    var known = 0, due = 0, fresh = 0;
+    DECK.forEach(function (c) {
+      var cs = cardState(c.id);
+      if (cs.box >= 2) known++;
+      if (!cs.seen) fresh++;
+      else if (cs.due <= today) due++;
+    });
+    return { known: known, due: due, fresh: fresh };
+  }
+  function renderStats() {
+    var c = counts(), s = state.streak;
+    els.streak.textContent = s.count;
+    els.known.textContent = c.known;
+    els.due.textContent = c.due;
+    els.days.textContent = s.totalDays;
+    els.dueNote.textContent = c.due + " due for review · " + c.fresh + " new words waiting";
+    if (s.lastDay === today) {
+      els.note.textContent = "Done for today — your streak is safe. Come back tomorrow for a new word. Streak freezes left: " + s.freezes + ".";
+    } else if (s.count > 0) {
+      els.note.textContent = "Practise one card today to keep your " + s.count + "-day streak going. Miss a day? A freeze covers it — freezes left: " + s.freezes + ".";
+    } else {
+      els.note.textContent = "Practise one card to start your streak. Miss a day? You have " + s.freezes + " streak freezes — life happens, no guilt.";
+    }
+  }
+  function markPractised() {
+    var s = state.streak;
+    if (s.lastDay === today) return;
+    if (s.lastDay === null) {
+      s.count = 1;
+    } else if (today - s.lastDay === 1) {
+      s.count += 1;
+    } else if (today - s.lastDay === 2 && s.freezes > 0) {
+      s.freezes -= 1; /* one missed day, covered */
+      s.count += 1;
+    } else {
+      s.count = 1; /* fresh start; total days below never resets */
+    }
+    s.lastDay = today;
+    s.totalDays += 1;
+    if (s.count % 7 === 0 && s.freezes < 2) s.freezes += 1;
+    save();
+  }
+
+  /* ---------- Flashcards session ---------- */
+  var activeCat = "all";
+  var queue = [], qIndex = 0, sessionTotal = 0, firstTry = {}, requeued = {}, lastResults = null, aheadMode = false;
+  var fc = {
+    card: document.getElementById("flashcard"), done: document.getElementById("fcDone"),
+    cat: document.getElementById("fcCat"), word: document.getElementById("fcWord"),
+    answer: document.getElementById("fcAnswer"), en: document.getElementById("fcEn"),
+    boxNote: document.getElementById("fcBoxNote"), reveal: document.getElementById("fcReveal"),
+    know: document.getElementById("fcKnow"), again: document.getElementById("fcAgain"),
+    count: document.getElementById("sessionCount"), fill: document.getElementById("sessionFill"),
+    bar: document.getElementById("sessionBar")
+  };
+
+  function pool() {
+    return DECK.filter(function (c) { return activeCat === "all" || c.cat === activeCat; });
+  }
+  function buildQueue(firstId, ahead) {
+    var p = pool();
+    var due = p.filter(function (c) { var cs = cardState(c.id); return cs.seen && cs.due <= today; })
+      .sort(function (a, b) {
+        var ca = cardState(a.id), cb = cardState(b.id);
+        return ca.box - cb.box || ca.due - cb.due || a.id - b.id;
+      });
+    var fresh = p.filter(function (c) { return !cardState(c.id).seen; });
+    if (fresh.length > 1) { /* rotate new words by date so days feel different */
+      var shift = ((today % fresh.length) + fresh.length) % fresh.length;
+      fresh = fresh.slice(shift).concat(fresh.slice(0, shift));
+    }
+    var picked = due.concat(fresh).slice(0, SESSION_SIZE);
+    if (!picked.length && ahead) {
+      picked = p.slice().sort(function (a, b) { return cardState(a.id).due - cardState(b.id).due; })
+        .slice(0, SESSION_SIZE);
+    }
+    if (typeof firstId === "number") {
+      picked = picked.filter(function (c) { return c.id !== firstId; });
+      picked.unshift(DECK[firstId]);
+      picked = picked.slice(0, SESSION_SIZE);
+    }
+    return picked;
+  }
+  function startSession(firstId, ahead) {
+    aheadMode = !!ahead;
+    queue = buildQueue(firstId, ahead);
+    qIndex = 0; firstTry = {}; requeued = {}; sessionTotal = queue.length;
+    if (!queue.length) { showCaughtUp(); return; }
+    fc.done.hidden = true;
+    fc.card.hidden = false;
+    renderCard();
+  }
+  function renderCard() {
+    var c = queue[qIndex], cs = cardState(c.id);
+    fc.cat.textContent = c.catLabel + (cs.seen ? " · review" : " · new word");
+    fc.word.textContent = c.fi;
+    fc.en.textContent = c.en;
+    fc.boxNote.textContent = cs.seen
+      ? "Box " + cs.box + " of 5 — know it and it comes back in " + INTERVALS[Math.min(5, cs.box + 1)] + " days."
+      : "New word — know it and it comes back tomorrow to check it stuck.";
+    fc.answer.hidden = true;
+    fc.reveal.hidden = false;
+    fc.know.hidden = true;
+    fc.again.hidden = true;
+    var answered = Object.keys(firstTry).length;
+    fc.count.textContent = "Card " + Math.min(qIndex + 1, sessionTotal) + " of " + sessionTotal +
+      (answered ? " · " + answered + " answered" : " · guess before you reveal");
+    var pct = sessionTotal ? Math.round((answered / sessionTotal) * 100) : 0;
+    fc.fill.style.width = pct + "%";
+    fc.bar.setAttribute("aria-valuenow", String(pct));
+  }
+  fc.reveal.addEventListener("click", function () {
+    fc.answer.hidden = false;
+    fc.reveal.hidden = true;
+    fc.know.hidden = false;
+    fc.again.hidden = false;
+    fc.know.focus();
+  });
+  document.getElementById("fcListen").addEventListener("click", function () {
+    if (queue[qIndex]) speak(queue[qIndex].fi);
+  });
+  function mark(know) {
+    var c = queue[qIndex];
+    if (!c) return;
+    var cs = cardState(c.id);
+    if (!(c.id in firstTry)) firstTry[c.id] = know;
+    cs.seen = (cs.seen || 0) + 1;
+    if (know) {
+      cs.box = Math.min(5, (cs.box || 0) + 1);
+      cs.due = today + INTERVALS[cs.box];
+    } else {
+      cs.box = 1;
+      cs.due = today + 1;
+      if (!requeued[c.id]) { requeued[c.id] = true; queue.push(c); }
+    }
+    state.cards[c.id] = cs;
+    markPractised();
+    save();
+    renderStats();
+    qIndex += 1;
+    if (qIndex >= queue.length) { showDone(); return; }
+    renderCard();
+    fc.reveal.focus();
+  }
+  fc.know.addEventListener("click", function () { mark(true); });
+  fc.again.addEventListener("click", function () { mark(false); });
+
+  function showDone() {
+    var ids = Object.keys(firstTry);
+    var knew = ids.filter(function (id) { return firstTry[id]; }).length;
+    lastResults = ids.map(function (id) { return firstTry[id]; });
+    fc.card.hidden = true;
+    fc.done.hidden = false;
+    fc.fill.style.width = "100%";
+    fc.bar.setAttribute("aria-valuenow", "100");
+    fc.count.textContent = "Session complete";
+    document.getElementById("doneTitle").textContent = "Session done — hyvin tehty!";
+    var c = counts();
+    document.getElementById("doneText").textContent =
+      "You knew " + knew + " of " + ids.length + " first try. " +
+      "Streak: " + state.streak.count + (state.streak.count === 1 ? " day" : " days") +
+      " · words you know: " + c.known + " of 100. " +
+      (c.due ? c.due + " more cards are due today if you want them." : "Everything due is done — tomorrow brings a new word.");
+    document.getElementById("doneMore").textContent = "Practise 10 more";
+    document.getElementById("doneTitle").setAttribute("tabindex", "-1");
+    document.getElementById("doneTitle").focus();
+  }
+  function showCaughtUp() {
+    fc.card.hidden = true;
+    fc.done.hidden = false;
+    fc.count.textContent = "Nothing due right now";
+    fc.fill.style.width = "100%";
+    fc.bar.setAttribute("aria-valuenow", "100");
+    document.getElementById("doneTitle").textContent = "All caught up — hienoa!";
+    document.getElementById("doneText").textContent =
+      "Every word in this set is scheduled for a later day, which means the system is working. " +
+      "Come back tomorrow, or practise ahead anyway.";
+    document.getElementById("doneMore").textContent = "Practise ahead anyway";
+  }
+  document.getElementById("doneMore").addEventListener("click", function () {
+    startSession(null, true);
+    if (queue.length) fc.reveal.focus();
+  });
+
+  /* Category filter */
+  var chipsEl = document.getElementById("catChips");
+  var chipDefs = [{ id: "all", label: "All situations" }].concat(CATS.map(function (c) {
+    return { id: c.id, label: c.label };
+  }));
+  chipDefs.forEach(function (def) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    var n = def.id === "all" ? DECK.length : DECK.filter(function (c) { return c.cat === def.id; }).length;
+    b.textContent = def.label + " (" + n + ")";
+    b.setAttribute("aria-pressed", def.id === activeCat ? "true" : "false");
+    b.addEventListener("click", function () {
+      activeCat = def.id;
+      Array.prototype.forEach.call(chipsEl.children, function (chip) {
+        chip.setAttribute("aria-pressed", chip === b ? "true" : "false");
+      });
+      startSession(null, false);
+    });
+    chipsEl.appendChild(b);
+  });
+
+  document.getElementById("todayPractice").addEventListener("click", function () {
+    activeCat = "all";
+    Array.prototype.forEach.call(chipsEl.children, function (chip, i) {
+      chip.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    });
+    startSession(todayCard.id, false);
+  });
+
+  /* ---------- Share (spoiler-free result) ---------- */
+  function shareText() {
+    var c = counts(), s = state.streak;
+    var lines = ["Finnish for IT · IT-Suomi — " +
+      new Date().toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })];
+    if (lastResults && lastResults.length) {
+      lines.push(lastResults.map(function (k) { return k ? "🟩" : "🟨"; }).join("") +
+        "  " + lastResults.filter(Boolean).length + "/" + lastResults.length + " first try");
+    }
+    lines.push("🔥 " + s.count + "-day streak · " + c.known + "/100 helpdesk words known");
+    lines.push("Today's word is waiting — can you say it?");
+    lines.push(SHARE_URL + "#finnish");
+    return lines.join("\n");
+  }
+  function doShare(msgEl) {
+    var text = shareText();
+    function copied() { msgEl.textContent = "Copied — paste it into LinkedIn, Instagram or a message."; }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); copied(); }
+      catch (e) { msgEl.textContent = text; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.share) {
+      navigator.share({ title: "Finnish for IT", text: text }).then(function () {
+        msgEl.textContent = "Shared — kiitos!";
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") { msgEl.textContent = ""; return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(copied).catch(fallback);
+        } else { fallback(); }
+      });
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(copied).catch(fallback);
+    } else { fallback(); }
+  }
+  document.getElementById("shareBtn").addEventListener("click", function () {
+    doShare(document.getElementById("shareMsg"));
+  });
+  document.getElementById("doneShare").addEventListener("click", function () {
+    doShare(document.getElementById("doneShareMsg"));
+  });
+
+  /* ---------- Browse the deck ---------- */
+  var deckList = document.getElementById("deckList");
+  CATS.forEach(function (cat) {
+    var group = document.createElement("div");
+    group.className = "deck-group";
+    var h = document.createElement("h4");
+    h.textContent = cat.label + " · " + cat.fi + " (" + cat.items.length + ")";
+    group.appendChild(h);
+    var ul = document.createElement("ul");
+    ul.className = "deck-list";
+    cat.items.forEach(function (pair) {
+      var li = document.createElement("li");
+      var fi = document.createElement("span");
+      fi.className = "fi"; fi.lang = "fi"; fi.textContent = pair[0];
+      var en = document.createElement("span");
+      en.className = "en"; en.textContent = "— " + pair[1];
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mini-listen";
+      btn.setAttribute("aria-label", "Listen to " + pair[0]);
+      btn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+      btn.addEventListener("click", function () { speak(pair[0]); });
+      li.appendChild(fi); li.appendChild(en); li.appendChild(btn);
+      ul.appendChild(li);
+    });
+    group.appendChild(ul);
+    deckList.appendChild(group);
+  });
+
+  renderStats();
+  startSession(null, false);
 })();
 </script>
 <script>
