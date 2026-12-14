@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="IT Start Finland — a free roadmap from new in Finland to your first IT support job, plus Finnish for IT: a daily helpdesk word, flashcards and phrases. By Dennis Maluwa of Maluwa Technologies." />
+<meta name="description" content="IT Start Finland — Finnish for IT: a daily helpdesk word and two minutes of flashcards, plus a free six-stage roadmap to your first IT support job in Finland. By Dennis Maluwa of Maluwa Technologies." />
 <meta name="theme-color" content="#0b7a33" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -56,7 +56,7 @@
     .brand img{width:34px;height:34px}
     .brand .bname{font-size:.94rem;white-space:nowrap}
     .brand .bsub{display:none}
-    .site-in{flex-wrap:wrap;padding:6px 0}
+    .site-in{flex-wrap:wrap;padding:6px 16px}
     nav.main{gap:0;order:3;width:100%;margin-left:0}
     nav.main a{padding:10px 9px;font-size:.9rem;white-space:nowrap}
     nav.main a:first-child{padding-left:0;color:var(--green-ink)}
@@ -64,7 +64,7 @@
 
   /* Hero */
   .hero{background:linear-gradient(180deg,var(--mint) 0%,#fff 92%);padding:52px 0 40px;overflow:hidden}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  .hero-grid{display:block;max-width:860px}
   .hero h1{font-size:clamp(2.3rem,6vw,3.6rem);font-weight:800;letter-spacing:-.02em}
   .hero h1 .accent{color:var(--green)}
   .promise{font-size:clamp(1.08rem,2.6vw,1.3rem);color:#2c3d33;margin:18px 0 0;max-width:34em}
@@ -80,6 +80,20 @@
   .hero-points{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.95rem}
   .hero-points li{display:flex;align-items:center;gap:7px}
   .hero-points svg{flex:none}
+  .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .choice-card{display:block;background:#fff;border:2px solid var(--line);border-radius:20px;padding:22px;
+    text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:border-color .15s}
+  .choice-card:hover{border-color:#a9d3b5}
+  .choice-card .cc-kicker{font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green-ink)}
+  .choice-card h2{font-size:1.35rem;font-weight:800;margin:6px 0 8px}
+  .choice-card p{margin:0;color:var(--muted);font-size:.97rem}
+  .choice-card .cc-go{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-weight:700;color:var(--green-ink)}
+  .hero-secondary{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:20px;align-items:center}
+  .hero-secondary a,.hero-secondary button{background:none;border:none;padding:8px 0;min-height:44px;
+    display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-weight:600;font-size:.95rem;
+    text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit}
+  .hero-secondary a:hover,.hero-secondary button:hover{color:var(--green-ink)}
+  @media (max-width:620px){ .choice-grid{grid-template-columns:1fr} }
 
   /* Hero path visual */
   .path-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:24px 24px 18px}
@@ -99,7 +113,9 @@
   }
 
   /* Sections */
-  section.block{padding:56px 0;scroll-margin-top:64px}
+  section.block{padding:56px 0;scroll-margin-top:80px}
+  #practice{scroll-margin-top:80px}
+  @media (max-width:620px){ section.block,#practice{scroll-margin-top:132px} }
   section.block.tinted{background:var(--mint)}
   .sec-head{max-width:44em;margin-bottom:30px}
   .sec-head h2{font-size:clamp(1.7rem,4.4vw,2.3rem);font-weight:800;letter-spacing:-.01em}
@@ -120,6 +136,10 @@
     padding:9px 18px;min-height:44px;font-weight:600;font-size:.92rem}
   .reset-btn:hover{border-color:#c9d8cd;color:var(--ink)}
   .reset-btn.confirm{border-color:#b3261e;color:#b3261e;background:#fdf1f0}
+
+  .roadmap-top{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start;margin-bottom:34px}
+  .roadmap-top .progress-card{margin-bottom:0}
+  @media (max-width:840px){ .roadmap-top{grid-template-columns:1fr} }
 
   /* Roadmap stages */
   .stages{display:grid;gap:22px}
@@ -158,7 +178,7 @@
   }
 
   /* Finnish for IT */
-  .fi-top{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+  .fi-top{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:22px}
   .today-card{background:var(--green-deep);color:#eaf6ec;border-radius:22px;padding:28px;position:relative;overflow:hidden}
   .today-card::after{content:"";position:absolute;right:-46px;bottom:-70px;width:190px;height:190px;border-radius:50%;
     border:34px solid rgba(18,184,74,.16)}
@@ -177,14 +197,12 @@
   .btn.on-dark:hover{background:rgba(255,255,255,.12)}
   .btn.small{min-height:48px;padding:10px 20px;font-size:.96rem}
 
-  .stats-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
-  .stats-card h3{font-size:1.15rem;font-weight:700;margin-bottom:16px}
-  .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .stat{background:var(--mint);border-radius:14px;padding:14px 16px}
-  .stat .num{font-family:"Sora",sans-serif;font-size:1.75rem;font-weight:800;color:var(--green-ink);line-height:1.1}
-  .stat .lab{color:var(--muted);font-size:.88rem;line-height:1.35;margin-top:2px}
-  .stats-note{color:var(--muted);font-size:.93rem;margin:16px 0 0}
-  .stats-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .stats-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px}
+  .stats-line{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;font-size:.98rem;color:var(--muted)}
+  .stats-line .stat{display:inline-flex;gap:6px;align-items:baseline}
+  .stats-line .num{font-family:"Sora",sans-serif;font-size:1.25rem;font-weight:800;color:var(--green-ink)}
+  .stats-line .sep{color:#b9cec0}
+  .stats-note{color:var(--muted);font-size:.92rem;margin:8px 0 0}
   .share-msg{color:var(--green-ink);font-weight:600;font-size:.93rem;margin:12px 0 0;min-height:1.4em}
 
   .practice{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px}
@@ -234,9 +252,9 @@
     background:var(--mint);display:grid;place-items:center;color:var(--green-ink)}
   .deck-list .mini-listen:hover{background:var(--mint-2)}
   .fi-source{color:var(--muted);font-size:.93rem;margin:20px 0 0;max-width:52em}
-  @media (max-width:840px){ .fi-top{grid-template-columns:1fr} }
   @media (max-width:560px){
-    .today-card,.stats-card,.practice{padding:22px 18px}
+    .today-card,.practice{padding:22px 18px}
+    .stats-card{padding:14px 18px}
     .deck-browse{padding:4px 18px}
     .flashcard{padding:28px 16px 24px}
     .fc-actions .btn{min-width:140px}
@@ -324,7 +342,7 @@
       </span>
     </a>
     <nav class="main" aria-label="Page sections">
-      <a href="#finnish">IT-Suomi</a>
+      <a href="#finnish">Finnish for IT</a>
       <a href="#roadmap">Roadmap</a>
       <a href="#story">Story</a>
       <a href="#resources">Resources</a>
@@ -339,37 +357,31 @@
     <div class="wrap hero-grid">
       <div>
         <h1>IT Start <span class="accent">Finland</span></h1>
-        <p class="promise">The step-by-step route from <strong>new in Finland</strong> to your <strong>first IT support job</strong> — six stages, in the order that works.</p>
+        <p class="promise">Two things, one app: <strong>Finnish for IT</strong> — a daily helpdesk word and two minutes of practice — and a <strong>six-stage roadmap</strong> from new in Finland to your first IT support job.</p>
         <p class="byline">Built by <strong>Dennis Maluwa</strong> of <strong>Maluwa Technologies</strong>, from the route he is walking himself: integration training, Finnish, ICT studies, certificates, and real helpdesk work.</p>
-        <div class="cta-row">
-          <a class="btn primary" href="#roadmap">Start the roadmap
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="choice-grid">
+          <a class="choice-card" href="#finnish">
+            <span class="cc-kicker">Every day · 2 minutes</span>
+            <h2>Finnish for IT</h2>
+            <p>Today's word, then a short flashcard practice — 100 helpdesk words and phrases, with pronunciation and a gentle streak.</p>
+            <span class="cc-go">See today's word
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
           </a>
-          <a class="btn ghost" href="#finnish">Finnish for IT — today's word</a>
-          <a class="btn ghost" href="#story">Read my story</a>
-          <button type="button" class="btn ghost" id="installBtn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v10m0 0 4.5-4.5M12 14 7.5 9.5M4.5 17.5v1A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5v-1" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Install app
-          </button>
+          <a class="choice-card" href="#roadmap">
+            <span class="cc-kicker">The journey · 6 stages</span>
+            <h2>Roadmap</h2>
+            <p>Six stages to your first IT job — settle, learn Finnish, study IT, get certificates, get experience, apply smart. Tick steps off as you go.</p>
+            <span class="cc-go">Open the roadmap
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
         </div>
-        <ul class="hero-points">
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#0b7a33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Free to use</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#0b7a33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No account, no sign-up</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#0b7a33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tick steps off as you go</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#0b7a33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Installable on your phone</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11" stroke="#0b7a33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A new Finnish IT word every day</li>
-        </ul>
-      </div>
-      <div class="path-card" aria-label="The six stages at a glance">
-        <h2>The route at a glance</h2>
-        <ol class="path">
-          <li><span class="dot">1</span><span>Settle &amp; integrate<small>Integration plan and first courses</small></span></li>
-          <li><span class="dot">2</span><span>Learn Finnish<small>Work towards B1, then B2</small></span></li>
-          <li><span class="dot">3</span><span>Study IT<small>Vocational ICT or open-university route</small></span></li>
-          <li><span class="dot">4</span><span>Get certificates<small>Free Cisco courses that prove skills</small></span></li>
-          <li><span class="dot">5</span><span>Get experience<small>Helpdesk placements and practice</small></span></li>
-          <li><span class="dot">6</span><span>Apply smart<small>Realistic, English-friendly roles first</small></span></li>
-        </ol>
+        <div class="hero-secondary">
+          <a href="#story">Read my story</a>
+          <button type="button" id="installBtn">Install app</button>
+          <span>Free · no account, no sign-up</span>
+        </div>
       </div>
     </div>
   </div>
@@ -399,24 +411,18 @@
           </div>
         </article>
 
-        <div class="stats-card">
-          <h3>Your practice</h3>
-          <div class="stats-grid">
-            <div class="stat"><div class="num" id="statStreak">0</div><div class="lab">day streak</div></div>
-            <div class="stat"><div class="num" id="statKnown">0</div><div class="lab">words you know (of 100)</div></div>
-            <div class="stat"><div class="num" id="statDue">0</div><div class="lab">cards due today</div></div>
-            <div class="stat"><div class="num" id="statDays">0</div><div class="lab">practice days in total</div></div>
+        <div class="stats-card" aria-label="Your practice so far">
+          <div class="stats-line">
+            <span class="stat"><span class="num" id="statStreak">0</span> day streak</span><span class="sep" aria-hidden="true">·</span>
+            <span class="stat"><span class="num" id="statKnown">0</span> of 100 words known</span><span class="sep" aria-hidden="true">·</span>
+            <span class="stat"><span class="num" id="statDue">0</span> cards due today</span><span class="sep" aria-hidden="true">·</span>
+            <span class="stat"><span class="num" id="statDays">0</span> practice days</span>
           </div>
           <p class="stats-note" id="streakNote">Practise one card to start your streak. Miss a day? You have 2 streak freezes — life happens, no guilt.</p>
-          <div class="stats-actions">
-            <a class="btn primary small" href="#practice">Start today's practice</a>
-            <button type="button" class="btn ghost small" id="shareBtn">Share my progress</button>
-          </div>
-          <p class="share-msg" id="shareMsg" aria-live="polite"></p>
         </div>
       </div>
 
-      <div class="practice" id="practice">
+      <div class="practice" id="practice" hidden>
         <div class="practice-head">
           <h3>Flashcards</h3>
           <span class="due-note" id="dueNote"></span>
@@ -477,6 +483,7 @@
         <p>Six stages, four concrete steps each. You do not have to finish one stage before starting the next — language, studies and certificates grow side by side. Tick a step off when it is done; your ticks are saved in this browser, so you can come back later.</p>
       </div>
 
+      <div class="roadmap-top">
       <div class="progress-card">
         <div class="progress-top">
           <span class="pct" id="pct">0%</span>
@@ -490,6 +497,18 @@
           <p class="note">Progress is saved only in your own browser — nothing is sent anywhere.</p>
           <button type="button" class="reset-btn" id="resetBtn">Reset progress</button>
         </div>
+      </div>
+      <div class="path-card" aria-label="The six stages at a glance">
+        <h2>The route at a glance</h2>
+        <ol class="path">
+          <li><span class="dot">1</span><span>Settle &amp; integrate<small>Integration plan and first courses</small></span></li>
+          <li><span class="dot">2</span><span>Learn Finnish<small>Work towards B1, then B2</small></span></li>
+          <li><span class="dot">3</span><span>Study IT<small>Vocational ICT or open-university route</small></span></li>
+          <li><span class="dot">4</span><span>Get certificates<small>Free Cisco courses that prove skills</small></span></li>
+          <li><span class="dot">5</span><span>Get experience<small>Helpdesk placements and practice</small></span></li>
+          <li><span class="dot">6</span><span>Apply smart<small>Realistic, English-friendly roles first</small></span></li>
+        </ol>
+      </div>
       </div>
 
       <div class="stages" id="stages"><!-- stages rendered by script --></div>
@@ -1093,10 +1112,8 @@
       picked = p.slice().sort(function (a, b) { return cardState(a.id).due - cardState(b.id).due; })
         .slice(0, SESSION_SIZE);
     }
-    if (typeof firstId === "number") {
-      picked = picked.filter(function (c) { return c.id !== firstId; });
-      picked.unshift(DECK[firstId]);
-      picked = picked.slice(0, SESSION_SIZE);
+    if (picked.length > 1 && picked[0].id === todayCard.id) {
+      picked.push(picked.shift()); /* today's word was just shown — never card 1 */
     }
     return picked;
   }
@@ -1180,6 +1197,7 @@
       "Streak: " + state.streak.count + (state.streak.count === 1 ? " day" : " days") +
       " · words you know: " + c.known + " of 100. " +
       (c.due ? c.due + " more cards are due today if you want them." : "Everything due is done — tomorrow brings a new word.");
+    document.getElementById("doneShare").hidden = false;
     document.getElementById("doneMore").textContent = "Practise 10 more";
     document.getElementById("doneTitle").setAttribute("tabindex", "-1");
     document.getElementById("doneTitle").focus();
@@ -1194,6 +1212,7 @@
     document.getElementById("doneText").textContent =
       "Every word in this set is scheduled for a later day, which means the system is working. " +
       "Come back tomorrow, or practise ahead anyway.";
+    document.getElementById("doneShare").hidden = true;
     document.getElementById("doneMore").textContent = "Practise ahead anyway";
   }
   document.getElementById("doneMore").addEventListener("click", function () {
@@ -1223,13 +1242,23 @@
     chipsEl.appendChild(b);
   });
 
+  var practiceEl = document.getElementById("practice");
+  var practiceStarted = false;
+  function openPractice(restart) {
+    practiceEl.hidden = false;
+    if (restart || !practiceStarted) {
+      practiceStarted = true;
+      startSession(null, false);
+    }
+  }
   document.getElementById("todayPractice").addEventListener("click", function () {
     activeCat = "all";
     Array.prototype.forEach.call(chipsEl.children, function (chip, i) {
       chip.setAttribute("aria-pressed", i === 0 ? "true" : "false");
     });
-    startSession(todayCard.id, false);
+    openPractice(true);
   });
+  if (window.location.hash === "#practice") { openPractice(false); }
 
   /* ---------- Share (spoiler-free result) ---------- */
   function shareText() {
@@ -1271,9 +1300,6 @@
       navigator.clipboard.writeText(text).then(copied).catch(fallback);
     } else { fallback(); }
   }
-  document.getElementById("shareBtn").addEventListener("click", function () {
-    doShare(document.getElementById("shareMsg"));
-  });
   document.getElementById("doneShare").addEventListener("click", function () {
     doShare(document.getElementById("doneShareMsg"));
   });
@@ -1308,7 +1334,6 @@
   });
 
   renderStats();
-  startSession(null, false);
 })();
 </script>
 <script>
