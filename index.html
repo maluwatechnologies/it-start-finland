@@ -375,6 +375,37 @@
     .summary-grid{gap:8px}.summary-grid .sum .n{font-size:1.4rem}
     .today-actions .btn{flex:1 1 140px;justify-content:center;text-align:center;border-radius:16px;padding:12px 14px;font-size:.95rem;line-height:1.3}
   }
+  /* Write-it typing mode */
+  .mode-toggle{flex-wrap:wrap;justify-content:center}
+  .fc-word.fc-prompt-en{font-size:clamp(1.55rem,5.5vw,2.3rem)}
+  .fc-write{max-width:560px;margin:22px auto 0;text-align:left}
+  .fc-write label{display:block;font-weight:700;color:var(--green-deep);margin-bottom:9px}
+  .fc-write-row{display:flex;gap:10px}
+  .fc-write-row input{flex:1;min-width:0;font:inherit;font-size:1.2rem;font-weight:600;color:var(--ink);
+    padding:13px 16px;min-height:56px;border:2px solid #a9c4b1;border-radius:14px;background:#fff}
+  .fc-write-row input::placeholder{color:#8aa393;font-weight:400;font-size:1.02rem}
+  .fc-write-row input:focus{border-color:var(--green);outline:3px solid rgba(18,184,74,.35);outline-offset:1px}
+  .fc-write-row input.is-correct{border-color:var(--green);background:#f0faf2}
+  .fc-write-row input.is-almost{border-color:#d9a441;background:#fdf6e3}
+  .fc-write-row input.is-wrong{border-color:#c0453e;background:#fdf1f0}
+  .fc-write-row .btn{flex:none;justify-content:center}
+  .fc-skip{background:none;border:none;color:var(--muted);font-weight:600;text-decoration:underline;
+    text-underline-offset:3px;padding:10px 4px;min-height:44px}
+  .fc-skip:hover{color:var(--green-ink)}
+  .fc-feedback{margin:14px 0 0;border-radius:14px;padding:14px 16px;font-size:1.02rem;line-height:1.55;text-align:left}
+  .fc-feedback strong{font-family:"Sora",sans-serif}
+  .fc-feedback.ok{background:#e6f6ea;color:#0a4d22;border:1.5px solid #9fd8ae}
+  .fc-feedback.almost{background:#fdf6e3;color:#6b4a00;border:1.5px solid #e3c47c}
+  .fc-feedback.wrong{background:#fdf1f0;color:#7c211c;border:1.5px solid #eba9a4}
+  .fc-feedback.hint{background:var(--mint);color:var(--muted);border:1.5px solid var(--line)}
+  .fc-write-row .btn:disabled{opacity:.55;cursor:default}
+  .fc-write-row input:disabled{color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
+  @media (max-width:560px){
+    .mode-toggle{display:grid;grid-template-columns:1.15fr 1fr .8fr;width:100%;border-radius:22px}
+    .mode-toggle button{padding:10px 6px;font-size:.9rem;line-height:1.2;border-radius:17px}
+    .fc-write-row{flex-direction:column}
+    .fc-write-row .btn{width:100%}
+  }
   @media (prefers-reduced-motion:reduce){
     .flashcard.card-in{animation:none}
   }
@@ -487,15 +518,11 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="finnish-h" tabindex="-1" data-page-heading>Finnish for IT <span lang="fi">· IT-Suomi</span></h2>
-        <p>The Finnish words that get you hired in IT — the ones you actually hear at a helpdesk. One shared word every day, 100 words and phrases by situation, and two minutes of flashcards. Guess first, then reveal: that is how it sticks.</p>
+        <p>The Finnish words that get you hired in IT — the ones you actually hear at a helpdesk. One shared word every day, 100 words and phrases by situation, and two minutes of flashcards. Guess first, then reveal — or switch to Write it and type the Finnish answer yourself. That is how it sticks.</p>
         <div class="share-row">
-          <button type="button" class="btn ghost small" id="sharePageBtn">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="2.6" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="5.5" r="2.6" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="2.6" stroke="currentColor" stroke-width="2"/><path d="m8.3 10.8 7.4-4M8.3 13.2l7.4 4" stroke="currentColor" stroke-width="2"/></svg>
-            Copy link for your teacher
-          </button>
-          <p class="share-note">Paste it into an email or message — it opens straight on this learning page, nothing else.</p>
+          <p class="share-note">Sharing with your teacher? Send this link — it opens straight on this learning page, nothing else:<br />
+          <a href="https://maluwatechnologies.github.io/it-start-finland/#finnish">maluwatechnologies.github.io/it-start-finland/#finnish</a></p>
         </div>
-        <p class="share-feedback" id="sharePageMsg" aria-live="polite"></p>
       </div>
 
       <div class="fi-top">
@@ -552,6 +579,7 @@
           <div class="mode-toggle" role="group" aria-label="Practice mode">
             <button type="button" id="modeRead" aria-pressed="true">Read the word</button>
             <button type="button" id="modeListen" aria-pressed="false">Listen first</button>
+            <button type="button" id="modeWrite" aria-pressed="false">Write it</button>
           </div>
           <span class="mode-hint" id="modeHint">See the Finnish, guess, reveal.</span>
         </div>
@@ -567,8 +595,19 @@
           <p class="fc-ask" id="fcAsk">What does it mean? Say it out loud — in Finnish first, then English.</p>
           <button type="button" class="listen-btn" id="fcListen">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            Listen &amp; repeat
+            <span id="fcListenLabel">Listen &amp; repeat</span>
           </button>
+          <form class="fc-write" id="fcWriteForm" hidden>
+            <label for="fcWriteInput">Write it in Finnish</label>
+            <div class="fc-write-row">
+              <input type="text" id="fcWriteInput" lang="fi" autocomplete="off" autocapitalize="none"
+                     autocorrect="off" spellcheck="false" enterkeyhint="send"
+                     placeholder="Kirjoita suomeksi…" aria-describedby="fcFeedback" />
+              <button type="submit" class="btn primary" id="fcWriteSubmit">Submit</button>
+            </div>
+            <button type="button" class="fc-skip" id="fcWriteSkip">I don't know — show the answer</button>
+            <p class="fc-feedback" id="fcFeedback" aria-live="polite" hidden></p>
+          </form>
           <div class="fc-answer" id="fcAnswer" hidden>
             <div class="en" id="fcEn"></div>
             <div class="fc-example" id="fcExample">
@@ -581,8 +620,9 @@
             <button type="button" class="btn primary" id="fcReveal">Show meaning</button>
             <button type="button" class="btn again" id="fcAgain" hidden>Still learning</button>
             <button type="button" class="btn primary" id="fcKnow" hidden>I know this</button>
+            <button type="button" class="btn primary" id="fcNext" hidden>Next card →</button>
           </div>
-          <p class="kbd-hints"><kbd>Space</kbd> reveal · <kbd>1</kbd> still learning · <kbd>2</kbd> I know this · <kbd>L</kbd> listen</p>
+          <p class="kbd-hints" id="kbdHints"><kbd>Space</kbd> reveal · <kbd>1</kbd> still learning · <kbd>2</kbd> I know this · <kbd>L</kbd> listen</p>
         </div>
 
         <div class="fc-done" id="fcDone" hidden>
@@ -850,36 +890,6 @@
   window.addEventListener("hashchange", function () { show(false); });
   show(true);
 
-  /* Share the learning page: copies the public link ending in
-     #finnish, which opens straight on Finnish for IT. */
-  var SHARE_PAGE_URL = "https://maluwatechnologies.github.io/it-start-finland/#finnish";
-  var shareBtn = document.getElementById("sharePageBtn");
-  var shareMsg = document.getElementById("sharePageMsg");
-  if (shareBtn) {
-    shareBtn.addEventListener("click", function () {
-      function copied() {
-        if (shareMsg) shareMsg.textContent = "Link copied: " + SHARE_PAGE_URL + " — paste it into an email or message to your teacher.";
-      }
-      function fallbackCopy() {
-        var ta = document.createElement("textarea");
-        ta.value = SHARE_PAGE_URL;
-        ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = false;
-        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-        if (ok) copied();
-        else if (shareMsg) shareMsg.textContent = "Copy this link for your teacher: " + SHARE_PAGE_URL;
-        document.body.removeChild(ta);
-      }
-      function copyLink() {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(SHARE_PAGE_URL).then(copied).catch(fallbackCopy);
-        } else { fallbackCopy(); }
-      }
-      copyLink();
-    });
-  }
 })();
 </script>
 
@@ -1466,7 +1476,8 @@
   /* ---------- Flashcards session ---------- */
   var activeCat = "all";
   var queue = [], qIndex = 0, sessionTotal = 0, firstTry = {}, requeued = {}, lastResults = null, aheadMode = false;
-  var listenMode = false, revealed = false, lastWeak = [];
+  var listenMode = false, writeMode = false, revealed = false, lastWeak = [];
+  var writeChecked = false, pendingKnow = null;
   var fc = {
     card: document.getElementById("flashcard"), done: document.getElementById("fcDone"),
     cat: document.getElementById("fcCat"), word: document.getElementById("fcWord"),
@@ -1474,6 +1485,10 @@
     ask: document.getElementById("fcAsk"), exFi: document.getElementById("fcExFi"), exEn: document.getElementById("fcExEn"),
     boxNote: document.getElementById("fcBoxNote"), reveal: document.getElementById("fcReveal"),
     know: document.getElementById("fcKnow"), again: document.getElementById("fcAgain"),
+    next: document.getElementById("fcNext"), listenLabel: document.getElementById("fcListenLabel"),
+    writeForm: document.getElementById("fcWriteForm"), writeInput: document.getElementById("fcWriteInput"),
+    writeSubmit: document.getElementById("fcWriteSubmit"), writeSkip: document.getElementById("fcWriteSkip"),
+    feedback: document.getElementById("fcFeedback"),
     count: document.getElementById("sessionCount"), fill: document.getElementById("sessionFill"),
     bar: document.getElementById("sessionBar")
   };
@@ -1520,13 +1535,32 @@
   function renderCard() {
     var c = queue[qIndex], cs = cardState(c.id);
     revealed = false;
-    fc.cat.textContent = c.catLabel + (cs.seen ? " · review" : " · new word") + (listenMode ? " · listening" : "");
-    fc.word.textContent = listenMode ? "Kuuntele…" : c.fi;
+    writeChecked = false;
+    pendingKnow = null;
+    fc.cat.textContent = c.catLabel + (cs.seen ? " · review" : " · new word") +
+      (listenMode ? " · listening" : writeMode ? " · writing" : "");
+    fc.word.textContent = listenMode ? "Kuuntele…" : writeMode ? c.en : c.fi;
+    fc.word.lang = writeMode ? "en" : "fi";
     fc.word.classList.toggle("fc-hidden-word", listenMode);
+    fc.word.classList.toggle("fc-prompt-en", writeMode);
     fc.ask.textContent = listenMode
       ? "Listen first. What did you hear, and what does it mean? Tap listen again if you need to."
-      : "What does it mean? Say it out loud — in Finnish first, then English.";
-    fc.en.textContent = listenMode ? c.fi + " — " + c.en : c.en;
+      : writeMode
+        ? "How do you say this in Finnish? Write your answer, then submit to check."
+        : "What does it mean? Say it out loud — in Finnish first, then English.";
+    fc.en.textContent = listenMode ? c.fi + " — " + c.en : writeMode ? c.fi : c.en;
+    fc.en.lang = writeMode ? "fi" : "en";
+    fc.listenLabel.textContent = writeMode ? "Listen for a hint" : "Listen & repeat";
+    fc.writeForm.hidden = !writeMode;
+    fc.writeInput.value = "";
+    fc.writeInput.disabled = false;
+    fc.writeInput.className = "";
+    fc.writeSubmit.disabled = false;
+    fc.writeSkip.hidden = false;
+    fc.feedback.hidden = true;
+    fc.feedback.className = "fc-feedback";
+    fc.feedback.textContent = "";
+    fc.next.hidden = true;
     fc.exFi.textContent = c.exFi;
     fc.exEn.textContent = c.exEn;
     fc.card.classList.remove("card-in");
@@ -1537,18 +1571,31 @@
       ? "Box " + cs.box + " of 5 — know it and it comes back in " + INTERVALS[Math.min(5, cs.box + 1)] + " days."
       : "New word — know it and it comes back tomorrow to check it stuck.";
     fc.answer.hidden = true;
-    fc.reveal.hidden = false;
+    fc.reveal.hidden = writeMode;
     fc.know.hidden = true;
     fc.again.hidden = true;
     var answered = Object.keys(firstTry).length;
     fc.count.textContent = Math.min(qIndex + 1, sessionTotal) + " / " + sessionTotal +
-      (answered ? " · " + answered + " answered" : " · guess before you reveal");
+      (answered ? " · " + answered + " answered"
+        : writeMode ? " · write your answer" : " · guess before you reveal");
     var pct = sessionTotal ? Math.round((answered / sessionTotal) * 100) : 0;
     fc.fill.style.width = pct + "%";
     fc.bar.setAttribute("aria-valuenow", String(pct));
+    if (writeMode) {
+      var practiceNow = document.getElementById("practice");
+      var pageNow = document.getElementById("page-finnish");
+      if (practiceNow && !practiceNow.hidden && !(pageNow && pageNow.hidden)) {
+        fc.writeInput.focus({ preventScroll: true });
+      }
+    }
+  }
+  function focusCardStart() {
+    if (!queue.length || fc.card.hidden) return;
+    if (writeMode) fc.writeInput.focus({ preventScroll: true });
+    else fc.reveal.focus({ preventScroll: true });
   }
   function revealCard(focus) {
-    if (revealed || !queue[qIndex]) return;
+    if (writeMode || revealed || !queue[qIndex]) return;
     revealed = true;
     fc.word.textContent = queue[qIndex].fi;
     fc.word.classList.remove("fc-hidden-word");
@@ -1565,6 +1612,12 @@
     if (!practiceEl2 || practiceEl2.hidden || fc.card.hidden || (finnishPage && finnishPage.hidden)) return;
     var t = e.target;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+    if (writeMode) {
+      /* Typing mode: Enter submits / moves on via the focused button.
+         Space and 1/2 must not reveal or grade behind the exercise. */
+      if ((e.key === "l" || e.key === "L") && queue[qIndex]) speak(queue[qIndex].fi);
+      return;
+    }
     if (e.code === "Space" && !revealed) { e.preventDefault(); revealCard(true); }
     else if (revealed && e.key === "1") { e.preventDefault(); mark(false); }
     else if (revealed && e.key === "2") { e.preventDefault(); mark(true); }
@@ -1572,6 +1625,111 @@
   });
   document.getElementById("fcListen").addEventListener("click", function () {
     if (queue[qIndex]) speak(queue[qIndex].fi);
+  });
+
+  /* Write-it checking: forgiving about case, extra spaces and
+     punctuation; ä/ö typed as a/o is "almost" (still learning),
+     so the correct spelling gets one more review tomorrow. */
+  function normalizeAnswer(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[\u2019\u2018]/g, "'")
+      .replace(/[-/]/g, " ")
+      .replace(/[.,!?;:"'()\[\]\u2026]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function foldDiacritics(text) {
+    return text.replace(/ä/g, "a").replace(/ö/g, "o").replace(/å/g, "a")
+      .replace(/[éè]/g, "e").replace(/ü/g, "u");
+  }
+  function answerVariants(fi) {
+    var variants = [];
+    String(fi).split("/").forEach(function (part) {
+      var plain = part.replace(/\([^)]*\)/g, " ");
+      [part, plain].forEach(function (v) {
+        var n = normalizeAnswer(v);
+        if (n && variants.indexOf(n) === -1) variants.push(n);
+      });
+    });
+    return variants;
+  }
+  function gradeAnswer(raw, fi) {
+    var given = normalizeAnswer(raw);
+    var variants = answerVariants(fi);
+    if (variants.indexOf(given) !== -1) return "correct";
+    var folded = foldDiacritics(given);
+    for (var i = 0; i < variants.length; i++) {
+      if (foldDiacritics(variants[i]) === folded) return "almost";
+    }
+    return "wrong";
+  }
+  function showFeedback(kind, lead, strongText, rest) {
+    fc.feedback.className = "fc-feedback " + kind;
+    fc.feedback.textContent = "";
+    fc.feedback.appendChild(document.createTextNode(lead));
+    if (strongText) {
+      var strong = document.createElement("strong");
+      strong.lang = "fi";
+      strong.textContent = strongText;
+      fc.feedback.appendChild(strong);
+    }
+    if (rest) fc.feedback.appendChild(document.createTextNode(rest));
+    fc.feedback.hidden = false;
+  }
+  function checkWrite(skipped) {
+    var c = queue[qIndex];
+    if (!c || writeChecked) return;
+    var raw = fc.writeInput.value;
+    if (!skipped && !raw.trim()) {
+      showFeedback("hint", "Write an answer first — even a guess helps it stick.", "", "");
+      fc.writeInput.focus({ preventScroll: true });
+      return;
+    }
+    var result = skipped ? "wrong" : gradeAnswer(raw, c.fi);
+    writeChecked = true;
+    revealed = true;
+    pendingKnow = result === "correct";
+    fc.writeInput.disabled = true;
+    fc.writeSubmit.disabled = true;
+    fc.writeSkip.hidden = true;
+    fc.writeInput.className = "is-" + result;
+    if (result === "correct") {
+      showFeedback("ok", "✓ Correct — oikein! ", c.fi, "");
+    } else if (result === "almost") {
+      showFeedback("almost", "Almost — check ä/ö. Correct spelling: ", c.fi,
+        ". You wrote: " + raw.trim() + ". It comes back tomorrow so the spelling sticks.");
+    } else if (skipped) {
+      showFeedback("wrong", "No problem — the correct answer is ", c.fi,
+        ". It comes back tomorrow.");
+    } else {
+      showFeedback("wrong", "Not quite. Correct answer: ", c.fi,
+        ". You wrote: " + raw.trim() + ". It comes back tomorrow.");
+    }
+    fc.listenLabel.textContent = "Listen to the answer";
+    var csNow = cardState(c.id);
+    fc.boxNote.textContent = pendingKnow
+      ? "Oikein! It comes back in " + INTERVALS[Math.min(5, (csNow.box || 0) + 1)] +
+        (INTERVALS[Math.min(5, (csNow.box || 0) + 1)] === 1 ? " day" : " days") + " to check it stuck."
+      : "Still learning — it comes back tomorrow, and once more at the end of this session.";
+    fc.answer.hidden = false;
+    fc.reveal.hidden = true;
+    fc.know.hidden = true;
+    fc.again.hidden = true;
+    fc.next.hidden = false;
+    fc.next.focus({ preventScroll: true });
+  }
+  fc.writeForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    checkWrite(false);
+  });
+  fc.writeSkip.addEventListener("click", function () { checkWrite(true); });
+  fc.next.addEventListener("click", function () {
+    if (!writeChecked || pendingKnow === null) return;
+    var know = pendingKnow;
+    pendingKnow = null;
+    writeChecked = false;
+    mark(know); /* same SRS: correct = I know this, else Still learning */
   });
   function mark(know) {
     var c = queue[qIndex];
@@ -1594,7 +1752,7 @@
     qIndex += 1;
     if (qIndex >= queue.length) { showDone(); return; }
     renderCard();
-    fc.reveal.focus({ preventScroll: true });
+    if (!writeMode) fc.reveal.focus({ preventScroll: true });
   }
   fc.know.addEventListener("click", function () { mark(true); });
   fc.again.addEventListener("click", function () { mark(false); });
@@ -1661,12 +1819,12 @@
   }
   document.getElementById("doneMore").addEventListener("click", function () {
     startSession(null, true);
-    if (queue.length) fc.reveal.focus({ preventScroll: true });
+    focusCardStart();
   });
   document.getElementById("doneWeak").addEventListener("click", function () {
     if (!lastWeak.length) return;
     startSession(null, false, lastWeak);
-    if (queue.length) fc.reveal.focus({ preventScroll: true });
+    focusCardStart();
   });
 
   /* Category filter */
@@ -1723,17 +1881,32 @@
   });
   var modeRead = document.getElementById("modeRead");
   var modeListen = document.getElementById("modeListen");
-  function setMode(listen) {
-    listenMode = listen;
-    modeRead.setAttribute("aria-pressed", listen ? "false" : "true");
-    modeListen.setAttribute("aria-pressed", listen ? "true" : "false");
-    document.getElementById("modeHint").textContent = listen
-      ? "Hear the Finnish first, guess, then reveal the word and meaning."
+  var modeWrite = document.getElementById("modeWrite");
+  function setMode(mode) {
+    /* A checked-but-not-yet-advanced write answer still counts. */
+    if (mode !== "write" && writeChecked && pendingKnow !== null) {
+      var know = pendingKnow;
+      pendingKnow = null;
+      writeChecked = false;
+      mark(know);
+    }
+    listenMode = mode === "listen";
+    writeMode = mode === "write";
+    modeRead.setAttribute("aria-pressed", mode === "read" ? "true" : "false");
+    modeListen.setAttribute("aria-pressed", mode === "listen" ? "true" : "false");
+    modeWrite.setAttribute("aria-pressed", mode === "write" ? "true" : "false");
+    document.getElementById("modeHint").textContent =
+      mode === "listen" ? "Hear the Finnish first, guess, then reveal the word and meaning."
+      : mode === "write" ? "See the English, write the Finnish, submit to check."
       : "See the Finnish, guess, reveal.";
+    document.getElementById("kbdHints").innerHTML = mode === "write"
+      ? "<kbd>Enter</kbd> submit · <kbd>Enter</kbd> again for the next card · <kbd>L</kbd> listen for a hint"
+      : "<kbd>Space</kbd> reveal · <kbd>1</kbd> still learning · <kbd>2</kbd> I know this · <kbd>L</kbd> listen";
     if (practiceStarted && queue.length && !fc.card.hidden) renderCard();
   }
-  modeRead.addEventListener("click", function () { setMode(false); });
-  modeListen.addEventListener("click", function () { setMode(true); });
+  modeRead.addEventListener("click", function () { setMode("read"); });
+  modeListen.addEventListener("click", function () { setMode("listen"); });
+  modeWrite.addEventListener("click", function () { setMode("write"); });
   if (window.location.hash === "#practice") { openPractice(false); }
 
   /* ---------- Share (spoiler-free result) ---------- */
