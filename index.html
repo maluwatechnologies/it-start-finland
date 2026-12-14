@@ -445,9 +445,6 @@
   .story-teaser{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);max-width:720px}
   .story-teaser p{margin:0;color:var(--muted)}
   .story-teaser p strong{color:var(--ink)}
-  .share-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
-  .share-note{color:var(--muted);font-size:.94rem;margin:0}
-  .share-feedback{color:var(--green-ink);font-weight:600;font-size:.94rem;margin:0;min-height:1.4em}
   .page-end-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
   @media (max-width:620px){ .home-hero{padding:40px 0 48px} .home-logo{width:60px;height:60px} }
 </style>
@@ -484,7 +481,7 @@
         <p class="promise">Helping newcomers in Finland <strong>learn the Finnish used in IT helpdesk work</strong> — and follow a clear route to their <strong>first IT job</strong>.</p>
         <p class="byline">By <strong>Dennis Maluwa</strong> of <strong>Maluwa Technologies</strong>, built from the route he is walking himself.</p>
         <ul class="objectives">
-          <li><span class="tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Learn helpdesk Finnish daily</strong> — one shared word a day and a 10-word writing exercise, from 100 real workplace words and phrases.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Learn helpdesk Finnish daily</strong> — one shared word a day and a 10-word writing exercise, from 300 real workplace words and phrases.</span></li>
           <li><span class="tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Follow a clear route</strong> — six stages from settling and integration to applying for your first IT support job.</span></li>
           <li><span class="tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Build proof as you go</strong> — studies, certificates and real experience that employers can see.</span></li>
         </ul>
@@ -524,11 +521,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="finnish-h" tabindex="-1" data-page-heading>Finnish for IT <span lang="fi">· IT-Suomi</span></h2>
-        <p>The Finnish words that get you hired in IT — the ones you actually hear at a helpdesk. One shared word every day, 100 words and phrases by situation, and a 10-word writing exercise: you see a Finnish word, type what you think it means in English, submit — and only then the correct meaning is revealed. After 10 words the exercise stops and gives you your score. That is how it sticks.</p>
-        <div class="share-row">
-          <p class="share-note">Sharing with your teacher? Send this link — it opens straight on this learning page, nothing else:<br />
-          <a href="https://maluwatechnologies.github.io/it-start-finland/#finnish">maluwatechnologies.github.io/it-start-finland/#finnish</a></p>
-        </div>
+        <p>The Finnish words that get you hired in IT — the ones you actually hear at a helpdesk. One shared word every day, 300 words and phrases by situation, and a 10-word writing exercise: you see a Finnish word, type what you think it means in English, submit — and only then the correct meaning is revealed. After 10 words the exercise stops and gives you your score. That is how it sticks.</p>
       </div>
 
       <div class="fi-top">
@@ -567,7 +560,7 @@
         <div class="stats-card" aria-label="Your practice so far">
           <div class="stats-line">
             <span class="stat"><span class="flame" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.6 3.2-.7 4.9-2 6.6C8.8 10.6 7.8 12 7.8 13.8A4.4 4.4 0 0 0 12.2 18a4.4 4.4 0 0 0 4.3-4.5c0-1.4-.6-2.5-1.3-3.7-.4 1-1 1.7-1.9 2.2.3-3.2-.3-6.8-1.3-9.5ZM12 21.5a7.6 7.6 0 0 1-7.5-7.7c0-2.9 1.5-5 2.9-6.9C8.9 4.9 10.4 3 10.2.8c3 1.6 4.9 4 5.7 7 .6-.7 1-1.5 1.3-2.4 1.5 1.9 2.3 4.2 2.3 6.7A7.6 7.6 0 0 1 12 21.5Z" transform="scale(.92) translate(1,1)"/></svg></span><span class="num" id="statStreak">0</span> day streak</span><span class="sep" aria-hidden="true">·</span>
-            <span class="stat"><span class="num" id="statKnown">0</span> of 100 words known</span><span class="sep" aria-hidden="true">·</span>
+            <span class="stat"><span class="num" id="statKnown">0</span> of 300 words known</span><span class="sep" aria-hidden="true">·</span>
             <span class="stat"><span class="num" id="statDue">0</span> cards due today</span><span class="sep" aria-hidden="true">·</span>
             <span class="stat"><span class="num" id="statDays">0</span> practice days</span>
           </div>
@@ -661,7 +654,7 @@
       </div>
 
       <details class="deck-browse" id="deckBrowse">
-        <summary>Browse all 100 words &amp; phrases (reference — not part of the exercise)</summary>
+        <summary>Browse all 300 words &amp; phrases (reference — not part of the exercise)</summary>
         <div id="deckList"></div>
       </details>
 
@@ -1146,7 +1139,7 @@
 (function () {
   "use strict";
 
-  /* Finnish for IT deck — 100 scenario items. Terms follow TEPA-termipankki
+  /* Finnish for IT deck — 300 scenario items. Terms follow TEPA-termipankki
      (Sanastokeskus) recommendations; phrases are everyday helpdesk Finnish. */
   var CATS = [
     { id: "devices", label: "Devices", fi: "Laitteet", items: [
@@ -1227,6 +1220,222 @@
       ["Kokeillaan yhdessä.", "Let's try together."],
       ["Tulen luokkaan katsomaan.", "I'll come to the classroom to take a look."],
       ["Abitti ei käynnisty.", "Abitti won't start."]
+    ]},
+    { id: "printing", label: "Printer & printing", fi: "Tulostus", items: [
+      ["tulostaa", "to print", "Tulostan kokeen opettajalle.", "I'll print the exam for the teacher."],
+      ["paperitukos", "paper jam", "Paperitukos pysäytti tulostimen.", "A paper jam stopped the printer."],
+      ["värikasetti", "toner cartridge / ink cartridge", "Värikasetti on tyhjä.", "The toner cartridge is empty."],
+      ["tulostusjono", "print queue", "Työ odottaa tulostusjonossa.", "The job is waiting in the print queue."],
+      ["kaksipuolinen tulostus", "double-sided printing", "Käytä kaksipuolista tulostusta.", "Use double-sided printing."],
+      ["paperilokero", "paper tray", "Paperilokero on tyhjä.", "The paper tray is empty."],
+      ["lisätä paperia", "to add paper", "Lisää paperia tulostimeen.", "Add paper to the printer."],
+      ["skannata", "to scan", "Skannaan todistuksen PDF-tiedostoksi.", "I'll scan the certificate into a PDF file."],
+      ["kopioida", "to photocopy", "Kopioin lomakkeen kahdesti.", "I'll photocopy the form twice."],
+      ["väritulostus", "colour printing", "Väritulostus on käytössä vain toimistossa.", "Colour printing is only available in the office."],
+      ["mustavalkotulostus", "black-and-white printing", "Mustavalkotulostus riittää tähän.", "Black-and-white printing is enough for this."],
+      ["tulostusasetukset", "print settings", "Tarkista tulostusasetukset ennen tulostamista.", "Check the print settings before printing."],
+      ["oletustulostin", "default printer", "Oletustulostin on väärä luokassa.", "The default printer is wrong in the classroom."],
+      ["tulostin ei vastaa", "the printer is not responding", "Näyttö sanoo, että tulostin ei vastaa.", "The screen says the printer is not responding."],
+      ["perua tulostus", "to cancel printing", "Peru tulostus, jos työ on väärä.", "Cancel the printing if the job is wrong."],
+      ["tulostettu sivu", "printed page", "Tulostettu sivu on haalea.", "The printed page is faded."],
+      ["A4-paperi", "A4 paper", "Laita A4-paperia lokeroon.", "Put A4 paper in the tray."],
+      ["niitata", "to staple", "Niittaan kokeen sivut yhteen.", "I'll staple the exam pages together."],
+      ["tulostusalue", "print area", "Tulostusalue on liian pieni.", "The print area is too small."],
+      ["monitoimilaite", "multifunction printer", "Monitoimilaite tulostaa ja skannaa.", "The multifunction printer prints and scans."]
+    ]},
+    { id: "email", label: "Email & communication", fi: "Sähköposti ja viestintä", items: [
+      ["sähköposti", "email", "Lähetän sinulle sähköpostin.", "I'll send you an email."],
+      ["sähköpostiosoite", "email address", "Mikä on sähköpostiosoitteesi?", "What is your email address?"],
+      ["viesti", "message", "Sain viestisi aamulla.", "I got your message in the morning."],
+      ["lähettää viesti", "to send a message", "Lähetä viesti, kun olet valmis.", "Send a message when you are ready."],
+      ["vastata viestiin", "to reply to a message", "Vastaan viestiin tänään.", "I'll reply to the message today."],
+      ["liite", "attachment", "Liite ei aukea.", "The attachment won't open."],
+      ["liittää tiedosto", "to attach a file", "Liitä tiedosto viestiin.", "Attach the file to the message."],
+      ["roskaposti", "spam / junk mail", "Viesti meni roskapostiin.", "The message went to spam."],
+      ["saapuneet viestit", "inbox", "Saapuneet-kansiossa on uusi tukipyyntö.", "There's a new support ticket in the inbox."],
+      ["lähetetyt viestit", "sent messages", "Tarkista lähetetyt viestit.", "Check your sent messages."],
+      ["aiherivi", "subject line", "Kirjoita selkeä aiherivi.", "Write a clear subject line."],
+      ["vastaanottaja", "recipient", "Vastaanottaja on väärä.", "The recipient is wrong."],
+      ["lähettäjä", "sender", "Tunnistatko lähettäjän?", "Do you recognise the sender?"],
+      ["välittää viesti", "to forward a message", "Välitän viestin esimiehelle.", "I'll forward the message to my supervisor."],
+      ["poistaa viesti", "to delete a message", "Poista vanha viesti.", "Delete the old message."],
+      ["arkistoida", "to archive", "Arkistoin valmiit tukipyynnöt.", "I archive finished tickets."],
+      ["kokouskutsu", "meeting invitation", "Kokouskutsu tuli sähköpostiin.", "The meeting invitation arrived by email."],
+      ["kalenteri", "calendar", "Kokous on kalenterissa huomenna.", "The meeting is in the calendar tomorrow."],
+      ["etäkokous", "online meeting", "Etäkokous alkaa kello yhdeksän.", "The online meeting starts at nine."],
+      ["jakaa näyttö", "to share your screen", "Jaa näyttösi kokouksessa.", "Share your screen in the meeting."],
+      ["mykistää mikrofoni", "to mute the microphone", "Mykistä mikrofoni, kun et puhu.", "Mute your microphone when you're not speaking."],
+      ["kamera ei toimi", "the camera is not working", "Kamera ei toimi Teams-kokouksessa.", "The camera isn't working in the Teams meeting."],
+      ["ääni ei kuulu", "there is no sound", "Ääni ei kuulu kokouksessa.", "There's no sound in the meeting."],
+      ["pikaviesti", "instant message", "Lähetin pikaviestin kollegalle.", "I sent an instant message to a colleague."],
+      ["allekirjoitus", "signature", "Lisää allekirjoitus sähköpostiin.", "Add a signature to your email."]
+    ]},
+    { id: "classroom", label: "Classroom, Abitti & exams", fi: "Luokka, Abitti ja kokeet", items: [
+      ["luokkahuone", "classroom", "Luokkahuone on toisessa kerroksessa.", "The classroom is on the second floor."],
+      ["opiskelija", "student", "Opiskelija tarvitsee apua kirjautumisessa.", "The student needs help logging in."],
+      ["opettaja", "teacher", "Opettaja aloittaa kokeen.", "The teacher starts the exam."],
+      ["koe", "exam / test", "Koe alkaa kello kahdeksan.", "The exam starts at eight."],
+      ["koejärjestelmä", "exam system", "Koejärjestelmä toimii nyt.", "The exam system is working now."],
+      ["Abitti-palvelin", "Abitti server", "Abitti-palvelin käynnistetään ennen koetta.", "The Abitti server is started before the exam."],
+      ["käynnistää Abitti", "to start Abitti", "Käynnistämme Abitin ennen koetta.", "We start Abitti before the exam."],
+      ["USB-käynnistys", "booting from USB", "USB-käynnistys ei onnistu tällä koneella.", "Booting from USB doesn't work on this machine."],
+      ["Abitti-tikku", "Abitti USB stick", "Abitti-tikku ei käynnisty.", "The Abitti USB stick won't boot."],
+      ["valvoja", "exam supervisor", "Valvoja tarkistaa opiskelijoiden nimet.", "The exam supervisor checks the students' names."],
+      ["palauttaa koe", "to submit the exam", "Palauta koe ennen ajan loppumista.", "Submit the exam before time runs out."],
+      ["vastaus", "answer", "Vastaus tallentuu automaattisesti.", "The answer is saved automatically."],
+      ["tehtävä", "task / assignment", "Tehtävä on vaikea.", "The task is difficult."],
+      ["älytaulu", "smart board", "Älytaulu ei reagoi kosketukseen.", "The smart board doesn't respond to touch."],
+      ["videotykki", "projector", "Videotykki näyttää vain sinistä ruutua.", "The projector only shows a blue screen."],
+      ["peilata näyttö", "to mirror the screen", "Peilaa näyttö älytaululle.", "Mirror your screen to the smart board."],
+      ["dokumenttikamera", "document camera", "Dokumenttikamera on opettajan pöydällä.", "The document camera is on the teacher's desk."],
+      ["latausvaunu", "charging cart", "Kannettavat ovat latausvaunussa.", "The laptops are in the charging cart."],
+      ["lainata laite", "to borrow a device", "Opiskelija lainaa laitteen päiväksi.", "The student borrows a device for the day."],
+      ["palauttaa laite", "to return a device", "Palauta laite tunnin jälkeen.", "Return the device after the lesson."],
+      ["oppitunti", "lesson", "Oppitunti alkaa pian.", "The lesson starts soon."],
+      ["lukujärjestys", "timetable", "Lukujärjestys muuttui tänään.", "The timetable changed today."],
+      ["Wilma", "Wilma (school communication system)", "Viesti tuli Wilmaan.", "The message came to Wilma."],
+      ["koeaika", "exam time", "Koeaika loppuu kello kaksitoista.", "The exam time ends at twelve."],
+      ["Koe on käynnissä.", "The exam is in progress.", "Hiljaa, koe on käynnissä.", "Quiet, the exam is in progress."]
+    ]},
+    { id: "intune", label: "Intune & device management", fi: "Laitteiden hallinta", items: [
+      ["laitehallinta", "device management", "Laitehallinta helpottaa työtä.", "Device management makes the work easier."],
+      ["hallittu laite", "managed device", "Tämä on hallittu laite.", "This is a managed device."],
+      ["rekisteröidä laite", "to enrol a device", "Rekisteröi laite Intuneen.", "Enrol the device in Intune."],
+      ["Autopilot-käyttöönotto", "Autopilot setup", "Autopilot-käyttöönotto kestää hetken.", "The Autopilot setup takes a moment."],
+      ["käyttöönotto", "deployment / setup", "Uuden laitteen käyttöönotto alkaa aamulla.", "Setting up the new device starts in the morning."],
+      ["käytäntö", "policy", "Uusi käytäntö lukitsee näytön automaattisesti.", "The new policy locks the screen automatically."],
+      ["vaatimustenmukaisuus", "compliance", "Laitteen vaatimustenmukaisuus tarkistetaan.", "The device's compliance is checked."],
+      ["etätyhjennys", "remote wipe", "Etätyhjennys poistaa laitteen tiedot.", "A remote wipe deletes the device's data."],
+      ["palauttaa tehdasasetukset", "to reset to factory settings", "Palautan laitteen tehdasasetukset.", "I'll reset the device to factory settings."],
+      ["sovellusten jakelu", "app deployment", "Sovellusten jakelu tapahtuu Intunesta.", "Apps are deployed from Intune."],
+      ["ryhmä", "group", "Lisää käyttäjä ryhmään.", "Add the user to the group."],
+      ["sarjanumero", "serial number", "Mikä on laitteen sarjanumero?", "What is the device's serial number?"],
+      ["laiteluettelo", "device inventory", "Laiteluettelo päivitetään viikoittain.", "The device inventory is updated weekly."],
+      ["inventaariotarra", "asset tag", "Inventaariotarra on laitteen pohjassa.", "The asset tag is on the bottom of the device."],
+      ["takuu", "warranty", "Laitteen takuu on voimassa vielä vuoden.", "The device's warranty is valid for another year."],
+      ["huolto", "repair service", "Laite lähtee huoltoon huomenna.", "The device goes in for repair tomorrow."],
+      ["varalaite", "spare device", "Annan sinulle varalaitteen.", "I'll give you a spare device."],
+      ["synkronoida", "to sync", "Synkronoi laite ja kokeile uudelleen.", "Sync the device and try again."],
+      ["hallittu sovellus", "managed app", "Hallittu sovellus päivittyy automaattisesti.", "The managed app updates automatically."],
+      ["laitteen tila", "device status", "Tarkistan laitteen tilan Intunesta.", "I'll check the device status in Intune."]
+    ]},
+    { id: "troubleshooting", label: "Troubleshooting", fi: "Vianetsintä", items: [
+      ["tarkistaa", "to check", "Tarkistan kaapelin ensin.", "I'll check the cable first."],
+      ["kokeilla", "to try", "Kokeile kirjautua uudelleen.", "Try logging in again."],
+      ["korjata", "to fix / repair", "Korjaan ongelman tänään.", "I'll fix the problem today."],
+      ["vaihtaa", "to replace", "Vaihdamme rikki menneen hiiren.", "We'll replace the broken mouse."],
+      ["irrottaa", "to unplug", "Irrota kaapeli varovasti.", "Unplug the cable carefully."],
+      ["kytkeä", "to plug in / connect", "Kytke laturi pistorasiaan.", "Plug the charger into the socket."],
+      ["pistorasia", "power socket", "Pistorasia on pöydän alla.", "The power socket is under the desk."],
+      ["virtajohto", "power cord", "Virtajohto on irti.", "The power cord is unplugged."],
+      ["jumittunut", "frozen / stuck", "Näyttö on jumittunut.", "The screen is frozen."],
+      ["hidas tietokone", "slow computer", "Hidas tietokone hidastaa työtä.", "A slow computer slows down work."],
+      ["ei käynnisty", "won't turn on", "Laite ei käynnisty ollenkaan.", "The device won't turn on at all."],
+      ["musta näyttö", "black screen", "Musta näyttö voi johtua kaapelista.", "A black screen can be caused by the cable."],
+      ["sininen ruutu", "blue screen", "Sininen ruutu tuli kesken työn.", "A blue screen appeared in the middle of work."],
+      ["virhekoodi", "error code", "Kirjoita virhekoodi tukipyyntöön.", "Write the error code in the ticket."],
+      ["ongelma toistuu", "the problem keeps happening", "Ongelma toistuu joka viikko.", "The problem keeps happening every week."],
+      ["vika", "fault", "Laitteessa on vika.", "The device has a fault."],
+      ["rikki", "broken", "Näppäimistö on rikki.", "The keyboard is broken."],
+      ["toimii välillä", "works sometimes", "Tulostin toimii välillä, välillä ei.", "The printer works sometimes and sometimes not."],
+      ["käynnistää vikasietotilassa", "to start in safe mode", "Käynnistä kone vikasietotilassa.", "Start the computer in safe mode."],
+      ["tyhjentää välimuisti", "to clear the cache", "Tyhjennä selaimen välimuisti.", "Clear the browser cache."],
+      ["välimuisti", "cache", "Välimuisti voi aiheuttaa virheen.", "The cache can cause an error."],
+      ["evästeet", "cookies", "Salli evästeet sivustolla.", "Allow cookies on the website."],
+      ["ponnahdusikkuna", "pop-up window", "Ponnahdusikkuna estää kirjautumisen.", "A pop-up window is blocking the login."],
+      ["estetty", "blocked", "Sivusto on estetty verkossa.", "The website is blocked on the network."],
+      ["aikakatkaisu", "timeout", "Yhteys päättyi aikakatkaisuun.", "The connection ended in a timeout."],
+      ["Se auttoi.", "That helped.", "Käynnistin koneen uudelleen. Se auttoi.", "I restarted the computer. That helped."],
+      ["Ei auta.", "It doesn't help.", "Käynnistin uudelleen, mutta ei auta.", "I restarted it, but it doesn't help."],
+      ["Vika on kaapelissa.", "The fault is in the cable.", "Vika on kaapelissa, ei laitteessa.", "The fault is in the cable, not the device."],
+      ["Tarvitsen lisätietoja.", "I need more information.", "Tarvitsen lisätietoja ongelmasta.", "I need more information about the problem."],
+      ["Eskaloin asian.", "I'll escalate the issue.", "Eskaloin asian toiselle tiimille.", "I'll escalate the issue to another team."]
+    ]},
+    { id: "workplace", label: "Workplace", fi: "Työpaikka", items: [
+      ["työpaikka", "workplace", "Työpaikka on Vantaalla.", "The workplace is in Vantaa."],
+      ["toimisto", "office", "Toimisto on toisessa kerroksessa.", "The office is on the second floor."],
+      ["esimies", "supervisor", "Esimies hyväksyy loman.", "The supervisor approves the holiday."],
+      ["kollega", "colleague", "Kollega auttaa minua.", "A colleague helps me."],
+      ["tiimi", "team", "Tiimimme tukee koko koulua.", "Our team supports the whole school."],
+      ["työvuoro", "work shift", "Työvuoroni alkaa kello kahdeksan.", "My work shift starts at eight."],
+      ["tauko", "break", "Pidän tauon kello yksitoista.", "I'll take a break at eleven."],
+      ["kokous", "meeting", "Kokous kestää tunnin.", "The meeting lasts an hour."],
+      ["aikataulu", "schedule", "Aikataulu on tiukka tänään.", "The schedule is tight today."],
+      ["kiireellinen", "urgent", "Tämä tukipyyntö on kiireellinen.", "This ticket is urgent."],
+      ["tukipyyntö", "support ticket", "Avaa uusi tukipyyntö.", "Open a new support ticket."],
+      ["asiakas", "customer", "Asiakas odottaa vastausta.", "The customer is waiting for an answer."],
+      ["käyttäjä", "user", "Käyttäjä ei pääse kirjautumaan.", "The user can't log in."],
+      ["asiakastuki", "customer support", "Asiakastuki vastaa puhelimeen.", "Customer support answers the phone."],
+      ["puhelin", "phone", "Puhelin soi koko aamun.", "The phone rang all morning."],
+      ["soittaa takaisin", "to call back", "Soitan takaisin pian.", "I'll call back soon."],
+      ["jättää soittopyyntö", "to leave a callback request", "Jätä soittopyyntö, jos en vastaa.", "Leave a callback request if I don't answer."],
+      ["työharjoittelu", "work placement", "Työharjoittelu alkaa elokuussa.", "The work placement starts in August."],
+      ["työkokemus", "work experience", "Minulla on työkokemusta helpdeskistä.", "I have work experience from a helpdesk."],
+      ["ansioluettelo", "CV", "Päivitä ansioluettelosi.", "Update your CV."],
+      ["työhakemus", "job application", "Lähetin työhakemuksen eilen.", "I sent the job application yesterday."],
+      ["haastattelu", "interview", "Haastattelu on ensi viikolla.", "The interview is next week."],
+      ["todistus", "certificate", "Sain todistuksen kurssista.", "I got a certificate from the course."],
+      ["koulutus", "training", "Koulutus kestää kaksi päivää.", "The training lasts two days."],
+      ["etätyö", "remote work", "Etätyö onnistuu kotoa.", "Remote work can be done from home."]
+    ]},
+    { id: "accessories", label: "Devices & accessories", fi: "Laitteet ja tarvikkeet", items: [
+      ["pöytätietokone", "desktop computer", "Pöytätietokone on luokassa.", "The desktop computer is in the classroom."],
+      ["tabletti", "tablet", "Tabletti on opiskelijan käytössä.", "The tablet is used by the student."],
+      ["älypuhelin", "smartphone", "Älypuhelin on lukittu.", "The smartphone is locked."],
+      ["telakka", "docking station", "Kytke kannettava telakkaan.", "Connect the laptop to the dock."],
+      ["sovitin", "adapter", "Tarvitsen HDMI-sovittimen.", "I need an HDMI adapter."],
+      ["HDMI-kaapeli", "HDMI cable", "HDMI-kaapeli on pöydällä.", "The HDMI cable is on the desk."],
+      ["USB-portti", "USB port", "USB-portti ei toimi.", "The USB port isn't working."],
+      ["verkkokortti", "network card", "Verkkokortti vaihdetaan huomenna.", "The network card will be replaced tomorrow."],
+      ["prosessori", "processor", "Prosessori on uusi ja nopea.", "The processor is new and fast."],
+      ["emolevy", "motherboard", "Emolevy on rikki.", "The motherboard is broken."],
+      ["tuuletin", "fan", "Tuuletin pitää kovaa ääntä.", "The fan makes a loud noise."],
+      ["näytönohjain", "graphics card", "Näytönohjain on päivitetty.", "The graphics card has been updated."],
+      ["SSD-levy", "SSD drive", "SSD-levy nopeuttaa konetta.", "An SSD drive speeds up the computer."],
+      ["ulkoinen kiintolevy", "external hard drive", "Varmuuskopio on ulkoisella kiintolevyllä.", "The backup is on an external hard drive."],
+      ["web-kamera", "webcam", "Web-kamera ei näy kokouksessa.", "The webcam doesn't show in the meeting."],
+      ["mikrofoni", "microphone", "Mikrofoni on mykistetty.", "The microphone is muted."],
+      ["nappikuulokkeet", "earbuds", "Nappikuulokkeet ovat repussa.", "The earbuds are in my backpack."],
+      ["langaton hiiri", "wireless mouse", "Langaton hiiri tarvitsee pariston.", "The wireless mouse needs a battery."],
+      ["paristo", "battery (replaceable)", "Vaihda hiiren paristo.", "Replace the mouse battery."],
+      ["kosketuslevy", "touchpad", "Kosketuslevy ei reagoi.", "The touchpad doesn't respond."],
+      ["kosketusnäyttö", "touchscreen", "Kosketusnäyttö toimii hyvin.", "The touchscreen works well."],
+      ["suojakotelo", "protective case", "Laita tabletti suojakoteloon.", "Put the tablet in its protective case."],
+      ["tietokonelaukku", "laptop bag", "Tietokonelaukku on tuolilla.", "The laptop bag is on the chair."],
+      ["virtapainike", "power button", "Paina virtapainiketta kerran.", "Press the power button once."],
+      ["merkkivalo", "indicator light", "Merkkivalo palaa punaisena.", "The indicator light is red."]
+    ]},
+    { id: "everyday", label: "Accounts, network & software", fi: "Tilit, verkko ja ohjelmat", items: [
+      ["palauttaa salasana", "to reset a password", "Palautan salasanasi nyt.", "I'll reset your password now."],
+      ["tunnistautua", "to authenticate", "Tunnistaudu sovelluksella.", "Authenticate with the app."],
+      ["vahvistuskoodi", "verification code", "Syötä vahvistuskoodi sovellukseen.", "Enter the verification code in the app."],
+      ["Sinulla ei ole oikeuksia.", "You don't have permission.", "Sinulla ei ole oikeuksia tähän kansioon.", "You don't have permission for this folder."],
+      ["järjestelmänvalvoja", "administrator", "Vain järjestelmänvalvoja voi asentaa tämän.", "Only an administrator can install this."],
+      ["epäonnistunut kirjautuminen", "failed login", "Epäonnistunut kirjautuminen näkyy lokissa.", "The failed login shows in the log."],
+      ["loki", "log", "Tarkistan lokin tapahtumat.", "I'll check the events in the log."],
+      ["tietosuoja", "data protection", "Tietosuoja on tärkeää koulussa.", "Data protection is important at school."],
+      ["henkilötiedot", "personal data", "Älä lähetä henkilötietoja sähköpostilla.", "Don't send personal data by email."],
+      ["roskapostisuodatin", "spam filter", "Roskapostisuodatin esti viestin.", "The spam filter blocked the message."],
+      ["Wi-Fi-salasana", "Wi-Fi password", "Mikä on Wi-Fi-salasana?", "What is the Wi-Fi password?"],
+      ["verkon nimi", "network name", "Verkon nimi näkyy listassa.", "The network name shows in the list."],
+      ["signaali", "signal", "Signaali on heikko luokassa.", "The signal is weak in the classroom."],
+      ["nopeustesti", "speed test", "Tee nopeustesti ja lähetä tulos.", "Run a speed test and send the result."],
+      ["latausnopeus", "download speed", "Latausnopeus on hidas tänään.", "The download speed is slow today."],
+      ["lähetysnopeus", "upload speed", "Lähetysnopeus riittää kokoukseen.", "The upload speed is enough for the meeting."],
+      ["DNS-palvelin", "DNS server", "DNS-palvelin ei vastaa.", "The DNS server isn't responding."],
+      ["DHCP", "DHCP (assigns IP addresses)", "DHCP antaa laitteelle IP-osoitteen.", "DHCP gives the device an IP address."],
+      ["yhdyskäytävä", "gateway", "Yhdyskäytävä on väärä asetuksissa.", "The gateway is wrong in the settings."],
+      ["etäyhteys", "remote connection", "Otan etäyhteyden koneeseesi.", "I'll connect to your computer remotely."],
+      ["tietoturvapäivitys", "security update", "Tietoturvapäivitys asennetaan illalla.", "The security update will be installed in the evening."],
+      ["lisenssi", "licence", "Ohjelman lisenssi vanhenee pian.", "The program's licence expires soon."],
+      ["versio", "version", "Mikä versio sinulla on?", "Which version do you have?"],
+      ["PDF-tiedosto", "PDF file", "Lähetä PDF-tiedosto liitteenä.", "Send the PDF file as an attachment."],
+      ["asiakirja", "document", "Asiakirja on jaetussa kansiossa.", "The document is in the shared folder."],
+      ["taulukko", "spreadsheet", "Taulukko on Excelissä.", "The spreadsheet is in Excel."],
+      ["esitys", "presentation", "Esitys alkaa pian.", "The presentation starts soon."],
+      ["tekstieditori", "text editor", "Avaa tiedosto tekstieditorissa.", "Open the file in a text editor."],
+      ["jaettu kansio", "shared folder", "Jaettu kansio näkyy kaikille.", "The shared folder is visible to everyone."],
+      ["roskakori", "recycle bin", "Tiedosto on roskakorissa.", "The file is in the recycle bin."]
     ]}
   ];
 
@@ -1338,7 +1547,7 @@
   var DECK = [];
   CATS.forEach(function (cat) {
     cat.items.forEach(function (pair) {
-      var example = EXAMPLES[pair[0]] || ["", ""];
+      var example = pair.length > 2 ? [pair[2], pair[3]] : (EXAMPLES[pair[0]] || ["", ""]);
       DECK.push({ id: DECK.length, fi: pair[0], en: pair[1], cat: cat.id, catLabel: cat.label + " · " + cat.fi,
         exFi: example[0], exEn: example[1] });
     });
@@ -1884,7 +2093,14 @@
     fc.fill.style.width = "100%";
     fc.bar.setAttribute("aria-valuenow", "100");
     fc.count.textContent = "Exercise complete · " + ids.length + " of " + ids.length + " answered";
-    document.getElementById("doneTitle").textContent = "Exercise finished — hyvin tehty!";
+    /* Review message by score: 0-3 / 4-7 / 8-10 of 10 (scaled
+       the same way for a shorter weak-words round). */
+    var reviewMsg = ids.length && knew / ids.length > 0.7
+      ? "Well done, you are learning very fast 🎉"
+      : ids.length && knew / ids.length > 0.3
+        ? "Good, keep going 💪🏽"
+        : "Try again, you can do better 🥺";
+    document.getElementById("doneTitle").textContent = reviewMsg;
     document.getElementById("scoreHero").hidden = false;
     document.getElementById("scoreNum").textContent = knew;
     document.getElementById("scoreOf").textContent = " / " + ids.length;
@@ -2029,7 +2245,7 @@
       lines.push(lastResults.map(function (k) { return k ? "🟩" : "🟨"; }).join("") +
         "  Score " + lastResults.filter(Boolean).length + "/" + lastResults.length);
     }
-    lines.push("🔥 " + s.count + "-day streak · " + c.known + "/100 helpdesk words known");
+    lines.push("🔥 " + s.count + "-day streak · " + c.known + "/300 helpdesk words known");
     lines.push("Today's word (Päivän sana): " + todayCard.fi + " — can you say it and use it at the helpdesk?");
     lines.push(SHARE_URL + "#finnish");
     return lines.join("\n");
