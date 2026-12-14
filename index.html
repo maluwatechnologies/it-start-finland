@@ -400,8 +400,14 @@
   .fc-feedback.hint{background:var(--mint);color:var(--muted);border:1.5px solid var(--line)}
   .fc-write-row .btn:disabled{opacity:.55;cursor:default}
   .fc-write-row input:disabled{color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
+  .score-hero{margin:18px auto 0}
+  .score-big{font-family:"Sora",sans-serif;font-size:clamp(3.2rem,12vw,4.6rem);font-weight:800;
+    color:var(--green-deep);line-height:1}
+  .score-big .score-of{color:var(--muted);font-size:.45em;font-weight:700}
+  .score-pct{font-family:"Sora",sans-serif;font-size:1.25rem;font-weight:800;color:var(--green);margin-top:6px}
+  .score-note{color:var(--muted);font-weight:600;margin-top:2px}
   @media (max-width:560px){
-    .mode-toggle{display:grid;grid-template-columns:1.15fr 1fr .8fr;width:100%;border-radius:22px}
+    .mode-toggle{display:grid;grid-template-columns:.8fr 1.2fr 1fr;width:100%;border-radius:22px}
     .mode-toggle button{padding:10px 6px;font-size:.9rem;line-height:1.2;border-radius:17px}
     .fc-write-row{flex-direction:column}
     .fc-write-row .btn{width:100%}
@@ -478,7 +484,7 @@
         <p class="promise">Helping newcomers in Finland <strong>learn the Finnish used in IT helpdesk work</strong> — and follow a clear route to their <strong>first IT job</strong>.</p>
         <p class="byline">By <strong>Dennis Maluwa</strong> of <strong>Maluwa Technologies</strong>, built from the route he is walking himself.</p>
         <ul class="objectives">
-          <li><span class="tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Learn helpdesk Finnish daily</strong> — one shared word a day and two minutes of flashcards, from 100 real workplace words and phrases.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Learn helpdesk Finnish daily</strong> — one shared word a day and a 10-word writing exercise, from 100 real workplace words and phrases.</span></li>
           <li><span class="tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Follow a clear route</strong> — six stages from settling and integration to applying for your first IT support job.</span></li>
           <li><span class="tick" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m4.5 12.5 5 5 10-11" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Build proof as you go</strong> — studies, certificates and real experience that employers can see.</span></li>
         </ul>
@@ -486,7 +492,7 @@
           <a class="choice-card primary" href="#finnish">
             <span class="cc-kicker">Start here · every day · 2 minutes</span>
             <h2>Finnish for IT</h2>
-            <p>Today's word and a short flashcard practice — the Finnish you actually hear at a helpdesk, with pronunciation.</p>
+            <p>Today's word and a 10-word writing exercise — type what each Finnish word means, then see your score.</p>
             <span class="cc-go">Start learning
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
@@ -518,7 +524,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="finnish-h" tabindex="-1" data-page-heading>Finnish for IT <span lang="fi">· IT-Suomi</span></h2>
-        <p>The Finnish words that get you hired in IT — the ones you actually hear at a helpdesk. One shared word every day, 100 words and phrases by situation, and two minutes of flashcards. Guess first, then reveal — or switch to Write it and type the Finnish answer yourself. That is how it sticks.</p>
+        <p>The Finnish words that get you hired in IT — the ones you actually hear at a helpdesk. One shared word every day, 100 words and phrases by situation, and a 10-word writing exercise: you see a Finnish word, type what you think it means in English, submit — and only then the correct meaning is revealed. After 10 words the exercise stops and gives you your score. That is how it sticks.</p>
         <div class="share-row">
           <p class="share-note">Sharing with your teacher? Send this link — it opens straight on this learning page, nothing else:<br />
           <a href="https://maluwatechnologies.github.io/it-start-finland/#finnish">maluwatechnologies.github.io/it-start-finland/#finnish</a></p>
@@ -553,7 +559,7 @@
           <div class="today-actions">
             <button type="button" class="btn light small" id="todayReveal">Reveal meaning</button>
             <a class="btn light small" href="#practice" id="todayPractice">Practise today's word</a>
-            <a class="btn on-dark small" href="#practice" id="todayPractice10">2-minute practice · 10 cards</a>
+            <a class="btn on-dark small" href="#practice" id="todayPractice10">Writing exercise · 10 words</a>
           </div>
           <p class="tomorrow" id="tomorrowTeaser"></p>
         </article>
@@ -572,16 +578,16 @@
 
       <div class="practice" id="practice" hidden>
         <div class="practice-head">
-          <h3>Flashcards</h3>
+          <h3>Writing exercise · 10 words</h3>
           <span class="due-note" id="dueNote"></span>
         </div>
-        <div class="mode-row">
+        <div class="mode-row" id="modeRow">
           <div class="mode-toggle" role="group" aria-label="Practice mode">
-            <button type="button" id="modeRead" aria-pressed="true">Read the word</button>
+            <button type="button" id="modeWrite" aria-pressed="true">Write it</button>
+            <button type="button" id="modeRead" aria-pressed="false">Read the word</button>
             <button type="button" id="modeListen" aria-pressed="false">Listen first</button>
-            <button type="button" id="modeWrite" aria-pressed="false">Write it</button>
           </div>
-          <span class="mode-hint" id="modeHint">See the Finnish, guess, reveal.</span>
+          <span class="mode-hint" id="modeHint">See the Finnish word, type what it means in English, submit — then the answer is revealed.</span>
         </div>
         <div class="chips" id="catChips" role="group" aria-label="Choose a situation"></div>
         <div class="session-bar" role="progressbar" aria-label="Practice session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sessionBar">
@@ -592,17 +598,17 @@
         <div class="flashcard" id="flashcard">
           <span class="fc-cat" id="fcCat"></span>
           <div class="fc-word" id="fcWord" lang="fi">…</div>
-          <p class="fc-ask" id="fcAsk">What does it mean? Say it out loud — in Finnish first, then English.</p>
+          <p class="fc-ask" id="fcAsk">What does this mean in English? Type your answer — the correct meaning is revealed only after you submit.</p>
           <button type="button" class="listen-btn" id="fcListen">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <span id="fcListenLabel">Listen &amp; repeat</span>
           </button>
           <form class="fc-write" id="fcWriteForm" hidden>
-            <label for="fcWriteInput">Write it in Finnish</label>
+            <label for="fcWriteInput">Write the meaning in English</label>
             <div class="fc-write-row">
-              <input type="text" id="fcWriteInput" lang="fi" autocomplete="off" autocapitalize="none"
+              <input type="text" id="fcWriteInput" lang="en" autocomplete="off" autocapitalize="none"
                      autocorrect="off" spellcheck="false" enterkeyhint="send"
-                     placeholder="Kirjoita suomeksi…" aria-describedby="fcFeedback" />
+                     placeholder="Type the meaning in English…" aria-describedby="fcFeedback" />
               <button type="submit" class="btn primary" id="fcWriteSubmit">Submit</button>
             </div>
             <button type="button" class="fc-skip" id="fcWriteSkip">I don't know — show the answer</button>
@@ -622,13 +628,18 @@
             <button type="button" class="btn primary" id="fcKnow" hidden>I know this</button>
             <button type="button" class="btn primary" id="fcNext" hidden>Next card →</button>
           </div>
-          <p class="kbd-hints" id="kbdHints"><kbd>Space</kbd> reveal · <kbd>1</kbd> still learning · <kbd>2</kbd> I know this · <kbd>L</kbd> listen</p>
+          <p class="kbd-hints" id="kbdHints"><kbd>Enter</kbd> submit your answer · <kbd>Enter</kbd> again for the next word</p>
         </div>
 
         <div class="fc-done" id="fcDone" hidden>
-          <div class="big" id="doneTitle">Session done — hyvin tehty!</div>
+          <div class="big" id="doneTitle">Exercise finished — hyvin tehty!</div>
+          <div class="score-hero" id="scoreHero" hidden>
+            <div class="score-big"><span id="scoreNum">0</span><span class="score-of" id="scoreOf"> / 10</span></div>
+            <div class="score-pct" id="scorePct">0%</div>
+            <div class="score-note">Your score — the exercise stops here. No more words until you start a new one.</div>
+          </div>
           <div class="summary-grid" id="summaryGrid" hidden>
-            <div class="sum"><div class="n" id="sumKnown">0</div><div class="l">known first try</div></div>
+            <div class="sum"><div class="n" id="sumKnown">0</div><div class="l">known</div></div>
             <div class="sum"><div class="n" id="sumLearning">0</div><div class="l">still learning</div></div>
             <div class="sum"><div class="n" id="sumStreak">0</div><div class="l">day streak</div></div>
           </div>
@@ -639,8 +650,9 @@
           </div>
           <div class="fc-actions">
             <button type="button" class="btn primary" id="doneShare">Share my result</button>
-            <button type="button" class="btn ghost" id="doneWeak" hidden>Practise weak words again</button>
-            <button type="button" class="btn ghost" id="doneMore">Practise 10 more</button>
+            <button type="button" class="btn ghost" id="doneWeak" hidden>Practise weak words</button>
+            <button type="button" class="btn ghost" id="doneMore">New 10-word exercise</button>
+            <button type="button" class="btn ghost" id="doneFinish">Done</button>
           </div>
           <p class="share-msg" id="doneShareMsg" aria-live="polite"></p>
         </div>
@@ -649,7 +661,7 @@
       </div>
 
       <details class="deck-browse" id="deckBrowse">
-        <summary>Browse all 100 words &amp; phrases</summary>
+        <summary>Browse all 100 words &amp; phrases (reference — not part of the exercise)</summary>
         <div id="deckList"></div>
       </details>
 
@@ -1475,8 +1487,8 @@
 
   /* ---------- Flashcards session ---------- */
   var activeCat = "all";
-  var queue = [], qIndex = 0, sessionTotal = 0, firstTry = {}, requeued = {}, lastResults = null, aheadMode = false;
-  var listenMode = false, writeMode = false, revealed = false, lastWeak = [];
+  var queue = [], qIndex = 0, sessionTotal = 0, firstTry = {}, lastResults = null, aheadMode = false;
+  var listenMode = false, writeMode = true, revealed = false, lastWeak = [];
   var writeChecked = false, pendingKnow = null;
   var fc = {
     card: document.getElementById("flashcard"), done: document.getElementById("fcDone"),
@@ -1485,7 +1497,7 @@
     ask: document.getElementById("fcAsk"), exFi: document.getElementById("fcExFi"), exEn: document.getElementById("fcExEn"),
     boxNote: document.getElementById("fcBoxNote"), reveal: document.getElementById("fcReveal"),
     know: document.getElementById("fcKnow"), again: document.getElementById("fcAgain"),
-    next: document.getElementById("fcNext"), listenLabel: document.getElementById("fcListenLabel"),
+    next: document.getElementById("fcNext"), listenBtn: document.getElementById("fcListen"), listenLabel: document.getElementById("fcListenLabel"),
     writeForm: document.getElementById("fcWriteForm"), writeInput: document.getElementById("fcWriteInput"),
     writeSubmit: document.getElementById("fcWriteSubmit"), writeSkip: document.getElementById("fcWriteSkip"),
     feedback: document.getElementById("fcFeedback"),
@@ -1509,9 +1521,17 @@
       fresh = fresh.slice(shift).concat(fresh.slice(0, shift));
     }
     var picked = due.concat(fresh).slice(0, SESSION_SIZE);
-    if (!picked.length && ahead) {
-      picked = p.slice().sort(function (a, b) { return cardState(a.id).due - cardState(b.id).due; })
-        .slice(0, SESSION_SIZE);
+    if (picked.length < SESSION_SIZE) {
+      /* Fill up to exactly 10 from the rest of the pool (soonest due
+         first) so every exercise is 10 words — and then it stops. */
+      var pickedIds = {};
+      picked.forEach(function (c) { pickedIds[c.id] = true; });
+      var rest = p.filter(function (c) { return !pickedIds[c.id]; })
+        .sort(function (a, b) {
+          var ca = cardState(a.id), cb = cardState(b.id);
+          return ca.due - cb.due || ca.box - cb.box || a.id - b.id;
+        });
+      picked = picked.concat(rest).slice(0, SESSION_SIZE);
     }
     if (picked.length > 1 && picked[0].id === todayCard.id) {
       picked.push(picked.shift()); /* today's word was just shown — never card 1 */
@@ -1520,13 +1540,15 @@
   }
   function startSession(firstId, ahead, custom) {
     aheadMode = !!ahead;
-    queue = custom ? custom.slice() : buildQueue(firstId, ahead);
+    queue = custom ? custom.slice(0, SESSION_SIZE) : buildQueue(firstId, ahead);
+    document.getElementById("modeRow").hidden = false;
+    document.getElementById("catChips").hidden = false;
     if (firstId != null && !custom) {
       queue = queue.filter(function (c) { return c.id !== firstId; });
       queue.unshift(DECK[firstId]);
       queue = queue.slice(0, SESSION_SIZE);
     }
-    qIndex = 0; firstTry = {}; requeued = {}; sessionTotal = queue.length;
+    qIndex = 0; firstTry = {}; sessionTotal = queue.length;
     if (!queue.length) { showCaughtUp(); return; }
     fc.done.hidden = true;
     fc.card.hidden = false;
@@ -1539,18 +1561,22 @@
     pendingKnow = null;
     fc.cat.textContent = c.catLabel + (cs.seen ? " · review" : " · new word") +
       (listenMode ? " · listening" : writeMode ? " · writing" : "");
-    fc.word.textContent = listenMode ? "Kuuntele…" : writeMode ? c.en : c.fi;
-    fc.word.lang = writeMode ? "en" : "fi";
+    fc.word.textContent = listenMode ? "Kuuntele…" : c.fi;
+    fc.word.lang = "fi";
     fc.word.classList.toggle("fc-hidden-word", listenMode);
-    fc.word.classList.toggle("fc-prompt-en", writeMode);
+    fc.word.classList.toggle("fc-prompt-en", false);
     fc.ask.textContent = listenMode
       ? "Listen first. What did you hear, and what does it mean? Tap listen again if you need to."
       : writeMode
-        ? "How do you say this in Finnish? Write your answer, then submit to check."
+        ? "What does this mean in English? Type your answer — the correct meaning is revealed only after you submit."
         : "What does it mean? Say it out loud — in Finnish first, then English.";
-    fc.en.textContent = listenMode ? c.fi + " — " + c.en : writeMode ? c.fi : c.en;
-    fc.en.lang = writeMode ? "fi" : "en";
-    fc.listenLabel.textContent = writeMode ? "Listen for a hint" : "Listen & repeat";
+    fc.en.textContent = listenMode ? c.fi + " — " + c.en : c.en;
+    fc.en.lang = "en";
+    /* In the writing exercise there is no peek and no listen hint
+       before submitting: the answer, example and listen button are
+       revealed only after the learner types and submits. */
+    fc.listenBtn.hidden = writeMode;
+    fc.listenLabel.textContent = "Listen & repeat";
     fc.writeForm.hidden = !writeMode;
     fc.writeInput.value = "";
     fc.writeInput.disabled = false;
@@ -1561,6 +1587,7 @@
     fc.feedback.className = "fc-feedback";
     fc.feedback.textContent = "";
     fc.next.hidden = true;
+    fc.next.textContent = qIndex >= sessionTotal - 1 ? "See my score →" : "Next word →";
     fc.exFi.textContent = c.exFi;
     fc.exEn.textContent = c.exEn;
     fc.card.classList.remove("card-in");
@@ -1575,9 +1602,9 @@
     fc.know.hidden = true;
     fc.again.hidden = true;
     var answered = Object.keys(firstTry).length;
-    fc.count.textContent = Math.min(qIndex + 1, sessionTotal) + " / " + sessionTotal +
+    fc.count.textContent = "Word " + Math.min(qIndex + 1, sessionTotal) + " of " + sessionTotal +
       (answered ? " · " + answered + " answered"
-        : writeMode ? " · write your answer" : " · guess before you reveal");
+        : writeMode ? " · type the meaning, then submit" : " · guess before you reveal");
     var pct = sessionTotal ? Math.round((answered / sessionTotal) * 100) : 0;
     fc.fill.style.width = pct + "%";
     fc.bar.setAttribute("aria-valuenow", String(pct));
@@ -1615,7 +1642,7 @@
     if (writeMode) {
       /* Typing mode: Enter submits / moves on via the focused button.
          Space and 1/2 must not reveal or grade behind the exercise. */
-      if ((e.key === "l" || e.key === "L") && queue[qIndex]) speak(queue[qIndex].fi);
+      if ((e.key === "l" || e.key === "L") && writeChecked && queue[qIndex]) speak(queue[qIndex].fi);
       return;
     }
     if (e.code === "Space" && !revealed) { e.preventDefault(); revealCard(true); }
@@ -1627,40 +1654,107 @@
     if (queue[qIndex]) speak(queue[qIndex].fi);
   });
 
-  /* Write-it checking: forgiving about case, extra spaces and
-     punctuation; ä/ö typed as a/o is "almost" (still learning),
-     so the correct spelling gets one more review tomorrow. */
+  /* Writing-exercise checking. The learner sees the Finnish word and
+     types what it means in English; only after submitting is the
+     correct meaning revealed. Grading is forgiving: case, extra
+     spaces and punctuation do not matter, slash / comma / semicolon
+     alternatives and parenthetical synonyms (MFA, LAN, Wi-Fi) are
+     accepted, common synonyms count, and an answer containing the
+     main keyword of the meaning counts as correct. */
   function normalizeAnswer(text) {
-    return String(text || "")
+    var t = String(text || "")
       .toLowerCase()
       .replace(/[\u2019\u2018]/g, "'")
       .replace(/[-/]/g, " ")
       .replace(/[.,!?;:"'()\[\]\u2026]/g, "")
       .replace(/\s+/g, " ")
       .trim();
+    /* Common synonyms, normalised the same way on both sides. */
+    var synonyms = [
+      [/\bsign in\b/g, "log in"], [/\bsign out\b/g, "log out"],
+      [/\blogin\b/g, "log in"], [/\blogout\b/g, "log out"],
+      [/\bturn off\b/g, "shut down"], [/\bpower off\b/g, "shut down"],
+      [/\breboot\b/g, "restart"], [/\bpc\b/g, "computer"],
+      [/\bnotebook\b/g, "laptop"], [/\bdisplay\b/g, "screen"],
+      [/\bflash drive\b/g, "usb stick"], [/\bmemory stick\b/g, "usb stick"],
+      [/\busb drive\b/g, "usb stick"], [/\bhard disk\b/g, "hard drive"],
+      [/\bweb browser\b/g, "browser"], [/\bdirectory\b/g, "folder"],
+      [/\bcybersecurity\b/g, "information security"],
+      [/\bit security\b/g, "information security"],
+      [/\bwifi\b/g, "wi fi"], [/\boffline\b/g, "no connection"]
+    ];
+    synonyms.forEach(function (pair) { t = t.replace(pair[0], pair[1]); });
+    t = t.replace(/^(it means|means|it is|this is|that is)\s+/, "");
+    t = t.replace(/^(to|the|a|an)\s+/, "");
+    return t.trim();
   }
-  function foldDiacritics(text) {
-    return text.replace(/ä/g, "a").replace(/ö/g, "o").replace(/å/g, "a")
-      .replace(/[éè]/g, "e").replace(/ü/g, "u");
-  }
-  function answerVariants(fi) {
+  function answerVariants(en) {
     var variants = [];
-    String(fi).split("/").forEach(function (part) {
-      var plain = part.replace(/\([^)]*\)/g, " ");
-      [part, plain].forEach(function (v) {
-        var n = normalizeAnswer(v);
-        if (n && variants.indexOf(n) === -1) variants.push(n);
-      });
-    });
+    function add(v) {
+      var n = normalizeAnswer(v);
+      if (n && variants.indexOf(n) === -1) variants.push(n);
+    }
+    var raw = String(en || "");
+    /* Parenthetical synonyms: "(MFA)", "(LAN)", "(Wi-Fi)". */
+    var paren = raw.match(/\(([^)]*)\)/g) || [];
+    paren.forEach(function (m) { add(m.replace(/[()]/g, "")); });
+    var plain = raw.replace(/\([^)]*\)/g, " ");
+    /* Split alternatives on / and, for non-sentence meanings, , and ; */
+    var parts = /[.!?]$/.test(raw.trim()) ? plain.split("/") : plain.split(/[/,;]/);
+    parts.forEach(function (part) { add(part); });
+    add(plain);
     return variants;
   }
-  function gradeAnswer(raw, fi) {
+  var STOPWORDS = { to:1, the:1, a:1, an:1, is:1, are:1, it:1, its:1, your:1, you:1,
+    i:1, me:1, my:1, we:1, lets:1, can:1, do:1, does:1, what:1, when:1, how:1,
+    in:1, on:1, of:1, for:1, please:1, now:1, first:1, still:1, me2:1 };
+  var LEAD_VERBS = { restart:1, shut:1, log:1, change:1, lock:1, install:1,
+    uninstall:1, save:1, download:1, share:1, report:1, describe:1, try:1,
+    wait:1, close:1, update:1, replace:1, take:1, send:1, show:1, check:1,
+    get:1, come:1, help:1, need:1, work:1, working:1 };
+  function stemWord(w) {
+    /* Light stemming, applied twice so settings/setting and
+       headphones/headphone meet in the middle. */
+    for (var i = 0; i < 2; i++) {
+      if (w.length > 5 && /ies$/.test(w)) w = w.slice(0, -3) + "y";
+      else if (w.length > 6 && /ing$/.test(w)) w = w.slice(0, -3);
+      else if (w.length > 5 && /ed$/.test(w)) w = w.slice(0, -2);
+      else if (w.length > 4 && /(ses|xes|zes|ches|shes)$/.test(w)) w = w.slice(0, -2);
+      else if (w.length > 4 && /s$/.test(w) && !/ss$/.test(w)) w = w.slice(0, -1);
+      else if (w.length > 4 && /e$/.test(w)) w = w.slice(0, -1);
+      else break;
+    }
+    return w;
+  }
+  function significantWords(text) {
+    return normalizeAnswer(text).split(" ").filter(function (w) {
+      return w && !STOPWORDS[w];
+    }).map(stemWord);
+  }
+  function gradeAnswer(raw, en) {
     var given = normalizeAnswer(raw);
-    var variants = answerVariants(fi);
-    if (variants.indexOf(given) !== -1) return "correct";
-    var folded = foldDiacritics(given);
+    if (!given) return "wrong";
+    var givenWords = significantWords(raw);
+    var variants = answerVariants(en);
     for (var i = 0; i < variants.length; i++) {
-      if (foldDiacritics(variants[i]) === folded) return "almost";
+      var v = variants[i];
+      if (given === v) return "correct";
+      if ((" " + given + " ").indexOf(" " + v + " ") !== -1) return "correct";
+      var sig = significantWords(v);
+      if (!sig.length) continue;
+      var present = sig.filter(function (w) { return givenWords.indexOf(w) !== -1; });
+      if (present.length === sig.length) return "correct";
+      /* Main keyword: the leading verb of a verb phrase, otherwise
+         the head (last) word of a noun phrase. Subject+verb meanings
+         ("the connection drops") need both words, handled above. */
+      var subjectVerb = sig.length === 2 &&
+        (sig[1] === "drop" || sig[1] === "crash" || sig[1] === "work");
+      if (!subjectVerb && sig.length <= 3) {
+        var main = LEAD_VERBS[sig[0]] ? sig[0] : sig[sig.length - 1];
+        if (main.length >= 3 && givenWords.indexOf(main) !== -1) return "correct";
+      }
+      if (sig.length >= 4 && present.length >= 2 &&
+          present.length >= Math.ceil(sig.length / 2)) return "correct";
     }
     return "wrong";
   }
@@ -1670,7 +1764,7 @@
     fc.feedback.appendChild(document.createTextNode(lead));
     if (strongText) {
       var strong = document.createElement("strong");
-      strong.lang = "fi";
+      strong.lang = "en";
       strong.textContent = strongText;
       fc.feedback.appendChild(strong);
     }
@@ -1686,7 +1780,7 @@
       fc.writeInput.focus({ preventScroll: true });
       return;
     }
-    var result = skipped ? "wrong" : gradeAnswer(raw, c.fi);
+    var result = skipped ? "wrong" : gradeAnswer(raw, c.en);
     writeChecked = true;
     revealed = true;
     pendingKnow = result === "correct";
@@ -1695,23 +1789,21 @@
     fc.writeSkip.hidden = true;
     fc.writeInput.className = "is-" + result;
     if (result === "correct") {
-      showFeedback("ok", "✓ Correct — oikein! ", c.fi, "");
-    } else if (result === "almost") {
-      showFeedback("almost", "Almost — check ä/ö. Correct spelling: ", c.fi,
-        ". You wrote: " + raw.trim() + ". It comes back tomorrow so the spelling sticks.");
+      showFeedback("ok", "✓ Correct — oikein! It means ", c.en, ".");
     } else if (skipped) {
-      showFeedback("wrong", "No problem — the correct answer is ", c.fi,
+      showFeedback("wrong", "No problem — it means ", c.en,
         ". It comes back tomorrow.");
     } else {
-      showFeedback("wrong", "Not quite. Correct answer: ", c.fi,
+      showFeedback("wrong", "Not quite. It means ", c.en,
         ". You wrote: " + raw.trim() + ". It comes back tomorrow.");
     }
-    fc.listenLabel.textContent = "Listen to the answer";
+    fc.listenBtn.hidden = false;
+    fc.listenLabel.textContent = "Listen to the word";
     var csNow = cardState(c.id);
     fc.boxNote.textContent = pendingKnow
       ? "Oikein! It comes back in " + INTERVALS[Math.min(5, (csNow.box || 0) + 1)] +
         (INTERVALS[Math.min(5, (csNow.box || 0) + 1)] === 1 ? " day" : " days") + " to check it stuck."
-      : "Still learning — it comes back tomorrow, and once more at the end of this session.";
+      : "Still learning — it comes back tomorrow.";
     fc.answer.hidden = false;
     fc.reveal.hidden = true;
     fc.know.hidden = true;
@@ -1743,7 +1835,9 @@
     } else {
       cs.box = 1;
       cs.due = today + 1;
-      if (!requeued[c.id]) { requeued[c.id] = true; queue.push(c); }
+      /* No re-queueing: the exercise is exactly the words it started
+         with (10), then it stops and shows the score. Weak words
+         come back tomorrow, or via Practise weak words. */
     }
     state.cards[c.id] = cs;
     markPractised();
@@ -1785,25 +1879,33 @@
     });
     fc.card.hidden = true;
     fc.done.hidden = false;
+    document.getElementById("modeRow").hidden = true;
+    document.getElementById("catChips").hidden = true;
     fc.fill.style.width = "100%";
     fc.bar.setAttribute("aria-valuenow", "100");
-    fc.count.textContent = "Session complete";
-    document.getElementById("doneTitle").textContent = "Session done — hyvin tehty!";
+    fc.count.textContent = "Exercise complete · " + ids.length + " of " + ids.length + " answered";
+    document.getElementById("doneTitle").textContent = "Exercise finished — hyvin tehty!";
+    document.getElementById("scoreHero").hidden = false;
+    document.getElementById("scoreNum").textContent = knew;
+    document.getElementById("scoreOf").textContent = " / " + ids.length;
+    document.getElementById("scorePct").textContent =
+      (ids.length ? Math.round((knew / ids.length) * 100) : 0) + "% correct";
     var c = counts();
     document.getElementById("doneText").textContent =
-      "You knew " + knew + " of " + ids.length + " first try" +
-      (ids.length ? " (" + Math.round((knew / ids.length) * 100) + "%)" : "") + ". " +
-      "Words you know: " + c.known + " of 100. " +
+      "You knew " + knew + " of " + ids.length + " words. " +
       (lastWeak.length ? "Your weak words come back tomorrow — or practise them again now while they are fresh. " : "") +
       (c.due ? c.due + " more cards are due today if you want them." : "Everything due is done — tomorrow brings a new word.");
     document.getElementById("doneShare").hidden = false;
-    document.getElementById("doneMore").textContent = "Practise 10 more";
+    document.getElementById("doneMore").textContent = "New 10-word exercise";
     document.getElementById("doneTitle").setAttribute("tabindex", "-1");
     document.getElementById("doneTitle").focus();
   }
   function showCaughtUp() {
     fc.card.hidden = true;
     fc.done.hidden = false;
+    document.getElementById("modeRow").hidden = true;
+    document.getElementById("catChips").hidden = true;
+    document.getElementById("scoreHero").hidden = true;
     fc.count.textContent = "Nothing due right now";
     fc.fill.style.width = "100%";
     fc.bar.setAttribute("aria-valuenow", "100");
@@ -1825,6 +1927,15 @@
     if (!lastWeak.length) return;
     startSession(null, false, lastWeak);
     focusCardStart();
+  });
+  document.getElementById("doneFinish").addEventListener("click", function () {
+    practiceStarted = false;
+    document.getElementById("practice").hidden = true;
+    var heading = document.getElementById("finnish-h");
+    if (heading) {
+      heading.scrollIntoView({ behavior: "smooth", block: "start" });
+      heading.focus({ preventScroll: true });
+    }
   });
 
   /* Category filter */
@@ -1897,10 +2008,10 @@
     modeWrite.setAttribute("aria-pressed", mode === "write" ? "true" : "false");
     document.getElementById("modeHint").textContent =
       mode === "listen" ? "Hear the Finnish first, guess, then reveal the word and meaning."
-      : mode === "write" ? "See the English, write the Finnish, submit to check."
+      : mode === "write" ? "See the Finnish word, type what it means in English, submit — then the answer is revealed."
       : "See the Finnish, guess, reveal.";
     document.getElementById("kbdHints").innerHTML = mode === "write"
-      ? "<kbd>Enter</kbd> submit · <kbd>Enter</kbd> again for the next card · <kbd>L</kbd> listen for a hint"
+      ? "<kbd>Enter</kbd> submit your answer · <kbd>Enter</kbd> again for the next word"
       : "<kbd>Space</kbd> reveal · <kbd>1</kbd> still learning · <kbd>2</kbd> I know this · <kbd>L</kbd> listen";
     if (practiceStarted && queue.length && !fc.card.hidden) renderCard();
   }
@@ -1916,7 +2027,7 @@
       new Date().toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })];
     if (lastResults && lastResults.length) {
       lines.push(lastResults.map(function (k) { return k ? "🟩" : "🟨"; }).join("") +
-        "  " + lastResults.filter(Boolean).length + "/" + lastResults.length + " first try");
+        "  Score " + lastResults.filter(Boolean).length + "/" + lastResults.length);
     }
     lines.push("🔥 " + s.count + "-day streak · " + c.known + "/100 helpdesk words known");
     lines.push("Today's word (Päivän sana): " + todayCard.fi + " — can you say it and use it at the helpdesk?");
