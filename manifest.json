@@ -1,0 +1,14 @@
+{
+  "name": "IT Start Finland",
+  "short_name": "IT Start FI",
+  "description": "Your route to a first IT job in Finland — a 6-stage roadmap for newcomers.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#074d1a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
