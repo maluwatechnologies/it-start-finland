@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="description" content="IT Start Finland — Finnish for IT: a daily helpdesk word and two minutes of flashcards, plus a free six-stage roadmap to your first IT support job in Finland. By Dennis Maluwa of Maluwa Technologies." />
+<meta property="og:title" content="IT Start Finland — Finnish for IT &amp; your route to a first IT job" />
+<meta property="og:description" content="Learn the Finnish used in IT helpdesk work — one word a day and a 10-word writing exercise from 300 workplace words — plus a free six-stage roadmap to your first IT support job in Finland." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://maluwatechnologies.github.io/it-start-finland/" />
+<meta property="og:image" content="https://maluwatechnologies.github.io/it-start-finland/assets/icon-512.png" />
+<meta property="og:site_name" content="IT Start Finland" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="IT Start Finland — Finnish for IT &amp; your route to a first IT job" />
+<meta name="twitter:description" content="Learn the Finnish used in IT helpdesk work — one word a day and a 10-word writing exercise from 300 workplace words — plus a free six-stage roadmap to your first IT support job in Finland." />
+<meta name="twitter:image" content="https://maluwatechnologies.github.io/it-start-finland/assets/icon-512.png" />
 <meta name="theme-color" content="#0b7a33" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -446,6 +456,12 @@
   .story-teaser p{margin:0;color:var(--muted)}
   .story-teaser p strong{color:var(--ink)}
   .page-end-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+  .noscript-roadmap{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);max-width:720px}
+  .noscript-roadmap h2{font-size:1.35rem;font-weight:800;margin-bottom:10px}
+  .noscript-roadmap p{color:var(--muted);margin:0 0 14px}
+  .noscript-roadmap ol{margin:0;padding-left:22px;display:grid;gap:10px}
+  .noscript-roadmap li{color:#2c3d33}
+  .noscript-roadmap strong{color:var(--ink)}
   @media (max-width:620px){ .home-hero{padding:40px 0 48px} .home-logo{width:60px;height:60px} }
 </style>
 </head>
@@ -510,6 +526,21 @@
           <button type="button" id="installBtn">Install app</button>
           <span>Free · no account, no sign-up</span>
         </div>
+        <noscript>
+          <div class="noscript-roadmap">
+            <h2>The six roadmap stages</h2>
+            <p>IT Start Finland is a free guide to a first IT support job in Finland, with Finnish for IT: 300 helpdesk words and phrases, one shared word a day and a 10-word writing exercise. Enable JavaScript for the daily word, the exercise and ticking off roadmap steps. The roadmap itself is:</p>
+            <ol>
+              <li><strong>Settle &amp; integrate</strong> — ask your municipality or employment services about an integration plan, take integration training if it is offered, keep your documents and certificates in one folder with digital copies, and write down your goal: a first IT support job.</li>
+              <li><strong>Learn Finnish</strong> — study a little every day, practise speaking every week, learn everyday IT words in Finnish (<span lang="fi">laite, verkko, salasana</span>), and work towards level B1, then B2.</li>
+              <li><strong>Study IT</strong> — search ICT programmes on Studyinfo.fi, check each programme's language, location and application details, apply to one that fits your life, and look at open-university courses alongside.</li>
+              <li><strong>Get certificates</strong> — complete free Cisco Networking Academy courses: Computer Hardware Basics, Operating Systems Basics, Networking Basics, and Introduction to Cybersecurity or Endpoint Security.</li>
+              <li><strong>Get experience</strong> — ask your school's or college's IT team about a placement, volunteer IT help where you can, practise at home (install Windows, swap a part, fix a driver problem), and keep a log of problems you solved.</li>
+              <li><strong>Apply smart</strong> — write a clear one-page CV focused on IT support skills, set your LinkedIn headline to the job you want, screen job ads for entry level and a realistic language requirement, then apply, track every application and follow up politely.</li>
+            </ol>
+            <p>A few Finnish for IT words to start: <span lang="fi">tietokone</span> (computer), <span lang="fi">kannettava tietokone</span> (laptop), <span lang="fi">salasana</span> (password), <span lang="fi">kansio</span> (folder), <span lang="fi">tukipyyntö</span> (support ticket), <span lang="fi">käynnistä tietokone uudelleen</span> (restart the computer).</p>
+          </div>
+        </noscript>
       </div>
     </div>
   </div>
@@ -658,7 +689,7 @@
         <div id="deckList"></div>
       </details>
 
-      <p class="fi-source">Terms follow the official Finnish IT terminology recommended by Sanastokeskus — check any word in the <a href="https://sanastokeskus.fi/tsk/fi/tepa_termipankki-55.html" target="_blank" rel="noopener">TEPA-termipankki</a> term bank. Phrases are the everyday helpdesk Finnish I hear at work; spoken Finnish at your workplace may sound a little different, and that is fine.</p>
+      <p class="fi-source">Terms follow the official Finnish IT terminology recommended by Sanastokeskus — check any word in the <a href="https://sanastokeskus.fi/tsk/fi/tepa_termipankki-55.html" target="_blank" rel="noopener">TEPA-termipankki</a> term bank. Phrases are the everyday helpdesk Finnish I hear at work; spoken Finnish at your workplace may sound a little different, and that is fine. Spotted a wrong or unnatural word? <a href="https://github.com/maluwatechnologies/it-start-finland/issues/new" target="_blank" rel="noopener">Report a wrong word ↗</a> — every correction makes the deck better for the next learner.</p>
       <noscript><p>Enable JavaScript for the daily word and flashcards. A few to start: <span lang="fi">tietokone</span> (computer), <span lang="fi">salasana</span> (password), <span lang="fi">käynnistä tietokone uudelleen</span> (restart the computer).</p></noscript>
     </div>
   </section>
@@ -703,7 +734,20 @@
       </div>
 
       <div class="stages" id="stages"><!-- stages rendered by script --></div>
-      <noscript><p>Enable JavaScript to tick off steps and save your progress. The six stages are: settle &amp; integrate, learn Finnish, study IT, get certificates, get experience, and apply smart.</p></noscript>
+      <noscript>
+        <div class="noscript-roadmap">
+          <h2>The six stages</h2>
+          <p>Enable JavaScript to tick off steps and save your progress. In short, the route is:</p>
+          <ol>
+            <li><strong>Settle &amp; integrate</strong> — integration plan, integration training, documents in one folder, and a written goal.</li>
+            <li><strong>Learn Finnish</strong> — a little every day, speaking practice every week, IT words in Finnish, towards B1 then B2.</li>
+            <li><strong>Study IT</strong> — find an ICT programme on Studyinfo.fi that fits your life and language level, and apply.</li>
+            <li><strong>Get certificates</strong> — free Cisco courses in hardware, operating systems, networking and cybersecurity.</li>
+            <li><strong>Get experience</strong> — a school helpdesk placement, volunteering, home practice, and a log of problems solved.</li>
+            <li><strong>Apply smart</strong> — a focused one-page CV, a clear LinkedIn headline, and a few realistic entry-level applications, tracked.</li>
+          </ol>
+        </div>
+      </noscript>
     </div>
   </section>
 
@@ -1885,38 +1929,331 @@
 
   /* Writing-exercise checking. The learner sees the Finnish word and
      types what it means in English; only after submitting is the
-     correct meaning revealed. Grading is forgiving: case, extra
-     spaces and punctuation do not matter, slash / comma / semicolon
+     correct meaning revealed. Grading is forgiving, because beginners
+     should not be punished for phrasing: case, articles, extra spaces
+     and punctuation do not matter, slash / comma / semicolon
      alternatives and parenthetical synonyms (MFA, LAN, Wi-Fi) are
-     accepted, common synonyms count, and an answer containing the
-     main keyword of the meaning counts as correct. */
+     accepted, common synonyms per word count ("reboot" for restart,
+     "directory" for folder), small typos count (one letter edit, two
+     on longer words), and an answer containing the main keyword of
+     the meaning counts as correct. The deck itself is unchanged;
+     EXTRA_ANSWERS only lists other English phrasings accepted for
+     each existing meaning. */
   function normalizeAnswer(text) {
-    var t = String(text || "")
-      .toLowerCase()
+    var t = String(text || "").toLowerCase();
+    if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    t = t
       .replace(/[\u2019\u2018]/g, "'")
-      .replace(/[-/]/g, " ")
+      .replace(/\bdon't\b/g, "do not").replace(/\bwon't\b/g, "will not")
+      .replace(/\bcan't\b/g, "can not").replace(/\bdoesn't\b/g, "does not")
+      .replace(/\bisn't\b/g, "is not").replace(/\baren't\b/g, "are not")
+      .replace(/\bdidn't\b/g, "did not").replace(/\bhaven't\b/g, "have not")
+      .replace(/\bi'm\b/g, "i am").replace(/\bi'll\b/g, "i will")
+      .replace(/\blet's\b/g, "let us").replace(/\bit's\b/g, "it is")
+      .replace(/&/g, " and ")
+      .replace(/[-_/]/g, " ")
       .replace(/[.,!?;:"'()\[\]\u2026]/g, "")
       .replace(/\s+/g, " ")
       .trim();
-    /* Common synonyms, normalised the same way on both sides. */
+    /* Phrasings normalised the same way on both sides: compound
+       spellings, British/American spellings and words that mean the
+       same thing inside longer phrases. Word-specific synonyms live
+       in EXTRA_ANSWERS below, so their own spellings can also be
+       typo-checked. */
     var synonyms = [
-      [/\bsign in\b/g, "log in"], [/\bsign out\b/g, "log out"],
-      [/\blogin\b/g, "log in"], [/\blogout\b/g, "log out"],
-      [/\bturn off\b/g, "shut down"], [/\bpower off\b/g, "shut down"],
-      [/\breboot\b/g, "restart"], [/\bpc\b/g, "computer"],
-      [/\bnotebook\b/g, "laptop"], [/\bdisplay\b/g, "screen"],
-      [/\bflash drive\b/g, "usb stick"], [/\bmemory stick\b/g, "usb stick"],
-      [/\busb drive\b/g, "usb stick"], [/\bhard disk\b/g, "hard drive"],
-      [/\bweb browser\b/g, "browser"], [/\bdirectory\b/g, "folder"],
-      [/\bcybersecurity\b/g, "information security"],
-      [/\bit security\b/g, "information security"],
-      [/\bwifi\b/g, "wi fi"], [/\boffline\b/g, "no connection"]
+      [/\be mail\b/g, "email"], [/\buser name\b/g, "username"],
+      [/\btouch screen\b/g, "touchscreen"], [/\bweb camera\b/g, "webcam"],
+      [/\bsmart phone\b/g, "smartphone"], [/\bcell phone\b/g, "smartphone"],
+      [/\bmobile phone\b/g, "smartphone"], [/\bclass room\b/g, "classroom"],
+      [/\bfire wall\b/g, "firewall"], [/\bback up\b/g, "backup"],
+      [/\banti virus\b/g, "antivirus"], [/\bwi fi\b/g, "wifi"],
+      [/\bhelp desk\b/g, "helpdesk"], [/\bsmartboard\b/g, "smart board"],
+      [/\bspeedtest\b/g, "speed test"], [/\bwork place\b/g, "workplace"],
+      [/\bstart up\b/g, "startup"],
+      [/\bsupport request\b/g, "support ticket"],
+      [/\bhelpdesk ticket\b/g, "support ticket"],
+      [/\bpc\b/g, "computer"], [/\bcolour\b/g, "color"],
+      [/\blicence\b/g, "license"], [/\benroll\b/g, "enrol"],
+      [/\bsynchroni[sz]e\b/g, "sync"], [/\brecognise\b/g, "recognize"],
+      [/\borganisation\b/g, "organization"],
+      [/\bclient\b/g, "customer"], [/\bmanager\b/g, "supervisor"],
+      [/\bboss\b/g, "supervisor"], [/\bco worker\b/g, "colleague"],
+      [/\bcoworker\b/g, "colleague"], [/\bworkmate\b/g, "colleague"],
+      [/\bpupil\b/g, "student"], [/\bdiploma\b/g, "certificate"],
+      [/\bcurriculum vitae\b/g, "cv"], [/\bresume\b/g, "cv"],
+      [/\bguarantee\b/g, "warranty"], [/\baudio\b/g, "sound"],
+      [/\binfo\b/g, "information"], [/\bissue\b/g, "problem"],
+      [/\bresolved\b/g, "solved"], [/\bgive back\b/g, "return"],
+      [/\bhand in\b/g, "submit"], [/\bfaulty\b/g, "broken"],
+      [/\bdamaged\b/g, "broken"], [/\bnot working\b/g, "broken"],
+      [/\bdoes not work\b/g, "broken"], [/\bhung\b/g, "frozen"],
+      [/\boutlet\b/g, "socket"]
     ];
     synonyms.forEach(function (pair) { t = t.replace(pair[0], pair[1]); });
     t = t.replace(/^(it means|means|it is|this is|that is)\s+/, "");
-    t = t.replace(/^(to|the|a|an)\s+/, "");
-    return t.trim();
+    /* Articles, infinitive "to" and "please" never change the meaning
+       here: "a laptop", "the password", "to restart" all count. */
+    t = t.replace(/\b(the|a|an|to|please)\b/g, " ")
+      .replace(/\s+/g, " ").trim();
+    return t;
   }
+  /* Other accepted English phrasings, keyed by the deck's existing
+     meaning. This does not change any deck word, order or meaning. */
+  var EXTRA_ANSWERS = {
+    "computer": ["machine"],
+    "laptop": ["notebook"],
+    "screen / monitor": ["display"],
+    "mouse": ["computer mouse"],
+    "headphones": ["headset", "earphones"],
+        "cable": ["cord"],
+    "USB stick": ["flash drive", "memory stick", "usb drive", "thumb drive", "pen drive", "usb"],
+    "hard drive": ["hard disk", "hdd"],
+    "memory": ["ram"],
+    "speakers": ["loudspeakers"],
+    "device": ["equipment", "gadget", "machine"],
+    "to restart": ["reboot", "restart it"],
+    "to shut down": ["turn off", "switch off", "power off", "shut it down"],
+    "to log in": ["sign in", "sign on", "login", "logon"],
+    "to log out": ["sign out", "sign off", "logout", "logoff"],
+    "username": ["login name", "user id", "userid"],
+    "forgotten password": ["forgot password", "forgot your password", "forgotten"],
+    "operating system": ["os"],
+    "update": ["upgrade"],
+    "user account": ["account"],
+    "multi-factor authentication (MFA)": ["two factor authentication", "2fa"],
+    "locked account": ["locked", "account locked"],
+    "to lock the screen": ["lock screen", "lock your screen", "lock display"],
+    "startup / boot": ["booting", "starting up"],
+    "local network (LAN)": ["local area network"],
+    "wireless network (Wi-Fi)": ["wifi", "wireless", "wifi network"],
+    "network connection": ["internet connection", "connection", "internet"],
+    "IP address": ["ip"],
+    "switch": ["network switch"],
+    "cloud service": ["cloud"],
+    "the connection drops": ["connection drops", "internet drops", "connection disconnects", "drops", "disconnects", "connection is dropping"],
+    "access point": ["wifi access point", "ap"],
+    "network cable": ["ethernet cable", "lan cable"],
+    "slow connection": ["slow internet", "connection is slow"],
+    "no connection": ["offline", "disconnected", "no internet", "not connected"],
+    "application / app": ["program", "programme", "software"],
+    "to install": ["install it"],
+    "to uninstall": ["remove", "remove the program", "delete the app", "uninstall it"],
+    "folder": ["directory"],
+    "to save": ["store", "save it"],
+    "backup": ["backup copy"],
+    "driver": ["device driver"],
+    "browser": ["web browser", "internet browser"],
+    "settings": ["options", "preferences", "configuration", "config"],
+    "to download a file": ["download", "download file"],
+    "to share a file": ["share", "share file"],
+    "user interface": ["interface", "ui"],
+    "error message": ["error", "error notification"],
+    "the program crashes": ["program crashes", "app crashes", "crashes", "crash", "it crashes"],
+    "information security": ["cybersecurity", "cyber security", "it security", "infosec", "security"],
+    "malware": ["malicious software", "malicious program", "malicious app"],
+    "antivirus": ["virus protection", "antivirus software", "antivirus program"],
+    "phishing": ["phishing attack", "phishing email", "phishing scam", "phishing message"],
+    "encryption": ["encrypting"],
+    "access right / permission": ["access", "access rights", "rights"],
+    "suspicious message": ["suspicious email", "suspicious"],
+    "data breach": ["breach", "data leak", "security breach"],
+    "strong password": ["strong", "secure password"],
+    "don't click the link": ["do not click the link", "do not click", "never click the link", "do not click that link"],
+    "report the suspicious message": ["report it", "report suspicious message", "report the message", "report suspicious email"],
+    "Restart the computer.": ["reboot the computer", "reboot computer", "restart computer", "reboot pc"],
+    "What is your username?": ["your username", "what username", "username"],
+    "Is the network connection working now?": ["is the internet working now", "is the connection working now", "does the connection work now", "is internet working"],
+    "Send a support ticket to ServiceNow.": ["create a ticket in servicenow", "open a ticket in servicenow", "send a ticket to servicenow", "submit a ticket to servicenow"],
+    "I'll check and get back to you soon.": ["i will check and get back soon", "let me check and get back to you", "i will check and return soon", "check and get back soon"],
+    "Can you show me the error message?": ["show me the error message", "show the error message", "can you show the error"],
+    "Is the device charged?": ["is it charged", "has the device been charged", "is device charged"],
+    "Try another cable.": ["try a different cable", "try other cable"],
+    "How can I help?": ["how may i help", "can i help you", "how can i help you"],
+    "Describe the problem in more detail.": ["describe the problem more", "tell me more about the problem", "describe it in more detail"],
+    "When did the problem start?": ["when did it start", "when did this start"],
+    "Does it work now?": ["is it working now", "does it work", "is it working"],
+    "Wait a moment, please.": ["wait a moment", "please wait", "hold on a moment"],
+    "I'll install the update.": ["i will install the update", "installing the update", "i will install update"],
+    "Your password has been changed.": ["password has been changed", "your password changed", "password changed"],
+    "Restart the app.": ["reboot the app", "restart app", "reboot app"],
+    "Save the file first.": ["save first", "save the file", "save file first"],
+    "The printer has a paper jam.": ["paper jam in the printer", "printer jammed", "there is a paper jam"],
+    "Let's replace the device.": ["replace the device", "change the device", "swap the device"],
+    "Do you still need help?": ["do you need more help", "need more help", "do you need help still"],
+    "The problem is solved.": ["problem solved", "problem fixed", "problem resolved", "it is solved", "solved"],
+    "I'll close the ticket.": ["i will close the ticket", "close the ticket", "close ticket"],
+    "I'll update the ticket details.": ["i will update the ticket", "update the ticket", "update ticket details"],
+    "Can you take a screenshot?": ["take a screenshot", "can you screenshot it", "screenshot"],
+    "Don't share your password with anyone.": ["do not share your password", "never share your password", "do not share password with anyone"],
+    "Let's try together.": ["try together", "we can try together"],
+    "I'll come to the classroom to take a look.": ["i will come to the classroom", "come to the classroom and look", "i will come and look"],
+    "Abitti won't start.": ["abitti will not start", "abitti does not start", "abitti is not starting"],
+    "to print": ["print it"],
+    "paper jam": ["jam", "printer jam"],
+    "toner cartridge / ink cartridge": ["toner", "ink"],
+    "print queue": ["queue", "printing queue"],
+    "double-sided printing": ["two sided printing", "duplex printing", "double sided"],
+    "paper tray": ["tray"],
+    "to add paper": ["add paper", "put paper in the printer", "load paper"],
+    "to photocopy": ["copy", "make a copy", "photocopy it"],
+    "colour printing": ["printing in color", "color printing"],
+    "black-and-white printing": ["monochrome printing", "grayscale printing", "greyscale printing", "black and white"],
+    "print settings": ["printing settings", "print options"],
+    "default printer": ["default"],
+    "the printer is not responding": ["printer not responding", "printer does not respond", "no response from the printer"],
+    "to cancel printing": ["cancel the print job", "cancel printing", "cancel print"],
+    "printed page": ["printed sheet", "page"],
+    "A4 paper": ["a4 sheet", "a4"],
+    "print area": ["printing area"],
+    "multifunction printer": ["all in one printer", "mfp", "multifunction device"],
+    "email": ["mail"],
+    "email address": ["mail address"],
+    "message": ["text"],
+    "to send a message": ["send message", "send a text"],
+    "to reply to a message": ["reply", "reply to message", "answer the message"],
+    "attachment": ["attached file"],
+    "to attach a file": ["attach file", "attach a document"],
+    "spam / junk mail": ["junk email", "spam email"],
+    "inbox": ["incoming mail", "received messages"],
+    "sent messages": ["sent mail", "sent items"],
+    "subject line": ["subject", "email subject"],
+    "recipient": ["receiver"],
+    "to forward a message": ["forward message", "forward it"],
+    "to delete a message": ["delete message", "remove the message", "delete it"],
+    "to archive": ["archive it"],
+    "meeting invitation": ["meeting invite", "invite", "invitation"],
+    "online meeting": ["remote meeting", "virtual meeting", "teams meeting"],
+    "to share your screen": ["share screen", "screen sharing", "share my screen"],
+    "to mute the microphone": ["mute mic", "mute microphone", "turn off the microphone"],
+    "the camera is not working": ["camera not working", "camera does not work", "camera is broken"],
+    "there is no sound": ["no sound", "no audio", "sound does not work", "cannot hear anything"],
+    "instant message": ["chat message", "text message", "im"],
+    "signature": ["email signature"],
+    "exam system": ["testing system"],
+    "to start Abitti": ["start abitti", "launch abitti"],
+    "booting from USB": ["usb boot", "boot from usb", "starting from usb"],
+    "Abitti USB stick": ["abitti stick"],
+    "exam supervisor": ["invigilator", "proctor", "supervisor"],
+    "to submit the exam": ["hand in the exam", "return the exam", "submit exam"],
+    "answer": ["response"],
+    "smart board": ["interactive whiteboard", "interactive board"],
+    "projector": ["video projector"],
+    "to mirror the screen": ["mirror screen", "screen mirroring", "cast your screen", "mirror your screen"],
+    "charging cart": ["charging trolley", "laptop cart", "laptop trolley"],
+    "to borrow a device": ["borrow device"],
+    "to return a device": ["return device", "give back the device", "bring back the device"],
+    "lesson": ["class"],
+    "timetable": ["schedule", "class schedule"],
+    "exam time": ["time for the exam"],
+    "The exam is in progress.": ["exam in progress", "exam is ongoing", "exam has started", "exam is running"],
+    "device management": ["managing devices"],
+    "to enrol a device": ["enroll a device", "register a device", "enrol device", "register device"],
+    "Autopilot setup": ["autopilot deployment", "autopilot"],
+    "deployment / setup": ["rollout", "setting up"],
+    "policy": ["rule", "policies"],
+    "compliance": ["compliant"],
+    "remote wipe": ["wipe device remotely", "erase device remotely", "remote erase"],
+    "to reset to factory settings": ["factory reset", "reset to factory defaults", "reset factory settings"],
+    "app deployment": ["application deployment", "deploying apps", "app distribution"],
+    "serial number": ["serial"],
+    "device inventory": ["inventory", "asset inventory", "inventory list"],
+    "asset tag": ["inventory tag", "asset label", "inventory label"],
+    "repair service": ["repair", "maintenance", "service"],
+    "spare device": ["replacement device", "backup device", "extra device"],
+    "managed app": ["managed application"],
+    "device status": ["status", "device state"],
+    "to check": ["examine", "inspect", "look into it", "check it"],
+    "to try": ["attempt", "try it"],
+    "to fix / repair": ["mend", "fix it", "repair it"],
+    "to replace": ["change", "swap", "replace it"],
+    "to unplug": ["disconnect", "unplug it", "remove the plug"],
+    "to plug in / connect": ["plug in", "connect", "connect it", "plug it in"],
+    "power socket": ["socket", "wall socket"],
+    "power cord": ["power cable", "cord"],
+    "frozen / stuck": ["jammed", "not responding"],
+    "slow computer": ["computer is slow"],
+    "won't turn on": ["will not turn on", "does not turn on", "not turning on", "does not start"],
+    "black screen": ["blank screen", "screen is black"],
+    "blue screen": ["bsod", "blue screen of death"],
+    "error code": ["code"],
+    "the problem keeps happening": ["problem keeps happening", "keeps happening", "problem happens again", "recurring problem"],
+    "fault": ["defect", "problem"],
+    "works sometimes": ["sometimes works", "works occasionally", "intermittent"],
+    "to start in safe mode": ["start in safe mode", "boot in safe mode", "safe mode"],
+    "to clear the cache": ["clear cache", "empty the cache", "clear browser cache"],
+    "pop-up window": ["popup", "pop up", "popup window"],
+    "timeout": ["timed out", "time out"],
+    "That helped.": ["it helped", "that worked", "it worked"],
+    "It doesn't help.": ["does not help", "it does not help", "no help", "did not help"],
+    "The fault is in the cable.": ["cable is faulty", "problem is the cable", "fault in cable", "cable is broken"],
+    "I need more information.": ["need more information", "need more info", "need more details", "i need more details"],
+    "I'll escalate the issue.": ["escalate it", "escalate the problem", "pass the issue on", "i will escalate it"],
+    "work shift": ["shift"],
+    "break": ["pause", "rest break"],
+    "schedule": ["timetable"],
+    "urgent": ["pressing", "very important"],
+    "support ticket": ["ticket"],
+    "user": ["end user"],
+    "customer support": ["helpdesk", "support"],
+    "phone": ["telephone"],
+    "to call back": ["call back", "ring back"],
+    "to leave a callback request": ["leave callback request", "callback request", "request a callback"],
+    "work placement": ["placement", "internship"],
+    "work experience": ["experience"],
+    "job application": ["application"],
+    "interview": ["job interview"],
+    "training": ["course", "education"],
+    "remote work": ["working from home", "work from home", "telework"],
+    "desktop computer": ["desktop"],
+        "smartphone": ["mobile", "cellphone"],
+    "docking station": ["dock"],
+    "adapter": ["adaptor"],
+    "HDMI cable": ["hdmi"],
+    "USB port": ["port", "usb slot"],
+    "network card": ["nic", "ethernet card"],
+    "processor": ["cpu"],
+    "motherboard": ["mainboard", "main board"],
+    "graphics card": ["gpu", "video card"],
+    "SSD drive": ["ssd", "solid state drive"],
+    "external hard drive": ["external hard disk", "external drive"],
+    "webcam": ["camera"],
+    "microphone": ["mic"],
+    "earbuds": ["earphones", "in ear headphones", "wireless earbuds"],
+    "wireless mouse": ["cordless mouse"],
+    "battery (replaceable)": ["replaceable battery"],
+    "touchpad": ["trackpad"],
+    "protective case": ["case", "cover", "protective cover"],
+    "laptop bag": ["computer bag", "notebook bag"],
+    "power button": ["on off button", "power key"],
+    "indicator light": ["status light", "led light", "led"],
+    "to reset a password": ["reset password", "password reset", "reset your password"],
+    "to authenticate": ["authenticate", "verify your identity", "authentication"],
+    "verification code": ["confirmation code", "security code", "one time code", "otp", "code"],
+    "You don't have permission.": ["no permission", "you have no permission", "you have no access", "not allowed"],
+    "administrator": ["admin", "sysadmin", "system administrator"],
+    "failed login": ["unsuccessful login", "login failed", "failed sign in"],
+    "log": ["log file", "logs"],
+    "data protection": ["privacy", "privacy protection"],
+    "personal data": ["personal information", "personal details"],
+    "spam filter": ["junk filter", "spam filtering"],
+    "Wi-Fi password": ["network password", "wireless password"],
+    "network name": ["ssid", "wifi name"],
+    "signal": ["reception", "wifi signal"],
+    "download speed": ["download rate", "downloading speed"],
+    "upload speed": ["upload rate", "uploading speed"],
+    "DNS server": ["dns"],
+    "DHCP (assigns IP addresses)": ["dynamic host configuration protocol"],
+    "gateway": ["default gateway"],
+    "remote connection": ["remote access", "connect remotely", "remote session"],
+    "security update": ["security upgrade", "security patch"],
+    "PDF file": ["pdf"],
+    "document": ["doc"],
+    "spreadsheet": ["excel sheet"],
+    "presentation": ["slideshow", "slides"],
+    "text editor": ["editor"],
+    "shared folder": ["shared directory"],
+    "recycle bin": ["trash", "trash can", "bin", "recycling bin"]
+  };
   function answerVariants(en) {
     var variants = [];
     function add(v) {
@@ -1932,15 +2269,29 @@
     var parts = /[.!?]$/.test(raw.trim()) ? plain.split("/") : plain.split(/[/,;]/);
     parts.forEach(function (part) { add(part); });
     add(plain);
+    /* Common synonyms for this exact meaning. */
+    (EXTRA_ANSWERS[raw] || []).forEach(add);
     return variants;
   }
   var STOPWORDS = { to:1, the:1, a:1, an:1, is:1, are:1, it:1, its:1, your:1, you:1,
     i:1, me:1, my:1, we:1, lets:1, can:1, do:1, does:1, what:1, when:1, how:1,
     in:1, on:1, of:1, for:1, please:1, now:1, first:1, still:1, me2:1 };
-  var LEAD_VERBS = { restart:1, shut:1, log:1, change:1, lock:1, install:1,
-    uninstall:1, save:1, download:1, share:1, report:1, describe:1, try:1,
-    wait:1, close:1, update:1, replace:1, take:1, send:1, show:1, check:1,
-    get:1, come:1, help:1, need:1, work:1, working:1 };
+  /* Leading verbs of verb-phrase meanings, in stemmed form (change
+     stems to "chang", close to "clos"), so the verb — not the object
+     noun — is the main keyword: "change" counts for "change a
+     password", but "password" alone does not. */
+  var LEAD_VERBS = { restart:1, shut:1, log:1, chang:1, lock:1, install:1,
+    uninstall:1, save:1, download:1, shar:1, report:1, describ:1, try:1,
+    wait:1, clos:1, updat:1, replac:1, take:1, send:1, show:1, check:1,
+    get:1, come:1, help:1, need:1, work:1, reset:1, delet:1, forward:1,
+    attach:1, reply:1, print:1, scan:1, cancel:1, add:1, start:1,
+    clear:1, borrow:1, return:1, submit:1, mirror:1, mute:1, enrol:1,
+    sync:1, unplug:1, plug:1, connect:1, fix:1, escalat:1, leav:1,
+    call:1, authenticat:1, archiv:1, stapl:1, launch:1, register:1,
+    remove:1, disconnect:1, examin:1, inspect:1, attempt:1, swap:1,
+    store:1, mend:1, copy:1, load:1, cast:1, ring:1, request:1,
+    reboot:1, sign:1, turn:1, switch:1, verify:1, creat:1, open:1,
+    pass:1, put:1, bring:1, hand:1, make:1, keep:1, drop:1 };
   function stemWord(w) {
     /* Light stemming, applied twice so settings/setting and
        headphones/headphone meet in the middle. */
@@ -1960,18 +2311,58 @@
       return w && !STOPWORDS[w];
     }).map(stemWord);
   }
+  /* Small-typo tolerance: one letter edit (missing, extra, wrong or
+     swapped neighbouring letters) on words of 4+ letters, two edits
+     on longer words of 8+ letters. The first letter must match, so
+     a different word that merely looks similar ("house" for mouse,
+     "fishing" for phishing) does not slip through. */
+  function editDistance(a, b) {
+    var m = a.length, n = b.length;
+    if (Math.abs(m - n) > 2) return 3;
+    var d = [], i, j;
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 1; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) {
+      for (j = 1; j <= n; j++) {
+        var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+        /* Swapped neighbouring letters ("restrat") count as one edit. */
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        }
+      }
+    }
+    return d[m][n];
+  }
+  function wordMatches(given, target) {
+    if (given === target) return true;
+    if (!given || !target || given[0] !== target[0]) return false;
+    var len = Math.max(given.length, target.length);
+    var allowed = len >= 8 ? 2 : len >= 4 ? 1 : 0;
+    return allowed > 0 && editDistance(given, target) <= allowed;
+  }
+  function hasWord(words, target) {
+    for (var i = 0; i < words.length; i++) {
+      if (wordMatches(words[i], target)) return true;
+    }
+    return false;
+  }
   function gradeAnswer(raw, en) {
     var given = normalizeAnswer(raw);
     if (!given) return "wrong";
     var givenWords = significantWords(raw);
+    var givenJoined = given.replace(/ /g, "");
     var variants = answerVariants(en);
     for (var i = 0; i < variants.length; i++) {
       var v = variants[i];
       if (given === v) return "correct";
       if ((" " + given + " ").indexOf(" " + v + " ") !== -1) return "correct";
+      /* Compound written as one word or two: "lap top", "pass word",
+         "head phones", "spread sheet". */
+      if (wordMatches(givenJoined, v.replace(/ /g, ""))) return "correct";
       var sig = significantWords(v);
       if (!sig.length) continue;
-      var present = sig.filter(function (w) { return givenWords.indexOf(w) !== -1; });
+      var present = sig.filter(function (w) { return hasWord(givenWords, w); });
       if (present.length === sig.length) return "correct";
       /* Main keyword: the leading verb of a verb phrase, otherwise
          the head (last) word of a noun phrase. Subject+verb meanings
@@ -1980,7 +2371,7 @@
         (sig[1] === "drop" || sig[1] === "crash" || sig[1] === "work");
       if (!subjectVerb && sig.length <= 3) {
         var main = LEAD_VERBS[sig[0]] ? sig[0] : sig[sig.length - 1];
-        if (main.length >= 3 && givenWords.indexOf(main) !== -1) return "correct";
+        if (main.length >= 3 && hasWord(givenWords, main)) return "correct";
       }
       if (sig.length >= 4 && present.length >= 2 &&
           present.length >= Math.ceil(sig.length / 2)) return "correct";
