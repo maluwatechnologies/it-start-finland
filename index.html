@@ -1613,14 +1613,34 @@
     } catch (e) { /* ignore */ }
   }
 
-  /* ---------- Today's shared word (same for everyone, by date) ---------- */
-  var todayCard = DECK[((today % DECK.length) + DECK.length) % DECK.length];
+  /* ---------- Today's shared word (same for everyone, by date) ----------
+     Päivän sana is pinned to the posted card sequence for launch week:
+     14 Dec 2026 kannettava tietokone, 15 salasana, 16 tietojenkalastelu,
+     17 käynnistää uudelleen, 18 verkkoyhteys, 19 tukipyyntö,
+     20 haittaohjelma. The daily order is those seven cards first, then
+     every remaining deck card in deck order, so from 21 Dec the word
+     keeps rotating deterministically through the whole 300-card deck
+     with no repeats until the 300-day cycle ends and starts again.
+     Dates before 14 Dec wrap to the end of the same order. */
+  var PINNED_DAILY_FI = [
+    "kannettava tietokone", "salasana", "tietojenkalastelu",
+    "käynnistää uudelleen", "verkkoyhteys", "tukipyyntö", "haittaohjelma"
+  ];
+  var DAILY_START = dayNumber(new Date(2026, 11, 14));
+  var DAILY_ORDER = PINNED_DAILY_FI.map(function (fi) {
+    return DECK.filter(function (c) { return c.fi === fi; })[0];
+  }).concat(DECK.filter(function (c) { return PINNED_DAILY_FI.indexOf(c.fi) === -1; }));
+  function cardForDay(day) {
+    var idx = ((day - DAILY_START) % DAILY_ORDER.length + DAILY_ORDER.length) % DAILY_ORDER.length;
+    return DAILY_ORDER[idx];
+  }
+  var todayCard = cardForDay(today);
   document.getElementById("todayDate").textContent =
     new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
     " · same word for every learner today";
   document.getElementById("todayWord").textContent = todayCard.fi;
   document.getElementById("todayCat").textContent = todayCard.catLabel;
-  var tomorrowCard = DECK[(((today + 1) % DECK.length) + DECK.length) % DECK.length];
+  var tomorrowCard = cardForDay(today + 1);
   document.getElementById("tomorrowTeaser").innerHTML =
     "Tomorrow: a new word from <strong></strong> — come back and keep the streak alive.";
   document.querySelector("#tomorrowTeaser strong").textContent = tomorrowCard.catLabel;
