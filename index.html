@@ -430,6 +430,60 @@
     .bar-fill{transition:none}
   }
 
+  /* Guide avatar (Sisu) + one big Continue */
+  .guide-card{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"avatar bubble" "avatar action";
+    gap:14px 20px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+    padding:24px 26px;margin-bottom:22px;align-items:start}
+  .guide-avatar-wrap{grid-area:avatar;text-align:center}
+  .guide-avatar{width:116px;aspect-ratio:120/134;margin:0 auto}
+  .guide-avatar svg{width:100%;height:100%;display:block}
+  .guide-name{font-family:"Sora",sans-serif;font-weight:700;font-size:.86rem;color:var(--green-ink);margin-top:2px}
+  .guide-name span{display:block;font-family:"Public Sans",sans-serif;font-weight:500;color:var(--muted);font-size:.8rem}
+  @keyframes guideBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .guide-avatar.bob{animation:guideBob 3.2s ease-in-out infinite}
+  .guide-bubble{grid-area:bubble;position:relative;background:var(--mint);border:1.5px solid var(--mint-2);
+    border-radius:18px;padding:16px 20px;align-self:center}
+  .guide-bubble::before{content:"";position:absolute;left:-9px;top:34px;width:16px;height:16px;
+    background:var(--mint);border-left:1.5px solid var(--mint-2);border-bottom:1.5px solid var(--mint-2);
+    transform:rotate(45deg);border-bottom-left-radius:4px}
+  .guide-greeting{font-family:"Sora",sans-serif;font-weight:800;font-size:1.22rem;color:var(--green-deep);margin:0;line-height:1.3}
+  .guide-detail{margin:7px 0 0;color:#2c3d33}
+  .guide-detail:empty{display:none}
+  .guide-action{grid-area:action}
+  .guide-continue{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;
+    background:var(--green);color:#fff;border:none;border-bottom:5px solid var(--green-deep);border-radius:16px;
+    font-family:"Sora",sans-serif;font-weight:800;font-size:1.18rem;padding:14px 22px;transition:background .15s,transform .05s}
+  .guide-continue:hover{background:var(--green-ink)}
+  .guide-continue:active{transform:translateY(3px);border-bottom-width:2px}
+  .guide-mix{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.93rem;font-weight:600}
+  .guide-row{display:flex;gap:14px;align-items:center;margin:16px 0 4px}
+  .guide-row .guide-avatar{width:58px;flex:none;margin:0}
+  .guide-row .guide-bubble{flex:1;padding:11px 16px}
+  .guide-row .guide-bubble::before{top:20px}
+  .guide-row .guide-say{margin:0;font-weight:600;color:var(--green-deep)}
+  .guide-done{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:16px}
+  .guide-done .guide-avatar{width:92px;margin:0}
+  .guide-done .guide-bubble{max-width:560px;text-align:left}
+  .guide-done .guide-bubble::before{left:50%;top:-9px;transform:translateX(-50%) rotate(135deg)}
+  .guide-done .guide-say{margin:0;font-weight:600;color:var(--green-deep)}
+  @keyframes guidePop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+  .guide-avatar.pop{animation:guidePop .35s ease}
+  @media (max-width:560px){
+    .guide-card{grid-template-areas:"avatar bubble" "action action";padding:18px 16px;gap:14px 12px}
+    .guide-avatar{width:68px}
+    .guide-name{font-size:.82rem}
+    .guide-name span{display:none}
+    .guide-greeting{font-size:1.05rem}
+    .guide-detail{font-size:.95rem;line-height:1.5}
+    .guide-bubble{padding:13px 15px}
+    .guide-bubble::before{top:26px}
+    .guide-continue{font-size:1.08rem;min-height:58px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .guide-avatar.bob,.guide-avatar.pop{animation:none}
+    .guide-continue{transition:none}
+  }
+
   /* Separate pages (hash routing) */
   .page[hidden]{display:none !important}
   nav.main a.active{background:var(--green);color:#fff}
@@ -552,7 +606,25 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="finnish-h" tabindex="-1" data-page-heading>Finnish for IT <span lang="fi">· IT-Suomi</span></h2>
-        <p>The Finnish words that get you hired in IT — the ones you actually hear at a helpdesk. One shared word every day, 300 words and phrases by situation, and a 10-word writing exercise: you see a Finnish word, type what you think it means in English, submit — and only then the correct meaning is revealed. After 10 words the exercise stops and gives you your score. That is how it sticks.</p>
+        <p>The Finnish words you actually hear at a helpdesk — one shared word every day, and 300 words and phrases by situation.</p>
+      </div>
+
+      <div class="guide-card" id="guideCard">
+        <div class="guide-avatar-wrap">
+          <div class="guide-avatar bob" id="guideAvatar" aria-hidden="true"></div>
+          <div class="guide-name">Dennis<span>your helpdesk guide</span></div>
+        </div>
+        <div class="guide-bubble" aria-live="polite">
+          <p class="guide-greeting" id="guideGreeting">Hei! Ready for today's 10 words?</p>
+          <p class="guide-detail" id="guideDetail">I show you a Finnish word, you type what it means in English, then I reveal the answer. After 10 words you get your score — no peeking!</p>
+        </div>
+        <div class="guide-action">
+          <button type="button" class="guide-continue" id="guideContinue">
+            <span id="guideContinueLabel">Today's 10 words</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="guide-mix" id="guideMix">10 words · about 2 minutes · type the meaning first</p>
+        </div>
       </div>
 
       <div class="fi-top">
@@ -582,8 +654,7 @@
           </div>
           <div class="today-actions">
             <button type="button" class="btn light small" id="todayReveal">Reveal meaning</button>
-            <a class="btn light small" href="#practice" id="todayPractice">Practise today's word</a>
-            <a class="btn on-dark small" href="#practice" id="todayPractice10">Writing exercise · 10 words</a>
+            <a class="btn on-dark small" href="#practice" id="todayPractice">Practise today's word</a>
           </div>
           <p class="tomorrow" id="tomorrowTeaser"></p>
         </article>
@@ -614,6 +685,12 @@
           <span class="mode-hint" id="modeHint">See the Finnish word, type what it means in English, submit — then the answer is revealed.</span>
         </div>
         <div class="chips" id="catChips" role="group" aria-label="Choose a situation"></div>
+        <div class="guide-row" id="practiceGuide">
+          <div class="guide-avatar" id="practiceGuideAvatar" aria-hidden="true"></div>
+          <div class="guide-bubble" aria-live="polite">
+            <p class="guide-say" id="practiceGuideSay">Type what it means — trust your first guess. No peeking!</p>
+          </div>
+        </div>
         <div class="session-bar" role="progressbar" aria-label="Practice session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sessionBar">
           <div class="session-fill" id="sessionFill"></div>
         </div>
@@ -656,6 +733,12 @@
         </div>
 
         <div class="fc-done" id="fcDone" hidden>
+          <div class="guide-done" id="doneGuide">
+            <div class="guide-avatar" id="doneGuideAvatar" aria-hidden="true"></div>
+            <div class="guide-bubble" aria-live="polite">
+              <p class="guide-say" id="doneGuideSay"></p>
+            </div>
+          </div>
           <div class="big" id="doneTitle">Exercise finished — hyvin tehty!</div>
           <div class="score-hero" id="scoreHero" hidden>
             <div class="score-big"><span id="scoreNum">0</span><span class="score-of" id="scoreOf"> / 10</span></div>
@@ -681,7 +764,7 @@
           <p class="share-msg" id="doneShareMsg" aria-live="polite"></p>
         </div>
 
-        <p class="tts-note" id="ttsNote">Pronunciation uses your device's Finnish voice when it has one. Words you know come back later; words you are still learning come back tomorrow.</p>
+        <p class="tts-note" id="ttsNote">Pronunciation uses your device's Finnish voice when it has one. Words you know return after growing gaps — 1, 3, 7, 14, then 30 days; words you are still learning come back tomorrow.</p>
       </div>
 
       <details class="deck-browse" id="deckBrowse">
@@ -1618,6 +1701,7 @@
   var state = load();
   if (!state.cards) state.cards = {};
   if (!state.streak) state.streak = { count: 0, totalDays: 0, freezes: 2, lastDay: null };
+  if (!state.guide) state.guide = { visits: 0 };
   function save() {
     try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
   }
@@ -1636,14 +1720,14 @@
       if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("fi") === 0) { fiVoice = voices[i]; break; }
     }
     if (voices.length && !fiVoice) {
-      ttsNote.textContent = "No Finnish voice found on this device, so pronunciation may sound off — the words still work. Words you know come back later; words you are still learning come back tomorrow.";
+      ttsNote.textContent = "No Finnish voice found on this device, so pronunciation may sound off — the words still work. Words you know return after growing gaps — 1, 3, 7, 14, then 30 days; words you are still learning come back tomorrow.";
     }
   }
   if ("speechSynthesis" in window) {
     pickVoice();
     window.speechSynthesis.onvoiceschanged = pickVoice;
   } else {
-    ttsNote.textContent = "This browser has no speech voice, so listen buttons are silent here — read the Finnish out loud yourself. Words you know come back later; words you are still learning come back tomorrow.";
+    ttsNote.textContent = "This browser has no speech voice, so listen buttons are silent here — read the Finnish out loud yourself. Words you know return after growing gaps — 1, 3, 7, 14, then 30 days; words you are still learning come back tomorrow.";
   }
   function speak(text) {
     if (!("speechSynthesis" in window)) return;
@@ -1758,6 +1842,183 @@
     save();
   }
 
+  /* ---------- Dennis, your guide ----------
+     A friendly cartoon Dennis (short hair, warm smile, helpdesk
+     headset, green t-shirt with the Maluwa Technologies logo) drawn
+     as inline SVG — no images to load,
+     so he works offline in the PWA. Moods: happy (greeting / wave),
+     cheer (correct answer / great score, arms up), gentle (wrong
+     answer / restart, thumbs up — encouraging, never sad). */
+  function guideSVG(mood) {
+    var skin = "#7a4526", skinHi = "#96603c", skinShade = "#63371d",
+        hair = "#17120e", deep = "#073d1c", green = "#0b7a33", gold = "#e3b341";
+    var arms = "";
+    if (mood === "cheer") {
+      arms =
+        '<path d="M36 104 L22 88" stroke="' + green + '" stroke-width="11" stroke-linecap="round"/>' +
+        '<path d="M22 88 L17 70" stroke="' + skin + '" stroke-width="9" stroke-linecap="round"/>' +
+        '<circle cx="16" cy="64" r="7" fill="' + skin + '"/>' +
+        '<path d="M84 104 L98 88" stroke="' + green + '" stroke-width="11" stroke-linecap="round"/>' +
+        '<path d="M98 88 L103 70" stroke="' + skin + '" stroke-width="9" stroke-linecap="round"/>' +
+        '<circle cx="104" cy="64" r="7" fill="' + skin + '"/>' +
+        '<path d="M12 34 l2.2 5.4 5.4 2.2 -5.4 2.2 -2.2 5.4 -2.2 -5.4 -5.4 -2.2 5.4 -2.2 Z" fill="' + gold + '"/>' +
+        '<path d="M108 26 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8 Z" fill="' + gold + '"/>' +
+        '<circle cx="20" cy="52" r="2.6" fill="#12b84a"/><circle cx="102" cy="44" r="2.6" fill="#e07b1f"/>';
+    } else if (mood === "gentle") {
+      arms =
+        '<path d="M36 104 L28 115" stroke="' + green + '" stroke-width="11" stroke-linecap="round"/>' +
+        '<circle cx="27" cy="117" r="6" fill="' + skin + '"/>' +
+        '<path d="M84 104 L95 97" stroke="' + green + '" stroke-width="11" stroke-linecap="round"/>' +
+        '<path d="M95 97 L97 84" stroke="' + skin + '" stroke-width="9" stroke-linecap="round"/>' +
+        '<circle cx="97" cy="79" r="7" fill="' + skin + '"/>' +
+        '<path d="M97 74 L97 65" stroke="' + skin + '" stroke-width="5.5" stroke-linecap="round"/>';
+    } else { /* happy — waving hello */
+      arms =
+        '<path d="M36 104 L28 115" stroke="' + green + '" stroke-width="11" stroke-linecap="round"/>' +
+        '<circle cx="27" cy="117" r="6" fill="' + skin + '"/>' +
+        '<path d="M84 104 L96 89" stroke="' + green + '" stroke-width="11" stroke-linecap="round"/>' +
+        '<path d="M96 89 L101 71" stroke="' + skin + '" stroke-width="9" stroke-linecap="round"/>' +
+        '<circle cx="102" cy="65" r="7" fill="' + skin + '"/>' +
+        '<path d="M110 52 q4 6 1 12 M114 44 q6 9 2 18" stroke="#12b84a" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    }
+    var eyes, mouth;
+    if (mood === "cheer") {
+      eyes = '<path d="M42 57 q6 -6 12 0 M66 57 q6 -6 12 0" stroke="' + hair + '" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+      mouth = '<path d="M46 68 Q60 84 74 68 Q60 74 46 68 Z" fill="#4a2417"/>' +
+              '<path d="M49.5 69.5 Q60 75 70.5 69.5 Q60 72.5 49.5 69.5 Z" fill="#fff"/>';
+    } else if (mood === "gentle") {
+      eyes = '<circle cx="48" cy="56" r="3.4" fill="' + hair + '"/><circle cx="72" cy="56" r="3.4" fill="' + hair + '"/>' +
+             '<circle cx="49.2" cy="54.8" r="1.1" fill="#fff"/><circle cx="73.2" cy="54.8" r="1.1" fill="#fff"/>';
+      mouth = '<path d="M50 71 Q60 78.5 70 71" stroke="#3d2013" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+    } else {
+      eyes = '<circle cx="48" cy="56" r="3.6" fill="' + hair + '"/><circle cx="72" cy="56" r="3.6" fill="' + hair + '"/>' +
+             '<circle cx="49.3" cy="54.7" r="1.2" fill="#fff"/><circle cx="73.3" cy="54.7" r="1.2" fill="#fff"/>';
+      mouth = '<path d="M47 68.5 Q60 81 73 68.5 Q60 74 47 68.5 Z" fill="#4a2417"/>' +
+              '<path d="M50 70 Q60 75 70 70 Q60 72.8 50 70 Z" fill="#fff"/>';
+    }
+    return '<svg viewBox="0 0 120 134" focusable="false" aria-hidden="true">' +
+      arms +
+      /* torso — green t-shirt */
+      '<path d="M33 134 C33 104 45 92 60 92 C75 92 87 104 87 134 Z" fill="' + green + '"/>' +
+      '<path d="M49 92.5 Q60 100 71 92.5 L71 96.5 Q60 104 49 96.5 Z" fill="' + deep + '"/>' +
+      /* gold chain + cross, like the real Dennis */
+      '<path d="M51 95 Q60 106 69 95" stroke="' + gold + '" stroke-width="1.8" fill="none"/>' +
+      '<path d="M60 102.5 v8.5 M56.6 105.8 h6.8" stroke="' + gold + '" stroke-width="2.3" stroke-linecap="round"/>' +
+      /* Maluwa Technologies logo printed on the shirt: ribbon M,
+         dark-green left leg, bright-green right leg, pixel dissolve */
+      '<rect x="41" y="112.5" width="38" height="19" rx="4.5" fill="#fff"/>' +
+      '<path d="M47.5 128 L54.5 116.5 L60 123" stroke="#074D1A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M60 123 L65.5 116.5 L72.5 128" stroke="#12B51A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<rect x="68.5" y="113.8" width="3.4" height="3.4" fill="#12B51A"/>' +
+      '<rect x="73.2" y="113.8" width="2.8" height="2.8" fill="#12B51A"/>' +
+      '<rect x="73.2" y="118.2" width="2.8" height="2.8" fill="#12B51A"/>' +
+      /* neck + ears + head */
+      '<rect x="52" y="79" width="16" height="15" rx="6" fill="' + skinShade + '"/>' +
+      '<circle cx="33" cy="58" r="6" fill="' + skin + '"/><circle cx="87" cy="58" r="6" fill="' + skin + '"/>' +
+      '<ellipse cx="60" cy="56" rx="27" ry="30" fill="' + skin + '"/>' +
+      '<ellipse cx="43" cy="64" rx="6" ry="4" fill="' + skinHi + '" opacity=".45"/>' +
+      '<ellipse cx="77" cy="64" rx="6" ry="4" fill="' + skinHi + '" opacity=".45"/>' +
+      /* short beard along the jaw */
+      '<path d="M37 60 C39 79 48 88.5 60 88.5 C72 88.5 81 79 83 60 C81 75 72.5 82.5 60 82.5 C47.5 82.5 39 75 37 60 Z" fill="' + hair + '" opacity=".92"/>' +
+      /* short hair */
+      '<path d="M32.5 54 C31 33 43 23 60 23 C77 23 89 33 87.5 54 C86 41 75.5 34.5 60 34.5 C44.5 34.5 34 41 32.5 54 Z" fill="' + hair + '"/>' +
+      /* brows, nose, moustache */
+      '<path d="M41.5 49.5 Q48 46.5 54.5 49.5 M65.5 49.5 Q72 46.5 78.5 49.5" stroke="' + hair + '" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '<path d="M60 57 Q63.5 63 59 65.5" stroke="' + skinShade + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M50 67.5 Q55 64.8 60 67.5 Q65 64.8 70 67.5 Q65 69.8 60 68.8 Q55 69.8 50 67.5 Z" fill="' + hair + '"/>' +
+      eyes + mouth +
+      /* helpdesk headset + microphone */
+      '<path d="M33 56 C33 27 87 27 87 56" stroke="' + deep + '" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+      '<rect x="24.5" y="49" width="13" height="23" rx="6.5" fill="' + deep + '"/>' +
+      '<rect x="82.5" y="49" width="13" height="23" rx="6.5" fill="' + deep + '"/>' +
+      '<circle cx="31" cy="60.5" r="3" fill="#12b84a"/><circle cx="89" cy="60.5" r="3" fill="#12b84a"/>' +
+      '<path d="M89 71 C89 82 79 86.5 69 84.5" stroke="' + deep + '" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="65.5" cy="84" rx="6" ry="4.2" fill="' + gold + '" stroke="' + deep + '" stroke-width="1.6"/>' +
+      '</svg>';
+  }
+  function setGuideAvatar(el, mood, pop) {
+    if (!el) return;
+    el.innerHTML = guideSVG(mood);
+    if (pop) {
+      el.classList.remove("pop");
+      void el.offsetWidth;
+      el.classList.add("pop");
+    }
+  }
+  var pendingGuide = null; /* reaction shown on the next card (read/listen modes) */
+  function practiceGuideSay(mood, text) {
+    setGuideAvatar(document.getElementById("practiceGuideAvatar"), mood, true);
+    document.getElementById("practiceGuideSay").textContent = text;
+  }
+  function doneGuideSay(mood, text) {
+    setGuideAvatar(document.getElementById("doneGuideAvatar"), mood, true);
+    document.getElementById("doneGuideSay").textContent = text;
+  }
+  function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+  var guideFirstVisit = false, guideVisitCounted = false;
+  function renderGuide() {
+    var c = counts(), s = state.streak;
+    var preview = buildQueue("all");
+    var reviews = preview.filter(function (card) { return cardState(card.id).seen; }).length;
+    var freshIn = preview.length - reviews;
+    var isNew = s.totalDays === 0 && c.fresh === DECK.length;
+    var dueLine = c.due
+      ? "You have " + plural(c.due, "word") + " to review today — today's 10 starts with the ones you need most, mixed with new words."
+      : "No reviews are overdue — today's 10 brings fresh words and ones coming due soon.";
+    var greeting, detail, label, mood = "happy";
+    if (isNew) {
+      label = "Start today's 10 words";
+      greeting = guideFirstVisit
+        ? "Hei! I'm Dennis — ready for today's 10 words?"
+        : "Hei taas! Dennis here — ready for today's 10 words?";
+      detail = "Type what each Finnish word means in English, then I reveal the answer. " +
+        "10 words, then your score. Missed words return tomorrow; known words after " +
+        "1, 3, 7, then 14 days. No peeking — that's how it sticks! — Dennis";
+    } else if (s.lastDay === today) {
+      mood = "cheer";
+      label = "Continue — 10 more words";
+      greeting = "Hyvin tehty — today's words are done!";
+      detail = "Your " + plural(s.count, "day") + " streak is safe. " + (c.due
+        ? "You still have " + plural(c.due, "word") + " due for review if you want them — or rest and come back tomorrow for a new Päivän sana."
+        : "Everything due is done. Come back tomorrow for a new Päivän sana — or do 10 more now.");
+    } else if (s.lastDay === today - 1 && s.count > 0) {
+      label = "Continue — today's 10 words";
+      greeting = "Hei! Ready for today's 10 words?";
+      detail = "Your " + plural(s.count, "day") + " streak is alive — today's exercise keeps it going. " + dueLine;
+    } else if (s.lastDay === today - 2 && s.freezes > 0 && s.count > 0) {
+      label = "Continue — today's 10 words";
+      greeting = "Hei! Good to see you again.";
+      detail = "You missed yesterday, but a streak freeze has you covered — do today's 10 words " +
+        "and your " + plural(s.count, "day") + " streak survives. " + dueLine;
+    } else {
+      mood = "gentle";
+      label = "Continue — today's 10 words";
+      greeting = "Hei, tervetuloa takaisin!";
+      detail = "Streaks restart, but your words don't disappear. " + dueLine +
+        " Let's start a new streak today. — Dennis";
+    }
+    document.getElementById("guideGreeting").textContent = greeting;
+    document.getElementById("guideDetail").textContent = detail;
+    document.getElementById("guideContinueLabel").textContent = label;
+    document.getElementById("guideMix").textContent =
+      (reviews && freshIn
+        ? plural(reviews, "review") + " + " + plural(freshIn, "new word")
+        : reviews ? plural(reviews, "review word") : plural(freshIn, "new word")) +
+      " · about 2 minutes · type the meaning first";
+    setGuideAvatar(document.getElementById("guideAvatar"), mood, false);
+  }
+  function noteGuideVisit() {
+    if (guideVisitCounted) { renderGuide(); return; }
+    guideVisitCounted = true;
+    guideFirstVisit = !(state.guide && state.guide.visits);
+    state.guide.visits = (state.guide.visits || 0) + 1;
+    save();
+    renderGuide();
+  }
+  window.addEventListener("hashchange", function () {
+    if (window.location.hash === "#finnish" || window.location.hash === "#practice") noteGuideVisit();
+  });
+
   /* ---------- Flashcards session ---------- */
   var activeCat = "all";
   var queue = [], qIndex = 0, sessionTotal = 0, firstTry = {}, lastResults = null, aheadMode = false;
@@ -1778,11 +2039,17 @@
     bar: document.getElementById("sessionBar")
   };
 
-  function pool() {
-    return DECK.filter(function (c) { return activeCat === "all" || c.cat === activeCat; });
+  function pool(catOverride) {
+    var cat = catOverride || activeCat;
+    return DECK.filter(function (c) { return cat === "all" || c.cat === cat; });
   }
-  function buildQueue(firstId, ahead) {
-    var p = pool();
+  /* Spaced repetition queue: due-for-review words first (lowest box,
+     most overdue first), but never all 10 — when new words are
+     waiting, at most 7 slots go to reviews so every exercise mixes
+     review with fresh words. Reviews and new words are interleaved
+     (review, review, new…) so the session feels varied. */
+  function buildQueue(catOverride) {
+    var p = pool(catOverride);
     var due = p.filter(function (c) { var cs = cardState(c.id); return cs.seen && cs.due <= today; })
       .sort(function (a, b) {
         var ca = cardState(a.id), cb = cardState(b.id);
@@ -1793,7 +2060,18 @@
       var shift = ((today % fresh.length) + fresh.length) % fresh.length;
       fresh = fresh.slice(shift).concat(fresh.slice(0, shift));
     }
-    var picked = due.concat(fresh).slice(0, SESSION_SIZE);
+    var takeDue = due.slice(0, fresh.length ? Math.min(7, due.length) : SESSION_SIZE);
+    var takeFresh = fresh.slice(0, SESSION_SIZE - takeDue.length);
+    if (takeDue.length + takeFresh.length < SESSION_SIZE) {
+      takeDue = takeDue.concat(due.slice(takeDue.length,
+        takeDue.length + (SESSION_SIZE - takeDue.length - takeFresh.length)));
+    }
+    var picked = [], di = 0, fi = 0;
+    while (di < takeDue.length || fi < takeFresh.length) {
+      if (di < takeDue.length) picked.push(takeDue[di++]);
+      if (di < takeDue.length) picked.push(takeDue[di++]);
+      if (fi < takeFresh.length) picked.push(takeFresh[fi++]);
+    }
     if (picked.length < SESSION_SIZE) {
       /* Fill up to exactly 10 from the rest of the pool (soonest due
          first) so every exercise is 10 words — and then it stops. */
@@ -1813,7 +2091,16 @@
   }
   function startSession(firstId, ahead, custom) {
     aheadMode = !!ahead;
-    queue = custom ? custom.slice(0, SESSION_SIZE) : buildQueue(firstId, ahead);
+    queue = custom ? custom.slice(0, SESSION_SIZE) : buildQueue();
+    document.getElementById("practiceGuide").hidden = false;
+    pendingGuide = {
+      mood: "happy",
+      text: custom
+        ? "Weak-words round — these are the ones that need a little love. Type the meaning first."
+        : firstId != null
+          ? "Today's word first, then nine more. Type the meaning — no peeking!"
+          : "Let's go! Reviews you need most, mixed with new words. Type the meaning first."
+    };
     document.getElementById("modeRow").hidden = false;
     document.getElementById("catChips").hidden = false;
     if (firstId != null && !custom) {
@@ -1868,8 +2155,28 @@
     fc.card.classList.add("card-in");
     if (listenMode) speak(c.fi);
     fc.boxNote.textContent = cs.seen
-      ? "Box " + cs.box + " of 5 — know it and it comes back in " + INTERVALS[Math.min(5, cs.box + 1)] + " days."
-      : "New word — know it and it comes back tomorrow to check it stuck.";
+      ? "Review word — know it and the gap grows to " + INTERVALS[Math.min(5, cs.box + 1)] + " days."
+      : "New word — know it and it comes back tomorrow, then after 3, 7, 14 days.";
+    /* Dennis guides each card: a pending reaction (read/listen modes)
+       wins, otherwise a prompt that fits the mode and the word. */
+    if (pendingGuide) {
+      practiceGuideSay(pendingGuide.mood, pendingGuide.text);
+      pendingGuide = null;
+    } else if (listenMode) {
+      practiceGuideSay("happy", "Listen first. What did you hear, and what does it mean?");
+    } else if (!writeMode) {
+      practiceGuideSay("happy", "Say the meaning out loud, then reveal — honest guesses stick best.");
+    } else if (cs.seen) {
+      practiceGuideSay("happy", "This one's back for review — do you still remember it? Type the meaning.");
+    } else {
+      var prompts = [
+        "Type what it means — trust your first guess. No peeking!",
+        "What does this one mean? Think helpdesk.",
+        "You've got this — type your best guess.",
+        "Say it in your head first, then type the meaning."
+      ];
+      practiceGuideSay("happy", prompts[qIndex % prompts.length]);
+    }
     fc.answer.hidden = true;
     fc.reveal.hidden = writeMode;
     fc.know.hidden = true;
@@ -2424,6 +2731,16 @@
       ? "Oikein! It comes back in " + INTERVALS[Math.min(5, (csNow.box || 0) + 1)] +
         (INTERVALS[Math.min(5, (csNow.box || 0) + 1)] === 1 ? " day" : " days") + " to check it stuck."
       : "Still learning — it comes back tomorrow.";
+    if (result === "correct") {
+      var gap = INTERVALS[Math.min(5, (csNow.box || 0) + 1)];
+      practiceGuideSay("cheer", gap === 1
+        ? "Oikein! That word comes back tomorrow to check it stuck."
+        : "Oikein! That word now rests for " + gap + " days before its next review.");
+    } else if (skipped) {
+      practiceGuideSay("gentle", "Good call asking — now read it, say it out loud, and it'll return tomorrow.");
+    } else {
+      practiceGuideSay("gentle", "Ei hätää — no worries. Read the meaning, say it out loud, and it'll come back tomorrow.");
+    }
     fc.answer.hidden = false;
     fc.reveal.hidden = true;
     fc.know.hidden = true;
@@ -2449,12 +2766,18 @@
     var cs = cardState(c.id);
     if (!(c.id in firstTry)) firstTry[c.id] = know;
     cs.seen = (cs.seen || 0) + 1;
+    cs.last = today; /* per-word review schedule, extended in place —
+                        existing box/due/seen shapes are preserved */
     if (know) {
       cs.box = Math.min(5, (cs.box || 0) + 1);
-      cs.due = today + INTERVALS[cs.box];
+      cs.interval = INTERVALS[cs.box]; /* 1 → 3 → 7 → 14 → 30 days */
+      cs.due = today + cs.interval;
+      cs.reps = (cs.reps || 0) + 1;
     } else {
       cs.box = 1;
+      cs.interval = 1;
       cs.due = today + 1;
+      cs.lapses = (cs.lapses || 0) + 1;
       /* No re-queueing: the exercise is exactly the words it started
          with (10), then it stops and shows the score. Weak words
          come back tomorrow, or via Practise weak words. */
@@ -2463,6 +2786,12 @@
     markPractised();
     save();
     renderStats();
+    renderGuide();
+    if (!writeMode) {
+      pendingGuide = know
+        ? { mood: "cheer", text: "Oikein! That word rests for " + plural(cs.interval, "day") + " before its next review." }
+        : { mood: "gentle", text: "Ei hätää — that one comes back tomorrow. Onwards!" };
+    }
     qIndex += 1;
     if (qIndex >= queue.length) { showDone(); return; }
     renderCard();
@@ -2499,6 +2828,7 @@
     });
     fc.card.hidden = true;
     fc.done.hidden = false;
+    document.getElementById("practiceGuide").hidden = true;
     document.getElementById("modeRow").hidden = true;
     document.getElementById("catChips").hidden = true;
     fc.fill.style.width = "100%";
@@ -2524,12 +2854,30 @@
       (c.due ? c.due + " more cards are due today if you want them." : "Everything due is done — tomorrow brings a new word.");
     document.getElementById("doneShare").hidden = false;
     document.getElementById("doneMore").textContent = "New 10-word exercise";
+    /* Dennis reacts to the score band (existing score messages above
+       stay exactly as they were). */
+    var ratio = ids.length ? knew / ids.length : 0;
+    if (ratio > 0.7) {
+      doneGuideSay("cheer", "Loistavaa! " + knew + "/" + ids.length +
+        " — those words move to longer review gaps now. Your streak: " +
+        plural(state.streak.count, "day") + ". Same time tomorrow? — Dennis");
+    } else if (ratio > 0.3) {
+      doneGuideSay("happy", "Hyvää työtä! " + knew + "/" + ids.length +
+        ". The ones you missed come back tomorrow — that's the system working. " +
+        "Streak: " + plural(state.streak.count, "day") + ".");
+    } else {
+      doneGuideSay("gentle", knew + "/" + ids.length +
+        " today — and that's fine. Every missed word returns tomorrow, a little more familiar. " +
+        "Come back and watch it climb. — Dennis");
+    }
     document.getElementById("doneTitle").setAttribute("tabindex", "-1");
     document.getElementById("doneTitle").focus();
   }
   function showCaughtUp() {
     fc.card.hidden = true;
     fc.done.hidden = false;
+    document.getElementById("practiceGuide").hidden = true;
+    doneGuideSay("cheer", "Every word is resting until its review day — that's spaced repetition working. Come back tomorrow! — Dennis");
     document.getElementById("modeRow").hidden = true;
     document.getElementById("catChips").hidden = true;
     document.getElementById("scoreHero").hidden = true;
@@ -2558,6 +2906,7 @@
   document.getElementById("doneFinish").addEventListener("click", function () {
     practiceStarted = false;
     document.getElementById("practice").hidden = true;
+    renderGuide();
     var heading = document.getElementById("finnish-h");
     if (heading) {
       heading.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2606,9 +2955,12 @@
     resetChips();
     openPractice(true, todayCard.id);
   });
-  document.getElementById("todayPractice10").addEventListener("click", function () {
+  document.getElementById("guideContinue").addEventListener("click", function () {
     resetChips();
+    if (!writeMode) setMode("write");
     openPractice(true);
+    practiceEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    focusCardStart();
   });
   document.getElementById("weakReviewBtn").addEventListener("click", function () {
     var weak = weakCards().slice(0, SESSION_SIZE);
@@ -2721,6 +3073,13 @@
   });
 
   renderStats();
+  setGuideAvatar(document.getElementById("practiceGuideAvatar"), "happy", false);
+  setGuideAvatar(document.getElementById("doneGuideAvatar"), "happy", false);
+  if (window.location.hash === "#finnish" || window.location.hash === "#practice") {
+    noteGuideVisit();
+  } else {
+    renderGuide();
+  }
 })();
 </script>
 <script>
