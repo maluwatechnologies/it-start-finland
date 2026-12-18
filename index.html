@@ -415,13 +415,98 @@
     .bar-fill{transition:none}
   }
 
-  /* Guide avatar (Sisu) + one big Continue */
+  /* Guide avatar (Miika) + one big Continue */
   .guide-card{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"avatar bubble" "avatar action";
     gap:14px 20px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
     padding:24px 26px;margin-bottom:22px;align-items:start}
   .guide-avatar-wrap{grid-area:avatar;text-align:center}
-  .guide-avatar{width:116px;aspect-ratio:120/134;margin:0 auto}
-  .guide-avatar svg{width:100%;height:100%;display:block}
+  .guide-avatar{width:116px;aspect-ratio:120/134;margin:0 auto;transform-origin:50% 100%}
+  .guide-avatar svg{width:100%;height:100%;display:block;transform-origin:50% 100%;
+    animation:miikaIdle 3.6s ease-in-out infinite}
+  /* Miika micro-movements (transform/opacity only): gentle idle
+     bobbing/breathing on the whole figure, blinking eyes, an
+     occasional head tilt and headset-mic bounce, a periodic wave,
+     and mood reactions (hello pop, celebrate bounce, encouraging
+     nod). Each place he appears is phase-shifted so the copies
+     never move in lockstep. Disabled under prefers-reduced-motion
+     below. */
+  @keyframes miikaIdle{0%,100%{transform:translateY(0) scale(1,1)}
+    50%{transform:translateY(-3.5px) scale(1.006,1.012)}}
+  #todayAvatar svg{animation-delay:-1.4s}
+  #practiceGuideAvatar svg{animation-delay:-.8s}
+  #doneGuideAvatar svg{animation-delay:-2.2s}
+  .guide-avatar svg .m-head,.guide-avatar svg .m-eyes,.guide-avatar svg .m-mic,
+  .guide-avatar svg .m-arm-wave,.guide-avatar svg .m-arm-cheer-l,
+  .guide-avatar svg .m-arm-cheer-r,.guide-avatar svg .m-arm-gentle,
+  .guide-avatar svg .m-sparkle{transform-box:fill-box}
+  .guide-avatar svg .m-head{transform-origin:50% 96%;
+    animation:miikaHeadTilt 7.5s ease-in-out infinite}
+  @keyframes miikaHeadTilt{0%,76%,100%{transform:rotate(0)}
+    83%{transform:rotate(-2.2deg)}90%{transform:rotate(1.8deg)}95%{transform:rotate(-.6deg)}}
+  .guide-avatar svg .m-eyes{transform-origin:50% 50%;
+    animation:miikaBlink 5.2s ease-in-out infinite}
+  @keyframes miikaBlink{0%,91%,97%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+  .guide-avatar svg .m-mic{transform-origin:100% 0;
+    animation:miikaMic 3.6s ease-in-out infinite}
+  @keyframes miikaMic{0%,100%{transform:rotate(0)}50%{transform:rotate(-2.4deg)}}
+  #todayAvatar .m-mic{animation-delay:-1.4s}
+  #practiceGuideAvatar .m-mic{animation-delay:-.8s}
+  #doneGuideAvatar .m-mic{animation-delay:-2.2s}
+  #todayAvatar .m-eyes{animation-delay:-2.6s}
+  #practiceGuideAvatar .m-eyes{animation-delay:-1.3s}
+  #doneGuideAvatar .m-eyes{animation-delay:-3.9s}
+  #todayAvatar .m-head{animation-delay:-3.4s}
+  #practiceGuideAvatar .m-head{animation-delay:-5.1s}
+  #doneGuideAvatar .m-head{animation-delay:-1.8s}
+  /* Waving arm: a short wave, then rest, on a slow cycle */
+  .guide-avatar svg .m-arm-wave{transform-origin:0 100%;
+    animation:miikaWave 6s ease-in-out infinite}
+  @keyframes miikaWave{0%,32%,100%{transform:rotate(0)}
+    6%{transform:rotate(-8deg)}12%{transform:rotate(3deg)}
+    18%{transform:rotate(-8deg)}24%{transform:rotate(3deg)}
+    62%{transform:rotate(-1.6deg)}}
+  .guide-avatar svg .m-wave-lines{animation:miikaWaveLines 6s ease-in-out infinite}
+  @keyframes miikaWaveLines{0%,32%,100%{opacity:.35}
+    6%,18%{opacity:1}12%,24%{opacity:.55}62%{opacity:.45}}
+  #todayAvatar .m-arm-wave,#todayAvatar .m-wave-lines{animation-delay:-3s}
+  /* Cheer: raised arms flap briefly, sparkles twinkle */
+  .guide-avatar svg .m-arm-cheer-l{transform-origin:100% 100%;
+    animation:miikaCheerArmL 2.9s ease-in-out infinite}
+  .guide-avatar svg .m-arm-cheer-r{transform-origin:0 100%;
+    animation:miikaCheerArmR 2.9s ease-in-out infinite}
+  @keyframes miikaCheerArmL{0%,40%,100%{transform:rotate(0)}
+    10%{transform:rotate(6deg)}20%{transform:rotate(-2deg)}30%{transform:rotate(6deg)}}
+  @keyframes miikaCheerArmR{0%,40%,100%{transform:rotate(0)}
+    10%{transform:rotate(-6deg)}20%{transform:rotate(2deg)}30%{transform:rotate(-6deg)}}
+  .guide-avatar svg .m-sparkle{transform-origin:50% 50%;
+    animation:miikaTwinkle 1.6s ease-in-out infinite}
+  .guide-avatar svg .m-sparkle.s2{animation-delay:-.5s}
+  .guide-avatar svg .m-sparkle.s3{animation-delay:-.9s}
+  .guide-avatar svg .m-sparkle.s4{animation-delay:-1.25s}
+  @keyframes miikaTwinkle{0%,100%{transform:scale(.75) rotate(0);opacity:.55}
+    50%{transform:scale(1.15) rotate(12deg);opacity:1}}
+  /* Gentle: thumbs-up arm gives a small encouraging bounce */
+  .guide-avatar svg .m-arm-gentle{transform-origin:0 100%;
+    animation:miikaThumb 3.4s ease-in-out infinite}
+  @keyframes miikaThumb{0%,52%,100%{transform:rotate(0)}
+    12%{transform:rotate(-4.5deg)}24%{transform:rotate(1.5deg)}36%{transform:rotate(-3.5deg)}}
+  /* One-shot mood reactions, restarted each time Miika is redrawn */
+  .guide-avatar.react.mood-happy{animation:miikaHello .75s ease}
+  @keyframes miikaHello{0%{transform:translateY(4px) scale(.97)}
+    45%{transform:translateY(-4px) scale(1.02) rotate(-1deg)}
+    100%{transform:translateY(0) scale(1) rotate(0)}}
+  .guide-avatar.react.mood-cheer{animation:miikaCelebrate .95s ease}
+  @keyframes miikaCelebrate{0%{transform:translateY(0) scale(1,1)}
+    18%{transform:translateY(2px) scale(1.03,.96)}
+    42%{transform:translateY(-11px) scale(.98,1.03) rotate(-1.5deg)}
+    62%{transform:translateY(0) scale(1.02,.97)}
+    80%{transform:translateY(-5px) scale(1,1.01) rotate(1deg)}
+    100%{transform:translateY(0) scale(1,1) rotate(0)}}
+  .guide-avatar.react.mood-gentle{animation:miikaNod .85s ease}
+  @keyframes miikaNod{0%,100%{transform:translateY(0) rotate(0)}
+    25%{transform:translateY(3px) rotate(1.6deg)}
+    50%{transform:translateY(0) rotate(-.8deg)}
+    75%{transform:translateY(2.5px) rotate(1.2deg)}}
   /* Miika peeking over the top-right corner of the Päivän sana card */
   .fi-top .today-avatar{position:absolute;top:-30px;right:16px;width:88px;margin:0;z-index:3;
     pointer-events:none;filter:drop-shadow(0 6px 10px rgba(7,61,28,.28))}
@@ -431,8 +516,6 @@
   }
   .guide-name{font-family:"Sora",sans-serif;font-weight:700;font-size:.86rem;color:var(--green-ink);margin-top:2px}
   .guide-name span{display:block;font-family:"Public Sans",sans-serif;font-weight:500;color:var(--muted);font-size:.8rem}
-  @keyframes guideBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-  .guide-avatar.bob{animation:guideBob 3.2s ease-in-out infinite}
   .guide-bubble{grid-area:bubble;position:relative;background:var(--mint);border:1.5px solid var(--mint-2);
     border-radius:18px;padding:16px 20px;align-self:center}
   .guide-bubble::before{content:"";position:absolute;left:-9px;top:34px;width:16px;height:16px;
@@ -458,8 +541,6 @@
   .guide-done .guide-bubble{max-width:560px;text-align:left}
   .guide-done .guide-bubble::before{left:50%;top:-9px;transform:translateX(-50%) rotate(135deg)}
   .guide-done .guide-say{margin:0;font-weight:600;color:var(--green-deep)}
-  @keyframes guidePop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
-  .guide-avatar.pop{animation:guidePop .35s ease}
   @media (max-width:560px){
     .guide-card{grid-template-areas:"avatar bubble" "action action";padding:18px 16px;gap:14px 12px}
     .guide-avatar{width:68px}
@@ -472,7 +553,7 @@
     .guide-continue{font-size:1.08rem;min-height:58px}
   }
   @media (prefers-reduced-motion:reduce){
-    .guide-avatar.bob,.guide-avatar.pop{animation:none}
+    .guide-avatar,.guide-avatar svg,.guide-avatar svg *{animation:none !important}
     .guide-continue{transition:none}
   }
 
@@ -603,7 +684,7 @@
 
       <div class="guide-card" id="guideCard">
         <div class="guide-avatar-wrap">
-          <div class="guide-avatar bob" id="guideAvatar" aria-hidden="true"></div>
+          <div class="guide-avatar" id="guideAvatar" aria-hidden="true"></div>
           <div class="guide-name">Miika<span>your helpdesk guide</span></div>
         </div>
         <div class="guide-bubble" aria-live="polite">
@@ -620,7 +701,7 @@
       </div>
 
       <div class="fi-top">
-        <div class="guide-avatar bob today-avatar" id="todayAvatar" aria-hidden="true"></div>
+        <div class="guide-avatar today-avatar" id="todayAvatar" aria-hidden="true"></div>
         <article class="today-card" aria-labelledby="todayWord">
           <div class="today-top">
             <div>
@@ -1827,38 +1908,46 @@
      as inline SVG — no images to load,
      so he works offline in the PWA. Moods: happy (greeting / wave),
      cheer (correct answer / great score, arms up), gentle (wrong
-     answer / restart, thumbs up — encouraging, never sad). */
+     answer / restart, thumbs up — encouraging, never sad).
+     Head, eyes, arms, mic and sparkles are grouped with m-* classes
+     so CSS can give him Duo-style micro-movements (idle bob,
+     blinking, head tilt, wave / celebrate / nod reactions);
+     see the Miika micro-movements CSS. */
   function guideSVG(mood) {
     var skin = "#7a4526", skinHi = "#96603c", skinShade = "#63371d",
         hair = "#17120e", deep = "#073d1c", green = "#0b7a33", gold = "#e3b341";
     var arms = "";
     if (mood === "cheer") {
       arms =
+        '<g class="m-arm-cheer-l">' +
         '<path d="M36 104 L22 88" stroke="' + green + '" stroke-width="11" stroke-linecap="round"/>' +
         '<path d="M22 88 L17 70" stroke="' + skin + '" stroke-width="9" stroke-linecap="round"/>' +
-        '<circle cx="16" cy="64" r="7" fill="' + skin + '"/>' +
+        '<circle cx="16" cy="64" r="7" fill="' + skin + '"/></g>' +
+        '<g class="m-arm-cheer-r">' +
         '<path d="M84 104 L98 88" stroke="' + green + '" stroke-width="11" stroke-linecap="round"/>' +
         '<path d="M98 88 L103 70" stroke="' + skin + '" stroke-width="9" stroke-linecap="round"/>' +
-        '<circle cx="104" cy="64" r="7" fill="' + skin + '"/>' +
-        '<path d="M12 34 l2.2 5.4 5.4 2.2 -5.4 2.2 -2.2 5.4 -2.2 -5.4 -5.4 -2.2 5.4 -2.2 Z" fill="' + gold + '"/>' +
-        '<path d="M108 26 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8 Z" fill="' + gold + '"/>' +
-        '<circle cx="20" cy="52" r="2.6" fill="#12b84a"/><circle cx="102" cy="44" r="2.6" fill="#e07b1f"/>';
+        '<circle cx="104" cy="64" r="7" fill="' + skin + '"/></g>' +
+        '<path class="m-sparkle" d="M12 34 l2.2 5.4 5.4 2.2 -5.4 2.2 -2.2 5.4 -2.2 -5.4 -5.4 -2.2 5.4 -2.2 Z" fill="' + gold + '"/>' +
+        '<path class="m-sparkle s2" d="M108 26 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8 Z" fill="' + gold + '"/>' +
+        '<circle class="m-sparkle s3" cx="20" cy="52" r="2.6" fill="#12b84a"/><circle class="m-sparkle s4" cx="102" cy="44" r="2.6" fill="#e07b1f"/>';
     } else if (mood === "gentle") {
       arms =
         '<path d="M36 104 L28 115" stroke="' + green + '" stroke-width="11" stroke-linecap="round"/>' +
         '<circle cx="27" cy="117" r="6" fill="' + skin + '"/>' +
+        '<g class="m-arm-gentle">' +
         '<path d="M84 104 L95 97" stroke="' + green + '" stroke-width="11" stroke-linecap="round"/>' +
         '<path d="M95 97 L97 84" stroke="' + skin + '" stroke-width="9" stroke-linecap="round"/>' +
         '<circle cx="97" cy="79" r="7" fill="' + skin + '"/>' +
-        '<path d="M97 74 L97 65" stroke="' + skin + '" stroke-width="5.5" stroke-linecap="round"/>';
+        '<path d="M97 74 L97 65" stroke="' + skin + '" stroke-width="5.5" stroke-linecap="round"/></g>';
     } else { /* happy — waving hello */
       arms =
         '<path d="M36 104 L28 115" stroke="' + green + '" stroke-width="11" stroke-linecap="round"/>' +
         '<circle cx="27" cy="117" r="6" fill="' + skin + '"/>' +
+        '<g class="m-arm-wave">' +
         '<path d="M84 104 L96 89" stroke="' + green + '" stroke-width="11" stroke-linecap="round"/>' +
         '<path d="M96 89 L101 71" stroke="' + skin + '" stroke-width="9" stroke-linecap="round"/>' +
-        '<circle cx="102" cy="65" r="7" fill="' + skin + '"/>' +
-        '<path d="M110 52 q4 6 1 12 M114 44 q6 9 2 18" stroke="#12b84a" stroke-width="3" fill="none" stroke-linecap="round"/>';
+        '<circle cx="102" cy="65" r="7" fill="' + skin + '"/></g>' +
+        '<path class="m-wave-lines" d="M110 52 q4 6 1 12 M114 44 q6 9 2 18" stroke="#12b84a" stroke-width="3" fill="none" stroke-linecap="round"/>';
     }
     var eyes, mouth;
     if (mood === "cheer") {
@@ -1866,12 +1955,12 @@
       mouth = '<path d="M46 68 Q60 84 74 68 Q60 74 46 68 Z" fill="#4a2417"/>' +
               '<path d="M49.5 69.5 Q60 75 70.5 69.5 Q60 72.5 49.5 69.5 Z" fill="#fff"/>';
     } else if (mood === "gentle") {
-      eyes = '<circle cx="48" cy="56" r="3.4" fill="' + hair + '"/><circle cx="72" cy="56" r="3.4" fill="' + hair + '"/>' +
-             '<circle cx="49.2" cy="54.8" r="1.1" fill="#fff"/><circle cx="73.2" cy="54.8" r="1.1" fill="#fff"/>';
+      eyes = '<g class="m-eyes"><circle cx="48" cy="56" r="3.4" fill="' + hair + '"/><circle cx="72" cy="56" r="3.4" fill="' + hair + '"/>' +
+             '<circle cx="49.2" cy="54.8" r="1.1" fill="#fff"/><circle cx="73.2" cy="54.8" r="1.1" fill="#fff"/></g>';
       mouth = '<path d="M50 71 Q60 78.5 70 71" stroke="#3d2013" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
     } else {
-      eyes = '<circle cx="48" cy="56" r="3.6" fill="' + hair + '"/><circle cx="72" cy="56" r="3.6" fill="' + hair + '"/>' +
-             '<circle cx="49.3" cy="54.7" r="1.2" fill="#fff"/><circle cx="73.3" cy="54.7" r="1.2" fill="#fff"/>';
+      eyes = '<g class="m-eyes"><circle cx="48" cy="56" r="3.6" fill="' + hair + '"/><circle cx="72" cy="56" r="3.6" fill="' + hair + '"/>' +
+             '<circle cx="49.3" cy="54.7" r="1.2" fill="#fff"/><circle cx="73.3" cy="54.7" r="1.2" fill="#fff"/></g>';
       mouth = '<path d="M47 68.5 Q60 81 73 68.5 Q60 74 47 68.5 Z" fill="#4a2417"/>' +
               '<path d="M50 70 Q60 75 70 70 Q60 72.8 50 70 Z" fill="#fff"/>';
     }
@@ -1891,8 +1980,9 @@
       '<rect x="68.5" y="113.8" width="3.4" height="3.4" fill="#12B51A"/>' +
       '<rect x="73.2" y="113.8" width="2.8" height="2.8" fill="#12B51A"/>' +
       '<rect x="73.2" y="118.2" width="2.8" height="2.8" fill="#12B51A"/>' +
-      /* neck + ears + head */
+      /* neck, then head group (tilts as one piece) */
       '<rect x="52" y="79" width="16" height="15" rx="6" fill="' + skinShade + '"/>' +
+      '<g class="m-head">' +
       '<circle cx="33" cy="58" r="6" fill="' + skin + '"/><circle cx="87" cy="58" r="6" fill="' + skin + '"/>' +
       '<ellipse cx="60" cy="56" rx="27" ry="30" fill="' + skin + '"/>' +
       '<ellipse cx="43" cy="64" rx="6" ry="4" fill="' + skinHi + '" opacity=".45"/>' +
@@ -1911,18 +2001,19 @@
       '<rect x="24.5" y="49" width="13" height="23" rx="6.5" fill="' + deep + '"/>' +
       '<rect x="82.5" y="49" width="13" height="23" rx="6.5" fill="' + deep + '"/>' +
       '<circle cx="31" cy="60.5" r="3" fill="#12b84a"/><circle cx="89" cy="60.5" r="3" fill="#12b84a"/>' +
+      '<g class="m-mic">' +
       '<path d="M89 71 C89 82 79 86.5 69 84.5" stroke="' + deep + '" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
-      '<ellipse cx="65.5" cy="84" rx="6" ry="4.2" fill="' + gold + '" stroke="' + deep + '" stroke-width="1.6"/>' +
-      '</svg>';
+      '<ellipse cx="65.5" cy="84" rx="6" ry="4.2" fill="' + gold + '" stroke="' + deep + '" stroke-width="1.6"/></g>' +
+      '</g></svg>';
   }
   function setGuideAvatar(el, mood, pop) {
     if (!el) return;
     el.innerHTML = guideSVG(mood);
-    if (pop) {
-      el.classList.remove("pop");
-      void el.offsetWidth;
-      el.classList.add("pop");
-    }
+    /* Restart the mood reaction (hello / celebrate / nod) on every
+       redraw; idle micro-movements run continuously in CSS. */
+    el.classList.remove("mood-happy", "mood-cheer", "mood-gentle", "react");
+    void el.offsetWidth;
+    el.classList.add("mood-" + mood, "react");
   }
   var pendingGuide = null; /* reaction shown on the next card (read/listen modes) */
   function practiceGuideSay(mood, text) {
