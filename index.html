@@ -188,16 +188,16 @@
   }
 
   /* Finnish for IT */
-  .fi-top{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:22px}
+  .fi-top{display:grid;grid-template-columns:1fr;gap:16px;margin:14px 0 22px;position:relative}
   .today-card{background:var(--green-deep);color:#eaf6ec;border-radius:22px;padding:28px;position:relative;overflow:hidden}
   .today-card::after{content:"";position:absolute;right:-46px;bottom:-70px;width:190px;height:190px;border-radius:50%;
     border:34px solid rgba(18,184,74,.16)}
   .today-label{font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9fd8ae}
-  .today-date{color:#c4e3cb;font-size:.95rem;margin-top:2px}
   .today-word{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(2rem,6vw,3.1rem);line-height:1.12;
     margin:18px 0 6px;overflow-wrap:anywhere;position:relative;z-index:1}
   .today-cat{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);
-    border-radius:999px;padding:4px 13px;font-size:.86rem;font-weight:600;position:relative;z-index:1}
+    border-radius:999px;padding:4px 13px;font-size:.86rem;font-weight:600;position:relative;z-index:1;
+    max-width:calc(100% - 96px)}
   .today-meaning{font-size:1.22rem;font-weight:600;margin:18px 0 0;min-height:1.6em;position:relative;z-index:1}
   .today-meaning .hint{color:#a9cbb2;font-weight:400;font-size:1rem}
   .today-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;position:relative;z-index:1}
@@ -249,23 +249,10 @@
   .fc-done p{color:var(--muted);margin:10px auto 0;max-width:34em}
   .fc-done .fc-actions{max-width:560px;margin-left:auto;margin-right:auto}
   .tts-note{color:var(--muted);font-size:.9rem;text-align:center;margin:16px 0 0}
-  .deck-browse{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:8px 28px}
-  .deck-browse summary{cursor:pointer;font-family:"Sora",sans-serif;font-weight:700;font-size:1.05rem;
-    padding:16px 0;min-height:48px}
-  .deck-group h4{font-family:"Sora",sans-serif;color:var(--green-ink);margin:20px 0 8px;font-size:1rem}
-  .deck-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:0}
-  @media (min-width:760px){ .deck-list{grid-template-columns:1fr 1fr;gap:0 36px} }
-  .deck-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
-  .deck-list .fi{font-weight:700}
-  .deck-list .en{color:var(--muted);font-size:.94rem}
-  .deck-list .mini-listen{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);
-    background:var(--mint);display:grid;place-items:center;color:var(--green-ink)}
-  .deck-list .mini-listen:hover{background:var(--mint-2)}
   .fi-source{color:var(--muted);font-size:.93rem;margin:20px 0 0;max-width:52em}
   @media (max-width:560px){
     .today-card,.practice{padding:22px 18px}
     .stats-card{padding:14px 18px}
-    .deck-browse{padding:4px 18px}
     .flashcard{padding:28px 16px 24px}
     .fc-actions .btn{min-width:140px}
   }
@@ -335,7 +322,7 @@
   }
 
   /* Daily word + practice polish */
-  .today-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:relative;z-index:1}
+  .today-top{display:flex;flex-direction:column;gap:10px;align-items:flex-start;position:relative;z-index:1}
   .today-word-row{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
   .today-listen{flex:none;width:64px;height:64px;border-radius:50%;border:2px solid #fff;background:#fff;color:var(--green-deep);
     display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.22)}
@@ -348,8 +335,6 @@
   .today-example .ex-listen{margin-top:10px;background:transparent;border:1.5px solid rgba(255,255,255,.55);color:#fff;
     border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;display:inline-flex;gap:7px;align-items:center}
   .today-example .ex-listen:hover{background:rgba(255,255,255,.12)}
-  .tomorrow{margin:18px 0 0;color:#c4e3cb;font-size:.95rem;position:relative;z-index:1}
-  .tomorrow strong{color:#fff}
   .stats-line .flame{color:#e07b1f;display:inline-flex;vertical-align:-3px}
   .weak-btn{margin-top:12px;background:var(--mint);border:1.5px solid var(--line);color:var(--green-ink);
     border-radius:999px;padding:9px 18px;min-height:44px;font-weight:700}
@@ -437,6 +422,13 @@
   .guide-avatar-wrap{grid-area:avatar;text-align:center}
   .guide-avatar{width:116px;aspect-ratio:120/134;margin:0 auto}
   .guide-avatar svg{width:100%;height:100%;display:block}
+  /* Dennis peeking over the top-right corner of the Päivän sana card */
+  .fi-top .today-avatar{position:absolute;top:-30px;right:16px;width:88px;margin:0;z-index:3;
+    pointer-events:none;filter:drop-shadow(0 6px 10px rgba(7,61,28,.28))}
+  @media (max-width:560px){
+    .fi-top .today-avatar{width:80px;top:-26px;right:10px}
+    .today-cat{max-width:calc(100% - 84px)}
+  }
   .guide-name{font-family:"Sora",sans-serif;font-weight:700;font-size:.86rem;color:var(--green-ink);margin-top:2px}
   .guide-name span{display:block;font-family:"Public Sans",sans-serif;font-weight:500;color:var(--muted);font-size:.8rem}
   @keyframes guideBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -628,11 +620,11 @@
       </div>
 
       <div class="fi-top">
+        <div class="guide-avatar bob today-avatar" id="todayAvatar" aria-hidden="true"></div>
         <article class="today-card" aria-labelledby="todayWord">
           <div class="today-top">
             <div>
               <div class="today-label">Today's word · <span lang="fi">Päivän sana</span></div>
-              <div class="today-date" id="todayDate"></div>
             </div>
             <span class="today-cat" id="todayCat"></span>
           </div>
@@ -656,7 +648,6 @@
             <button type="button" class="btn light small" id="todayReveal">Reveal meaning</button>
             <a class="btn on-dark small" href="#practice" id="todayPractice">Practise today's word</a>
           </div>
-          <p class="tomorrow" id="tomorrowTeaser"></p>
         </article>
 
         <div class="stats-card" aria-label="Your practice so far">
@@ -766,11 +757,6 @@
 
         <p class="tts-note" id="ttsNote">Pronunciation uses your device's Finnish voice when it has one. Words you know return after growing gaps — 1, 3, 7, 14, then 30 days; words you are still learning come back tomorrow.</p>
       </div>
-
-      <details class="deck-browse" id="deckBrowse">
-        <summary>Browse all 300 words &amp; phrases (reference — not part of the exercise)</summary>
-        <div id="deckList"></div>
-      </details>
 
       <p class="fi-source">Terms follow the official Finnish IT terminology recommended by Sanastokeskus — check any word in the <a href="https://sanastokeskus.fi/tsk/fi/tepa_termipankki-55.html" target="_blank" rel="noopener">TEPA-termipankki</a> term bank. Phrases are the everyday helpdesk Finnish I hear at work; spoken Finnish at your workplace may sound a little different, and that is fine. Spotted a wrong or unnatural word? <a href="https://github.com/maluwatechnologies/it-start-finland/issues/new" target="_blank" rel="noopener">Report a wrong word ↗</a> — every correction makes the deck better for the next learner.</p>
       <noscript><p>Enable JavaScript for the daily word and flashcards. A few to start: <span lang="fi">tietokone</span> (computer), <span lang="fi">salasana</span> (password), <span lang="fi">käynnistä tietokone uudelleen</span> (restart the computer).</p></noscript>
@@ -1763,15 +1749,8 @@
     return DAILY_ORDER[idx];
   }
   var todayCard = cardForDay(today);
-  document.getElementById("todayDate").textContent =
-    new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
-    " · same word for every learner today";
   document.getElementById("todayWord").textContent = todayCard.fi;
   document.getElementById("todayCat").textContent = todayCard.catLabel;
-  var tomorrowCard = cardForDay(today + 1);
-  document.getElementById("tomorrowTeaser").innerHTML =
-    "Tomorrow: a new word from <strong></strong> — come back and keep the streak alive.";
-  document.querySelector("#tomorrowTeaser strong").textContent = tomorrowCard.catLabel;
   document.getElementById("todayExFi").textContent = todayCard.exFi;
   document.getElementById("todayExEn").textContent = todayCard.exEn;
   var todayMeaning = document.getElementById("todayMeaning");
@@ -3043,36 +3022,8 @@
     doShare(document.getElementById("doneShareMsg"));
   });
 
-  /* ---------- Browse the deck ---------- */
-  var deckList = document.getElementById("deckList");
-  CATS.forEach(function (cat) {
-    var group = document.createElement("div");
-    group.className = "deck-group";
-    var h = document.createElement("h4");
-    h.textContent = cat.label + " · " + cat.fi + " (" + cat.items.length + ")";
-    group.appendChild(h);
-    var ul = document.createElement("ul");
-    ul.className = "deck-list";
-    cat.items.forEach(function (pair) {
-      var li = document.createElement("li");
-      var fi = document.createElement("span");
-      fi.className = "fi"; fi.lang = "fi"; fi.textContent = pair[0];
-      var en = document.createElement("span");
-      en.className = "en"; en.textContent = "— " + pair[1];
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "mini-listen";
-      btn.setAttribute("aria-label", "Listen to " + pair[0]);
-      btn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-      btn.addEventListener("click", function () { speak(pair[0]); });
-      li.appendChild(fi); li.appendChild(en); li.appendChild(btn);
-      ul.appendChild(li);
-    });
-    group.appendChild(ul);
-    deckList.appendChild(group);
-  });
-
   renderStats();
+  setGuideAvatar(document.getElementById("todayAvatar"), "happy", false);
   setGuideAvatar(document.getElementById("practiceGuideAvatar"), "happy", false);
   setGuideAvatar(document.getElementById("doneGuideAvatar"), "happy", false);
   if (window.location.hash === "#finnish" || window.location.hash === "#practice") {
