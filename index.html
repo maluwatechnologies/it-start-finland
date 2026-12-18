@@ -422,7 +422,7 @@
   .guide-avatar-wrap{grid-area:avatar;text-align:center}
   .guide-avatar{width:116px;aspect-ratio:120/134;margin:0 auto}
   .guide-avatar svg{width:100%;height:100%;display:block}
-  /* Dennis peeking over the top-right corner of the Päivän sana card */
+  /* Miika peeking over the top-right corner of the Päivän sana card */
   .fi-top .today-avatar{position:absolute;top:-30px;right:16px;width:88px;margin:0;z-index:3;
     pointer-events:none;filter:drop-shadow(0 6px 10px rgba(7,61,28,.28))}
   @media (max-width:560px){
@@ -604,7 +604,7 @@
       <div class="guide-card" id="guideCard">
         <div class="guide-avatar-wrap">
           <div class="guide-avatar bob" id="guideAvatar" aria-hidden="true"></div>
-          <div class="guide-name">Dennis<span>your helpdesk guide</span></div>
+          <div class="guide-name">Miika<span>your helpdesk guide</span></div>
         </div>
         <div class="guide-bubble" aria-live="polite">
           <p class="guide-greeting" id="guideGreeting">Hei! Ready for today's 10 words?</p>
@@ -1821,8 +1821,8 @@
     save();
   }
 
-  /* ---------- Dennis, your guide ----------
-     A friendly cartoon Dennis (short hair, warm smile, helpdesk
+  /* ---------- Miika, your guide ----------
+     A friendly cartoon character (inspired by Dennis) (short hair, warm smile, helpdesk
      headset, green t-shirt with the Maluwa Technologies logo) drawn
      as inline SVG — no images to load,
      so he works offline in the PWA. Moods: happy (greeting / wave),
@@ -1948,11 +1948,11 @@
     if (isNew) {
       label = "Start today's 10 words";
       greeting = guideFirstVisit
-        ? "Hei! I'm Dennis — ready for today's 10 words?"
-        : "Hei taas! Dennis here — ready for today's 10 words?";
+        ? "Hei! I'm Miika — ready for today's 10 words?"
+        : "Hei taas! Miika here — ready for today's 10 words?";
       detail = "Type what each Finnish word means in English, then I reveal the answer. " +
         "10 words, then your score. Missed words return tomorrow; known words after " +
-        "1, 3, 7, then 14 days. No peeking — that's how it sticks! — Dennis";
+        "1, 3, 7, then 14 days. No peeking — that's how it sticks! — Miika";
     } else if (s.lastDay === today) {
       mood = "cheer";
       label = "Continue — 10 more words";
@@ -1974,7 +1974,7 @@
       label = "Continue — today's 10 words";
       greeting = "Hei, tervetuloa takaisin!";
       detail = "Streaks restart, but your words don't disappear. " + dueLine +
-        " Let's start a new streak today. — Dennis";
+        " Let's start a new streak today. — Miika";
     }
     document.getElementById("guideGreeting").textContent = greeting;
     document.getElementById("guideDetail").textContent = detail;
@@ -2136,7 +2136,7 @@
     fc.boxNote.textContent = cs.seen
       ? "Review word — know it and the gap grows to " + INTERVALS[Math.min(5, cs.box + 1)] + " days."
       : "New word — know it and it comes back tomorrow, then after 3, 7, 14 days.";
-    /* Dennis guides each card: a pending reaction (read/listen modes)
+    /* Miika guides each card: a pending reaction (read/listen modes)
        wins, otherwise a prompt that fits the mode and the word. */
     if (pendingGuide) {
       practiceGuideSay(pendingGuide.mood, pendingGuide.text);
@@ -2833,13 +2833,13 @@
       (c.due ? c.due + " more cards are due today if you want them." : "Everything due is done — tomorrow brings a new word.");
     document.getElementById("doneShare").hidden = false;
     document.getElementById("doneMore").textContent = "New 10-word exercise";
-    /* Dennis reacts to the score band (existing score messages above
+    /* Miika reacts to the score band (existing score messages above
        stay exactly as they were). */
     var ratio = ids.length ? knew / ids.length : 0;
     if (ratio > 0.7) {
       doneGuideSay("cheer", "Loistavaa! " + knew + "/" + ids.length +
         " — those words move to longer review gaps now. Your streak: " +
-        plural(state.streak.count, "day") + ". Same time tomorrow? — Dennis");
+        plural(state.streak.count, "day") + ". Same time tomorrow? — Miika");
     } else if (ratio > 0.3) {
       doneGuideSay("happy", "Hyvää työtä! " + knew + "/" + ids.length +
         ". The ones you missed come back tomorrow — that's the system working. " +
@@ -2847,7 +2847,7 @@
     } else {
       doneGuideSay("gentle", knew + "/" + ids.length +
         " today — and that's fine. Every missed word returns tomorrow, a little more familiar. " +
-        "Come back and watch it climb. — Dennis");
+        "Come back and watch it climb. — Miika");
     }
     document.getElementById("doneTitle").setAttribute("tabindex", "-1");
     document.getElementById("doneTitle").focus();
@@ -2856,7 +2856,7 @@
     fc.card.hidden = true;
     fc.done.hidden = false;
     document.getElementById("practiceGuide").hidden = true;
-    doneGuideSay("cheer", "Every word is resting until its review day — that's spaced repetition working. Come back tomorrow! — Dennis");
+    doneGuideSay("cheer", "Every word is resting until its review day — that's spaced repetition working. Come back tomorrow! — Miika");
     document.getElementById("modeRow").hidden = true;
     document.getElementById("catChips").hidden = true;
     document.getElementById("scoreHero").hidden = true;
