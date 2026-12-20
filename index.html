@@ -443,7 +443,6 @@
     30%{transform:translateY(2.5px) rotate(1.1deg)}
     55%{transform:translateY(0) rotate(-.6deg)}
     80%{transform:translateY(2px) rotate(.9deg)}}
-  #todayAvatar img{animation-delay:-2.8s}
   #practiceGuideAvatar img{animation-delay:-1.6s}
   #doneGuideAvatar img{animation-delay:-4.4s}
   /* One-shot mood reactions, restarted each time Sana is redrawn */
@@ -463,13 +462,6 @@
     25%{transform:translateY(3px) rotate(1.6deg)}
     50%{transform:translateY(0) rotate(-.8deg)}
     75%{transform:translateY(2.5px) rotate(1.2deg)}}
-  /* Sana peeking over the top-right corner of the Päivän sana card */
-  .fi-top .today-avatar{position:absolute;top:-30px;right:16px;width:88px;margin:0;z-index:3;
-    pointer-events:none;filter:drop-shadow(0 6px 10px rgba(7,61,28,.28))}
-  @media (max-width:560px){
-    .fi-top .today-avatar{width:80px;top:-26px;right:10px}
-    .today-cat{max-width:calc(100% - 84px)}
-  }
   .guide-name{font-family:"Sora",sans-serif;font-weight:700;font-size:.86rem;color:var(--green-ink);margin-top:2px}
   .guide-name span{display:block;font-family:"Public Sans",sans-serif;font-weight:500;color:var(--muted);font-size:.8rem}
   .guide-bubble{grid-area:bubble;position:relative;background:var(--mint);border:1.5px solid var(--mint-2);
@@ -657,7 +649,6 @@
       </div>
 
       <div class="fi-top">
-        <div class="guide-avatar today-avatar" id="todayAvatar" aria-hidden="true"></div>
         <article class="today-card" aria-labelledby="todayWord">
           <div class="today-top">
             <div>
@@ -2979,7 +2970,6 @@
   });
 
   renderStats();
-  setGuideAvatar(document.getElementById("todayAvatar"), "happy", false);
   setGuideAvatar(document.getElementById("practiceGuideAvatar"), "happy", false);
   setGuideAvatar(document.getElementById("doneGuideAvatar"), "happy", false);
   if (window.location.hash === "#finnish" || window.location.hash === "#practice") {
