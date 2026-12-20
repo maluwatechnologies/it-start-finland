@@ -125,7 +125,8 @@
   /* Sections */
   section.block{padding:56px 0;scroll-margin-top:80px}
   #practice{scroll-margin-top:80px}
-  @media (max-width:620px){ section.block,#practice{scroll-margin-top:132px} }
+  #flashcard{scroll-margin-top:84px}
+  @media (max-width:620px){ section.block,#practice{scroll-margin-top:132px} #flashcard{scroll-margin-top:124px} }
   section.block.tinted{background:var(--mint)}
   .sec-head{max-width:44em;margin-bottom:30px}
   .sec-head h2{font-size:clamp(1.7rem,4.4vw,2.3rem);font-weight:800;letter-spacing:-.01em}
@@ -228,7 +229,7 @@
   .session-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--green-bright));border-radius:999px;transition:width .35s ease}
   .session-count{color:var(--muted);font-size:.92rem;font-weight:600}
   .flashcard{max-width:680px;margin:14px auto 0;text-align:center;border:2px solid var(--mint-2);
-    border-radius:20px;padding:34px 26px 28px;background:linear-gradient(180deg,#fbfefb,#fff 60%)}
+    border-radius:20px;padding:22px 26px 28px;background:linear-gradient(180deg,#fbfefb,#fff 60%)}
   .fc-cat{display:inline-block;background:var(--mint-2);color:var(--green-ink);border-radius:999px;
     padding:4px 14px;font-size:.86rem;font-weight:700}
   .fc-word{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(1.9rem,7vw,3rem);line-height:1.15;
@@ -253,7 +254,7 @@
   @media (max-width:560px){
     .today-card,.practice{padding:22px 18px}
     .stats-card{padding:14px 18px}
-    .flashcard{padding:28px 16px 24px}
+    .flashcard{padding:18px 16px 24px}
     .fc-actions .btn{min-width:140px}
   }
 
@@ -479,11 +480,43 @@
   .guide-continue:hover{background:var(--green-ink)}
   .guide-continue:active{transform:translateY(3px);border-bottom-width:2px}
   .guide-mix{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.93rem;font-weight:600}
-  .guide-row{display:flex;gap:14px;align-items:center;margin:16px 0 4px}
-  .guide-row .guide-avatar{width:58px;flex:none;margin:0}
-  .guide-row .guide-bubble{flex:1;padding:11px 16px}
-  .guide-row .guide-bubble::before{top:20px}
+  /* Sana pops up inside every question card, above the word, so she
+     is beside the learner while answering — not only afterwards.
+     She pops in afresh on each question; a correct answer earns a
+     happy ☺️ face badge, a green bubble and her celebrate bounce,
+     a wrong or skipped answer a kind 🥹 badge, a warm bubble and
+     her gentle encouraging nod. Same portrait throughout. */
+  .guide-row{display:flex;gap:14px;align-items:center;margin:0 0 20px;text-align:left}
+  .guide-row.pop-in{animation:sanaPopIn .45s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes sanaPopIn{0%{opacity:0;transform:translateY(16px) scale(.92)}
+    60%{opacity:1;transform:translateY(-3px) scale(1.015)}
+    100%{opacity:1;transform:none}}
+  .guide-avatar-wrap-q{position:relative;flex:none}
+  .guide-row .guide-avatar{width:76px;flex:none;margin:0}
+  .guide-row .guide-avatar img{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--mint-2)}
+  .guide-row.mood-cheer .guide-avatar img{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--green-bright)}
+  .guide-row.mood-gentle .guide-avatar img{box-shadow:0 0 0 3px #fff,0 0 0 6px #e8c877}
+  .guide-face{position:absolute;right:-7px;bottom:-3px;width:36px;height:36px;border-radius:50%;
+    background:#fff;display:grid;place-items:center;font-size:21px;line-height:1;
+    box-shadow:0 4px 12px rgba(7,61,28,.22);animation:facePop .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes facePop{0%{transform:scale(0) rotate(-24deg)}70%{transform:scale(1.25) rotate(6deg)}
+    100%{transform:scale(1) rotate(0)}}
+  .guide-row .guide-bubble{flex:1;padding:12px 17px}
+  .guide-row .guide-bubble::before{top:28px}
+  .guide-row.mood-cheer .guide-bubble{background:#e6f6ea;border-color:#9fd8ae}
+  .guide-row.mood-cheer .guide-bubble::before{background:#e6f6ea;border-color:#9fd8ae}
+  .guide-row.mood-gentle .guide-bubble{background:#fdf3e0;border-color:#ecd9a8}
+  .guide-row.mood-gentle .guide-bubble::before{background:#fdf3e0;border-color:#ecd9a8}
   .guide-row .guide-say{margin:0;font-weight:600;color:var(--green-deep)}
+  .guide-row.mood-gentle .guide-say{color:#6b4a00}
+  @media (max-width:560px){
+    .guide-row{gap:11px;margin-bottom:16px}
+    .guide-row .guide-avatar{width:64px}
+    .guide-face{width:32px;height:32px;font-size:19px;right:-6px}
+    .guide-row .guide-bubble{padding:10px 14px}
+    .guide-row .guide-bubble::before{top:23px}
+    .guide-row .guide-say{font-size:.96rem;line-height:1.45}
+  }
   .guide-done{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:16px}
   .guide-done .guide-avatar{width:92px;margin:0}
   .guide-done .guide-bubble{max-width:560px;text-align:left}
@@ -501,7 +534,7 @@
     .guide-continue{font-size:1.08rem;min-height:58px}
   }
   @media (prefers-reduced-motion:reduce){
-    .guide-avatar,.guide-avatar img{animation:none !important}
+    .guide-avatar,.guide-avatar img,.guide-row.pop-in,.guide-face{animation:none !important}
     .guide-continue{transition:none}
   }
 
@@ -704,18 +737,21 @@
           <span class="mode-hint" id="modeHint">See the Finnish word, type what it means in English, submit — then the answer is revealed.</span>
         </div>
         <div class="chips" id="catChips" role="group" aria-label="Choose a situation"></div>
-        <div class="guide-row" id="practiceGuide">
-          <div class="guide-avatar" id="practiceGuideAvatar" aria-hidden="true"></div>
-          <div class="guide-bubble" aria-live="polite">
-            <p class="guide-say" id="practiceGuideSay">Type what it means — trust your first guess. No peeking!</p>
-          </div>
-        </div>
         <div class="session-bar" role="progressbar" aria-label="Practice session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sessionBar">
           <div class="session-fill" id="sessionFill"></div>
         </div>
         <div class="session-count" id="sessionCount" aria-live="polite"></div>
 
         <div class="flashcard" id="flashcard">
+          <div class="guide-row" id="practiceGuide">
+            <div class="guide-avatar-wrap-q">
+              <div class="guide-avatar" id="practiceGuideAvatar" aria-hidden="true"></div>
+              <span class="guide-face" id="practiceGuideFace" aria-hidden="true" hidden></span>
+            </div>
+            <div class="guide-bubble" aria-live="polite">
+              <p class="guide-say" id="practiceGuideSay">Type what it means — trust your first guess. No peeking!</p>
+            </div>
+          </div>
           <span class="fc-cat" id="fcCat"></span>
           <div class="fc-word" id="fcWord" lang="fi">…</div>
           <p class="fc-ask" id="fcAsk">What does this mean in English? Type your answer — the correct meaning is revealed only after you submit.</p>
@@ -1852,10 +1888,12 @@
   /* ---------- Sana, your guide ----------
      Sana's cartoon portrait (long dark hair, black top, dangling
      earrings) on a transparent background, shown as a round avatar
-     everywhere she guides: the greeting card, the Päivän sana card overlay,
-     exercise reactions and the score screen. Moods: happy
-     (greeting), cheer (correct answer / great score), gentle
-     (wrong answer / restart — encouraging, never sad). The mood
+     everywhere she guides: the greeting card, inside every exercise
+     question card, and the score screen (never on the Päivän sana
+     card). Moods: happy (greeting / asking the question), cheer
+     (correct answer / great score — happy ☺️ face badge, celebrate
+     bounce), gentle (wrong or skipped answer / restart — kind 🥹
+     face badge, encouraging nod, never sad or scolding). The mood
      class drives whole-image micro-movements in CSS (idle bob and
      tilt sway, cheer bounce, gentle nod, one-shot reactions);
      see the Sana micro-movements CSS. */
@@ -1872,8 +1910,28 @@
     el.classList.add("mood-" + mood, "react");
   }
   var pendingGuide = null; /* reaction shown on the next card (read/listen modes) */
+  /* Sana inside the question card: she pops in with every new
+     question (happy), celebrates a correct answer with a ☺️ face
+     badge and bounce (cheer), and meets a wrong or skipped answer
+     with a kind 🥹 badge and an encouraging nod (gentle). */
   function practiceGuideSay(mood, text) {
+    var row = document.getElementById("practiceGuide");
+    var face = document.getElementById("practiceGuideFace");
     setGuideAvatar(document.getElementById("practiceGuideAvatar"), mood, true);
+    row.classList.remove("mood-happy", "mood-cheer", "mood-gentle", "pop-in");
+    void row.offsetWidth;
+    row.classList.add("mood-" + mood);
+    if (mood === "happy") row.classList.add("pop-in");
+    if (mood === "cheer" || mood === "gentle") {
+      face.textContent = mood === "cheer" ? "☺️" : "🥹";
+      face.hidden = false;
+      face.style.animation = "none";
+      void face.offsetWidth;
+      face.style.animation = "";
+    } else {
+      face.hidden = true;
+      face.textContent = "";
+    }
     document.getElementById("practiceGuideSay").textContent = text;
   }
   function doneGuideSay(mood, text) {
@@ -2093,13 +2151,19 @@
     } else if (!writeMode) {
       practiceGuideSay("happy", "Say the meaning out loud, then reveal — honest guesses stick best.");
     } else if (cs.seen) {
-      practiceGuideSay("happy", "This one's back for review — do you still remember it? Type the meaning.");
+      var reviewPrompts = [
+        "This one's back for review — do you still remember it? Type the meaning.",
+        "You've met this word before. Trust yourself — what does it mean?",
+        "Review time! Say it in your head, then type the meaning."
+      ];
+      practiceGuideSay("happy", reviewPrompts[qIndex % reviewPrompts.length]);
     } else {
       var prompts = [
         "Type what it means — trust your first guess. No peeking!",
         "What does this one mean? Think helpdesk.",
         "You've got this — type your best guess.",
-        "Say it in your head first, then type the meaning."
+        "Say it in your head first, then type the meaning.",
+        "New word! Even a guess helps it stick — go on."
       ];
       practiceGuideSay("happy", prompts[qIndex % prompts.length]);
     }
@@ -2630,6 +2694,7 @@
     var raw = fc.writeInput.value;
     if (!skipped && !raw.trim()) {
       showFeedback("hint", "Write an answer first — even a guess helps it stick.", "", "");
+      practiceGuideSay("happy", "Go on, take a guess — I believe in you. Even a wrong guess helps it stick!");
       fc.writeInput.focus({ preventScroll: true });
       return;
     }
@@ -2659,13 +2724,24 @@
       : "Still learning — it comes back tomorrow.";
     if (result === "correct") {
       var gap = INTERVALS[Math.min(5, (csNow.box || 0) + 1)];
-      practiceGuideSay("cheer", gap === 1
-        ? "Oikein! That word comes back tomorrow to check it stuck."
-        : "Oikein! That word now rests for " + gap + " days before its next review.");
+      var cheers = [
+        "Oikein! ☺️ You got it!",
+        "Yes! ☺️ Exactly right — hyvin tehty!",
+        "Loistavaa! ☺️ That's the one!",
+        "Oikein! ☺️ See? You're learning fast."
+      ];
+      practiceGuideSay("cheer", cheers[qIndex % cheers.length] + (gap === 1
+        ? " That word comes back tomorrow to check it stuck."
+        : " That word now rests for " + gap + " days before its next review."));
     } else if (skipped) {
-      practiceGuideSay("gentle", "Good call asking — now read it, say it out loud, and it'll return tomorrow.");
+      practiceGuideSay("gentle", "Good call asking 🥹 — now read it, say it out loud, and it'll return tomorrow. Asking is learning too.");
     } else {
-      practiceGuideSay("gentle", "Ei hätää — no worries. Read the meaning, say it out loud, and it'll come back tomorrow.");
+      var kindWords = [
+        "Ei hätää 🥹 — no worries at all. Read the meaning, say it out loud, and it'll come back tomorrow. You've got this.",
+        "That's okay 🥹 — this is how words stick. Read it, say it out loud, and you'll meet it again tomorrow.",
+        "Not this time, and that's fine 🥹. Say the meaning out loud once — tomorrow it will feel more familiar."
+      ];
+      practiceGuideSay("gentle", kindWords[qIndex % kindWords.length]);
     }
     fc.answer.hidden = false;
     fc.reveal.hidden = true;
@@ -2715,12 +2791,19 @@
     renderGuide();
     if (!writeMode) {
       pendingGuide = know
-        ? { mood: "cheer", text: "Oikein! That word rests for " + plural(cs.interval, "day") + " before its next review." }
-        : { mood: "gentle", text: "Ei hätää — that one comes back tomorrow. Onwards!" };
+        ? { mood: "cheer", text: "Oikein! ☺️ That word rests for " + plural(cs.interval, "day") + " before its next review. Next one — you've got this!" }
+        : { mood: "gentle", text: "Ei hätää 🥹 — that one comes back tomorrow, a little more familiar. Onwards, you can do this one!" };
     }
     qIndex += 1;
     if (qIndex >= queue.length) { showDone(); return; }
     renderCard();
+    /* The Next button sits below the fold once feedback expands the
+       card, so bring the new question — and Sana popping up in it —
+       back into view instead of leaving the learner at the footer. */
+    fc.card.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start"
+    });
     if (!writeMode) fc.reveal.focus({ preventScroll: true });
   }
   fc.know.addEventListener("click", function () { mark(true); });
@@ -2885,7 +2968,9 @@
     resetChips();
     if (!writeMode) setMode("write");
     openPractice(true);
-    practiceEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    /* Land on the question itself, with Sana popped up inside it —
+       not on the category chips above it. */
+    fc.card.scrollIntoView({ behavior: "smooth", block: "start" });
     focusCardStart();
   });
   document.getElementById("weakReviewBtn").addEventListener("click", function () {
@@ -2893,7 +2978,7 @@
     if (!weak.length) return;
     resetChips();
     openPractice(true, null, weak);
-    practiceEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    fc.card.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   var modeRead = document.getElementById("modeRead");
   var modeListen = document.getElementById("modeListen");
