@@ -250,6 +250,19 @@
   .fc-done p{color:var(--muted);margin:10px auto 0;max-width:34em}
   .fc-done .fc-actions{max-width:560px;margin-left:auto;margin-right:auto}
   .tts-note{color:var(--muted);font-size:.9rem;text-align:center;margin:16px 0 0}
+  .voice-hint{display:flex;gap:10px;align-items:flex-start;background:#fff8e9;border:1.5px solid #ecd9a8;
+    border-radius:16px;padding:16px 18px;margin:0 0 22px;color:var(--ink)}
+  .voice-hint[hidden]{display:none}
+  .vh-body{flex:1;min-width:0}
+  .vh-title{font-family:"Sora",sans-serif;font-weight:700;color:#7a5410;margin:0;display:flex;gap:9px;align-items:center;line-height:1.35}
+  .vh-title svg{flex:none}
+  .vh-step{margin:7px 0 0;line-height:1.55}
+  .vh-more{margin-top:4px}
+  .vh-more summary{cursor:pointer;font-weight:700;color:var(--green-ink);min-height:44px;display:flex;align-items:center}
+  .vh-more ul{margin:2px 0 4px;padding-left:20px;line-height:1.65}
+  .vh-close{flex:none;background:none;border:none;color:#7a5410;width:44px;height:44px;border-radius:50%;
+    display:grid;place-items:center;font-size:1.35rem;line-height:1;margin:-8px -10px 0 0}
+  .vh-close:hover{background:#f7ead0}
   .fi-source{color:var(--muted);font-size:.93rem;margin:20px 0 0;max-width:52em}
   @media (max-width:560px){
     .today-card,.practice{padding:22px 18px}
@@ -721,6 +734,25 @@
           <button type="button" class="weak-btn" id="weakReviewBtn" hidden></button>
           <p class="stats-note" id="streakNote">Practise one card to start your streak. Miss a day? You have 2 streak freezes — life happens, no guilt.</p>
         </div>
+      </div>
+
+      <div class="voice-hint" id="voiceHint" role="note" hidden>
+        <div class="vh-body">
+          <p class="vh-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span id="voiceHintTitle">No Finnish voice on this device yet</span>
+          </p>
+          <p class="vh-step" id="voiceHintStep"></p>
+          <details class="vh-more" id="voiceHintMore">
+            <summary>Steps for other devices</summary>
+            <ul>
+              <li data-platform="android"><strong>Android:</strong> Settings → System → Languages → Text-to-speech → Install voice data → Finnish</li>
+              <li data-platform="ios"><strong>iPhone:</strong> Settings → Accessibility → Spoken Content → Voices → Finnish</li>
+              <li data-platform="windows"><strong>Windows:</strong> Settings → Time &amp; language → Speech → Add Finnish voice</li>
+            </ul>
+          </details>
+        </div>
+        <button type="button" class="vh-close" id="voiceHintClose" aria-label="Hide voice tip">×</button>
       </div>
 
       <div class="practice" id="practice" hidden>
@@ -1759,34 +1791,118 @@
     return state.cards[id] || { box: 0, due: 0, seen: 0 };
   }
 
-  /* ---------- Pronunciation (device Finnish voice) ---------- */
+  /* ---------- Pronunciation (best device Finnish voice) ----------
+     Explicitly select the best Finnish voice the device offers:
+     exact fi-FI first, then any fi voice, preferring natural/neural,
+     premium/enhanced and Google/Microsoft voices over compact ones.
+     Voices often load asynchronously, so listen for voiceschanged,
+     poll briefly, and re-check at speak time. If the device has no
+     Finnish voice at all, show install steps instead of quietly
+     reading Finnish with the wrong accent. */
   var ttsNote = document.getElementById("ttsNote");
+  var voiceHint = document.getElementById("voiceHint");
+  var SRS_NOTE = " Words you know return after growing gaps — 1, 3, 7, 14, then 30 days; words you are still learning come back tomorrow.";
+  var TTS_NOTE_DEFAULT = "Pronunciation uses your device's Finnish voice when it has one." + SRS_NOTE;
   var fiVoice = null;
-  function pickVoice() {
-    if (!("speechSynthesis" in window)) return;
-    var voices = window.speechSynthesis.getVoices() || [];
-    fiVoice = null;
-    for (var i = 0; i < voices.length; i++) {
-      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("fi") === 0) { fiVoice = voices[i]; break; }
-    }
-    if (voices.length && !fiVoice) {
-      ttsNote.textContent = "No Finnish voice found on this device, so pronunciation may sound off — the words still work. Words you know return after growing gaps — 1, 3, 7, 14, then 30 days; words you are still learning come back tomorrow.";
+  var voicesKnown = false;   /* getVoices() has returned a real list */
+  var hintDismissed = false; /* session only */
+
+  function voiceScore(v) {
+    var lang = (v.lang || "").toLowerCase().replace(/_/g, "-");
+    if (lang !== "fi" && lang.indexOf("fi-") !== 0) return -1;
+    var score = lang === "fi-fi" ? 100 : 60;
+    var name = (v.name || "").toLowerCase();
+    if (/natural|neural/.test(name)) score += 40;
+    if (/premium|enhanced/.test(name)) score += 30;
+    if (name.indexOf("google") > -1) score += 20;
+    if (name.indexOf("microsoft") > -1) score += 15;
+    if (/satu|onni|harri|noora|heidi/.test(name)) score += 10;
+    if (/compact|eloquence/.test(name)) score -= 25;
+    if (v.localService) score += 5;
+    return score;
+  }
+  function updateVoiceHint() {
+    if (fiVoice) {
+      voiceHint.hidden = true;
+      ttsNote.textContent = TTS_NOTE_DEFAULT;
+    } else if (voicesKnown) {
+      voiceHint.hidden = hintDismissed;
+      ttsNote.textContent = "No Finnish voice on this device yet — see the tip above to install one free, so pronunciation sounds right." + SRS_NOTE;
     }
   }
+  function pickVoice() {
+    if (!("speechSynthesis" in window)) return false;
+    var voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return false; /* list not loaded yet */
+    voicesKnown = true;
+    var best = null, bestScore = -1;
+    for (var i = 0; i < voices.length; i++) {
+      var s = voiceScore(voices[i]);
+      if (s > bestScore) { bestScore = s; best = voices[i]; }
+    }
+    fiVoice = bestScore >= 0 ? best : null;
+    updateVoiceHint();
+    return true;
+  }
+
+  /* Fill the hint with this device's install steps */
+  (function fillVoiceHint() {
+    var ua = navigator.userAgent || "";
+    var platform = /android/i.test(ua) ? "android"
+      : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? "ios"
+      : /windows/i.test(ua) ? "windows" : "";
+    var steps = {
+      android: "<strong>Android:</strong> Settings → System → Languages → Text-to-speech → Install voice data → Finnish",
+      ios: "<strong>iPhone:</strong> Settings → Accessibility → Spoken Content → Voices → Finnish",
+      windows: "<strong>Windows:</strong> Settings → Time &amp; language → Speech → Add Finnish voice"
+    };
+    var intro = "Your device doesn't have a Finnish voice yet, so the listen buttons may read Finnish with the wrong accent. Install the free Finnish voice and pronunciation will sound right — it takes a minute:";
+    document.getElementById("voiceHintStep").innerHTML =
+      intro + (platform ? "<br>" + steps[platform] : "");
+    if (platform) {
+      var items = voiceHint.querySelectorAll("[data-platform]");
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].getAttribute("data-platform") === platform) items[i].hidden = true;
+      }
+    } else {
+      document.querySelector("#voiceHintMore summary").textContent = "How to install a Finnish voice";
+    }
+    document.getElementById("voiceHintClose").addEventListener("click", function () {
+      hintDismissed = true;
+      voiceHint.hidden = true;
+    });
+  })();
+
   if ("speechSynthesis" in window) {
-    pickVoice();
-    window.speechSynthesis.onvoiceschanged = pickVoice;
+    if (!pickVoice()) {
+      var voiceTries = 0;
+      var voicePoll = window.setInterval(function () {
+        if (pickVoice() || ++voiceTries >= 12) window.clearInterval(voicePoll);
+      }, 250);
+    }
+    if (window.speechSynthesis.addEventListener) {
+      window.speechSynthesis.addEventListener("voiceschanged", pickVoice);
+    } else {
+      window.speechSynthesis.onvoiceschanged = pickVoice;
+    }
   } else {
-    ttsNote.textContent = "This browser has no speech voice, so listen buttons are silent here — read the Finnish out loud yourself. Words you know return after growing gaps — 1, 3, 7, 14, then 30 days; words you are still learning come back tomorrow.";
+    document.getElementById("voiceHintTitle").textContent = "No speech voice in this browser";
+    document.getElementById("voiceHintStep").textContent =
+      "Listen buttons are silent here — read the Finnish out loud yourself, or open the course in Chrome, Edge or Safari to hear pronunciation.";
+    document.getElementById("voiceHintMore").hidden = true;
+    voiceHint.hidden = false;
+    ttsNote.textContent = "This browser has no speech voice, so listen buttons are silent here — read the Finnish out loud yourself." + SRS_NOTE;
   }
   function speak(text) {
     if (!("speechSynthesis" in window)) return;
+    if (!fiVoice) pickVoice(); /* voices may have loaded since page open */
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = "fi-FI";
       if (fiVoice) u.voice = fiVoice;
-      u.rate = text.length > 24 ? 0.82 : 0.88;
+      u.rate = text.length > 24 ? 0.85 : 0.88; /* slightly slower, clearer for learners */
+      u.pitch = 1;
       window.speechSynthesis.speak(u);
     } catch (e) { /* ignore */ }
   }
